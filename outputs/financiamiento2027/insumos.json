@@ -75,6 +75,7 @@
       7.625
     ]
   ],
+  "tes_noviembre_2026_vence_2030": 1.0,
   "fuentes": {
     "perfil": "https://www.taxonomiaverde.gov.co/documents/d/guest/perfil-deuda-bruta-gnc-octubre-2026?download=true",
     "sha256_perfil": "e3ed9cb527f3b71787712749b5c17aeff2b38d28055612eec0fe114c7ba1d0573",
@@ -82,7 +83,7 @@
     "caja": "https://www.carf.gov.co/documents/d/guest/seguimiento-fiscal-noviembre",
     "pib_2027": "https://www.banrep.gov.co/es/publicaciones-investigaciones/comentarios-presupuesto-revisado-general-nacion-2027",
     "tco": "https://www.pte.gov.co/documents/d/portal/informe-tes-subasta-tco-no-48?download=true",
-    "tes": "https://www.minhacienda.gov.co/documents/20119/2966712/Informe%2BTES%2Bsubasta%2BTCO%2BNo.%2B46.pdf/df056b80-cc20-b1b4-7bc9-91a59f35d679",
+    "tes": "https://www.pte.gov.co/documents/d/portal/informe-tes-subasta-tco-no-46-1?download=true",
     "global": "https://www.minhacienda.gov.co/w/bonos-globales-usd-5200-millones-presupuesto-general-nacion"
   }
 }
