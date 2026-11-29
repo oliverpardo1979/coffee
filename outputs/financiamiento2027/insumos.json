@@ -1,0 +1,88 @@
+{
+  "corte": "2026-11-29",
+  "unidad": "billones COP",
+  "pib_2026": 1929.64026,
+  "deuda_neta_pct_2026": 60.2,
+  "deficit_primario_pct_2026": 3.9,
+  "deficit_total_pct_2026": 7.8,
+  "deuda_bruta_octubre": 1200.239,
+  "caja_cop_incluye_portafolio_octubre": 15.2,
+  "pib_2027_aproximado": 2100,
+  "crecimiento_nominal_sup_2028_30": 0.06,
+  "anios": [
+    2027,
+    2028,
+    2029,
+    2030
+  ],
+  "primario_pct": [
+    2.7,
+    2,
+    2,
+    1.7
+  ],
+  "total_pct": [
+    7.7,
+    7.7,
+    7.6,
+    7.5
+  ],
+  "amortizacion_oct_interna": [
+    78.509109,
+    38.4986,
+    63.307023,
+    68.013163
+  ],
+  "amortizacion_oct_externa": [
+    11.470267,
+    16.493305,
+    20.162103,
+    22.911646
+  ],
+  "tco_noviembre_2026_vence_noviembre_2027": [
+    0.9,
+    1.35,
+    1.35,
+    1.35
+  ],
+  "tramos": [
+    [
+      "TCO",
+      "COP",
+      1,
+      0.1,
+      12.86
+    ],
+    [
+      "TES",
+      "COP",
+      4,
+      0.25,
+      12.579
+    ],
+    [
+      "TES",
+      "COP",
+      9,
+      0.4,
+      12.859
+    ],
+    [
+      "Global",
+      "USD",
+      10,
+      0.25,
+      7.625
+    ]
+  ],
+  "fuentes": {
+    "perfil": "https://www.taxonomiaverde.gov.co/documents/d/guest/perfil-deuda-bruta-gnc-octubre-2026?download=true",
+    "sha256_perfil": "e3ed9cb527f3b71787712749b5c17aeff2b38d28055612eec0fe114c7ba1d0573",
+    "carf": "https://www.carf.gov.co/documents/d/guest/pronunciamiento-ley-de-rescate-economico",
+    "caja": "https://www.carf.gov.co/documents/d/guest/seguimiento-fiscal-noviembre",
+    "pib_2027": "https://www.banrep.gov.co/es/publicaciones-investigaciones/comentarios-presupuesto-revisado-general-nacion-2027",
+    "tco": "https://www.pte.gov.co/documents/d/portal/informe-tes-subasta-tco-no-48?download=true",
+    "tes": "https://www.minhacienda.gov.co/documents/20119/2966712/Informe%2BTES%2Bsubasta%2BTCO%2BNo.%2B46.pdf/df056b80-cc20-b1b4-7bc9-91a59f35d679",
+    "global": "https://www.minhacienda.gov.co/w/bonos-globales-usd-5200-millones-presupuesto-general-nacion"
+  }
+}
