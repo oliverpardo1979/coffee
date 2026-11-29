@@ -1,0 +1,40 @@
+{
+  "joint_resumed": {
+    "events": [
+      {
+        "quarter": "2029Q1",
+        "conditional": 0.9999999999999969,
+        "first_default": 0.9999999999999969
+      }
+    ],
+    "no_default": 3.1086244689504383e-15,
+    "news_qF": 0.6230059405870519,
+    "news_qD": 0.47222472874648913,
+    "news_consumption": 0.6131073064964319,
+    "max_residual": 1.358866722848499e-13
+  },
+  "joint_three_reviews": {
+    "events": [
+      {
+        "quarter": "2028Q4",
+        "conditional": 0.15612790571463767,
+        "first_default": 0.15612790571463767
+      },
+      {
+        "quarter": "2029Q1",
+        "conditional": 0.9290506161525635,
+        "first_default": 0.78399988914977
+      },
+      {
+        "quarter": "2029Q2",
+        "conditional": 0.9999999999999977,
+        "first_default": 0.059872205135592195
+      }
+    ],
+    "no_default": 1.3959015142089181e-16,
+    "news_qF": 0.6214754343516936,
+    "news_qD": 0.46883462172424406,
+    "news_consumption": 0.6083451607354846,
+    "max_residual": 3.239306970807358e-13
+  }
+}

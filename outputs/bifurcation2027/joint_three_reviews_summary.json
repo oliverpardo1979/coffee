@@ -1,0 +1,249 @@
+{
+  "status": "PASS_FINITE_REVIEW_CREDIBILITY_REGIME",
+  "route": "adjacent reviews around 2029Q1",
+  "calendar": 1.0,
+  "incidence": "joint",
+  "dates": [
+    7,
+    8,
+    9
+  ],
+  "news": "2027Q1",
+  "production_closure": "free_disposal",
+  "postponed_adjustment": "2029Q1",
+  "diagnostic": {
+    "max_residual": 3.239306970807358e-13,
+    "probability_fixed_point": 1.872946242542639e-13,
+    "financial_balances": {
+      "government": 9.71445146547012e-15,
+      "household": 3.597122599785507e-14,
+      "external_balance": 8.125444761475364e-15
+    },
+    "domains": {
+      "H": 0.5290635494085408,
+      "Hl": 0.17859139885151412,
+      "c": 0.6073956842936776,
+      "cg": 0.034175822454534946,
+      "qD": 0.43968519318509225,
+      "qF": 0.49999999999999767,
+      "I": 0.11114847076251637,
+      "ig": 0.025066927057803657,
+      "b": 1.2220934215934784,
+      "bgf": 0.5132330183325381
+    },
+    "raw_positive_domains": {
+      "co": 0.7523135174732307,
+      "v": 1.0835723413787424,
+      "w": 1.3930280244994067,
+      "yd": 0.7268563782679176,
+      "md": 0.04372511227867497,
+      "pd": 1.0501591064772102,
+      "pf": 0.36607509823205864,
+      "I": 0.11114847076251637,
+      "k": 12.03489766122701,
+      "q": 0.5499420847555411,
+      "ig": 0.025066927057803657,
+      "kg": 0.40124439759107255,
+      "b": 1.2220934215934784,
+      "bgf": 0.5132330183325381,
+      "Z": 0.7588779517123194,
+      "Pi": 0.953283077067181,
+      "R": 0.9582901478611697,
+      "Rf": 1.0103519825740288,
+      "pg": 0.9989994199587531,
+      "pid": 0.9466902214237205,
+      "pif": 0.9830222101948654,
+      "piw": 0.9737539543121799,
+      "oil1": 0.044819573161320375,
+      "oil2": 0.04337625933685227,
+      "oil3": 0.04000349566590415,
+      "oil4": 0.037187874640116414,
+      "y": 0.8666193778541973,
+      "y1": 0.8666193778541973,
+      "y2": 0.8666193778541973,
+      "y3": 0.8666193778541973,
+      "y4": 0.8666193778541973,
+      "F1": 0.9532830770671809,
+      "F2": 0.953283077067181,
+      "F3": 0.953283077067181,
+      "qD": 0.43968519318509225,
+      "qF": 0.49999999999999767,
+      "cg": 0.034175822454534946
+    },
+    "exclusion_new_funds": 4.93348064048217e-16,
+    "closed_market": "all",
+    "probabilities": [
+      0.15612790571463767,
+      0.9290506161525635,
+      0.9999999999999977
+    ],
+    "unconditional_first_default": [
+      0.15612790571463767,
+      0.78399988914977,
+      0.059872205135592195
+    ],
+    "no_default_probability": 1.3959015142089181e-16,
+    "default_probability": 0.9999999999999999,
+    "gains": [
+      0.042438585731407796,
+      0.6614471399336885,
+      8.41930024749257
+    ],
+    "government_value": -1.7550589940570447,
+    "expected_enforcement_cost": 0.1728815857955507,
+    "welfare_accounting_error": 2.4424906541753444e-15,
+    "terminal_max_deviation": 9.97257987046888e-06,
+    "equations_and_accounts_passed": true,
+    "min_investment_ratio": 0.7256528039824625,
+    "global_private_optimality_proven": false,
+    "passed": true,
+    "original_2_over_3_screen": true,
+    "max_capital_formation_curvature": -1.05,
+    "concave_investment_passed": true,
+    "raw_nonnegative_domains": {
+      "mc": 0.013875690409393071,
+      "rk": 0.00021292552752925735
+    },
+    "minimum_capacity_slack": -1.8543348882992074e-15,
+    "maximum_capacity_slack": 6.622624601068598e-16,
+    "production_complementarity_error": 1.854362471523571e-15,
+    "idle_nodes": 0,
+    "production_closure": "OWN_FREE_DISPOSAL_KKT_COMPLETION"
+  },
+  "capital_firm": {
+    "status": "PASS",
+    "deviations": [
+      {
+        "deviation": "minus1pct_forever",
+        "expected_profit_gain": -3.006571446405897e-06,
+        "supporting_plane_bound": -3.006571446440471e-06,
+        "identity_error": 3.4573767324552404e-17,
+        "min_deviating_capital": 11.985661937555944,
+        "passed": true
+      },
+      {
+        "deviation": "plus1pct_forever",
+        "expected_profit_gain": -3.006571446582844e-06,
+        "supporting_plane_bound": -3.0065714464288677e-06,
+        "identity_error": 1.5397619025072848e-16,
+        "min_deviating_capital": 12.044570093426564,
+        "passed": true
+      },
+      {
+        "deviation": "minus10pct_forever",
+        "expected_profit_gain": -0.00030065714464433554,
+        "supporting_plane_bound": -0.00030065714464418933,
+        "identity_error": 1.4620466295967027e-16,
+        "min_deviating_capital": 11.081475970302352,
+        "passed": true
+      },
+      {
+        "deviation": "plus10pct_forever",
+        "expected_profit_gain": -0.0003006571446443815,
+        "supporting_plane_bound": -0.0003006571446441234,
+        "identity_error": 2.5809432716017433e-16,
+        "min_deviating_capital": 12.122853436474301,
+        "passed": true
+      },
+      {
+        "deviation": "oscillating20pct",
+        "expected_profit_gain": -0.06300571928282485,
+        "supporting_plane_bound": -0.06300571928282504,
+        "identity_error": 1.942890293094024e-16,
+        "min_deviating_capital": 12.043298194401702,
+        "passed": true
+      },
+      {
+        "deviation": "first_quarter_minus10pct",
+        "expected_profit_gain": -0.0006154024971696056,
+        "supporting_plane_bound": -0.0006154024971694813,
+        "identity_error": 1.2435798918408736e-16,
+        "min_deviating_capital": 12.020183378727065,
+        "passed": true
+      },
+      {
+        "deviation": "first_quarter_plus10pct",
+        "expected_profit_gain": -0.0005581760694376879,
+        "supporting_plane_bound": -0.0005581760694376229,
+        "identity_error": 6.494371013188172e-17,
+        "min_deviating_capital": 12.047762910741843,
+        "passed": true
+      }
+    ],
+    "maximum_gain": -3.006571446405897e-06,
+    "maximum_identity_error": 2.5809432716017433e-16,
+    "scope": "Capital-firm optimization conditional on positive prices, given SDF, and stable bounded continuation. Not global equilibrium uniqueness."
+  },
+  "horizon": [
+    {
+      "H": 320,
+      "state_error": 6.302703111960017e-05,
+      "probability_error": 4.9033753224042576e-05,
+      "value_error": 8.89143543525428e-06,
+      "logs": [
+        {
+          "iteration": 0,
+          "residual": 1.4341015143303508,
+          "economic_residual": 0.0002623919554090489,
+          "p": [
+            0.15617692944047426,
+            0.9290612086034414,
+            0.99999999999999
+          ],
+          "step": 1.0
+        },
+        {
+          "iteration": 1,
+          "residual": 5.692724185564954e-09,
+          "economic_residual": 5.692724185564954e-09,
+          "p": [
+            0.15612789568725022,
+            0.9290506130969467,
+            0.9999999999999977
+          ]
+        }
+      ]
+    },
+    {
+      "H": 640,
+      "state_error": 1.621016620934057e-08,
+      "probability_error": 1.002738744815268e-08,
+      "value_error": 7.582959593577243e-08,
+      "logs": [
+        {
+          "iteration": 0,
+          "residual": 1.4401934430518253,
+          "economic_residual": 6.802418447427398e-07,
+          "p": [
+            0.15612789568725022,
+            0.9290506130969467,
+            0.99999999999999
+          ],
+          "step": 1.0
+        },
+        {
+          "iteration": 1,
+          "residual": 3.239306970807358e-13,
+          "economic_residual": 3.239306970807358e-13,
+          "p": [
+            0.15612790571463767,
+            0.9290506161525635,
+            0.9999999999999977
+          ]
+        }
+      ]
+    }
+  ],
+  "creditor_price_error": 3.4416913763379853e-15,
+  "zero_severity_error": 4.533410683886056e-14,
+  "common_state_identical": true,
+  "limitations": [
+    "finite eligible review dates, not a recurrent global game",
+    "one default episode maximum",
+    "assumed50percent haircut",
+    "eight-quarter exclusion from both public markets",
+    "private external credit remains open",
+    "no nominal lower bound",
+    "enforcement cost, recovery and productivity loss not empirically calibrated"
+  ]
+}

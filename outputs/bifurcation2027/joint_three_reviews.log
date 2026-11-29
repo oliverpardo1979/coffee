@@ -1,0 +1,78 @@
+Opportunity availability 0.0
+Disposal tree 616 0 2.335459827710117 p [0. 1. 0.]
+Disposal tree 616 1 0.13253509646447884 p [0. 1. 0.]
+Disposal tree 616 2 0.0032101668805607497 p [0. 1. 0.]
+Disposal tree 616 3 1.3990444628318721e-05 p [0. 1. 0.]
+Disposal tree 616 4 1.3605985551186825e-10 p [0. 1. 0.]
+Opportunity availability 0.1
+Disposal tree 616 0 0.09999999999999881 p [0. 1. 0.]
+Disposal tree 616 1 0.006597849871279917 p [0.03545903 1.         0.1       ]
+Disposal tree 616 2 2.570432936045003e-06 p [0.03541076 1.         0.1       ]
+Disposal tree 616 3 1.6412704528789845e-12 p [0.03541051 1.         0.1       ]
+Opportunity availability 0.25
+Disposal tree 616 0 0.1499999999999984 p [0.03541051 1.         0.1       ]
+Disposal tree 616 1 0.017170368308987626 p [0.07768065 1.         0.25      ]
+Disposal tree 616 2 1.60113960441452e-05 p [0.07749922 1.         0.25      ]
+Disposal tree 616 3 4.7447231329063776e-11 p [0.07749781 1.         0.25      ]
+Opportunity availability 0.5
+Disposal tree 616 0 0.24999999999999795 p [0.07749781 1.         0.25      ]
+Disposal tree 616 1 0.06530945240506847 p [0.12664792 0.99999998 0.5       ]
+Disposal tree 616 2 0.0002060500859044634 p [0.12612134 0.99999998 0.5       ]
+Disposal tree 616 3 5.53196782363911e-08 p [0.12611522 0.99999998 0.5       ]
+Disposal tree 616 4 5.5279854767794255e-14 p [0.12611522 0.99999998 0.5       ]
+Opportunity availability 0.75
+Disposal tree 616 0 0.2499999999999986 p [0.12611522 0.99999998 0.5       ]
+Disposal tree 616 1 0.11019450755504964 p [0.15760498 0.99996174 0.75      ]
+Disposal tree 616 2 0.0017695027704875874 p [0.15719871 0.9999653  0.75      ]
+Disposal tree 616 3 3.668991498349354e-06 p [0.15719664 0.9999656  0.75      ]
+Disposal tree 616 4 2.1519822960650954e-12 p [0.15719664 0.9999656  0.75      ]
+Opportunity availability 0.9
+Disposal tree 616 0 0.14999999999999936 p [0.15719664 0.9999656  0.75      ]
+Disposal tree 616 1 0.0698155668040231 p [0.16967788 0.99678476 0.9       ]
+Disposal tree 616 2 0.004495080047674007 p [0.16960075 0.99666005 0.9       ]
+Disposal tree 616 3 8.567393948906895e-06 p [0.16961347 0.99669734 0.9       ]
+Disposal tree 616 4 7.852283638124884e-12 p [0.16961341 0.99669738 0.9       ]
+Opportunity availability 0.99
+Disposal tree 616 0 0.08999999999999964 p [0.16961341 0.99669738 0.9       ]
+Disposal tree 616 1 0.08909214869928841 p [0.16610262 0.95970058 0.99      ]
+Disposal tree 616 2 0.03160463136371652 p [0.16066028 0.94495929 0.99      ]
+Disposal tree 616 3 0.0003042846257524101 p [0.16153329 0.94815706 0.99      ]
+Disposal tree 616 4 1.0601088294241261e-08 p [0.16149303 0.94816696 0.99      ]
+Disposal tree 616 5 7.877032359715486e-14 p [0.16149303 0.94816696 0.99      ]
+Opportunity availability 1.0
+Disposal tree 616 0 0.019980289381875016 p [0.16149303 0.94816696 0.99      ]
+Disposal tree 616 1 0.1644504207356461 p [0.17049352 0.96919748 1.        ]
+Disposal tree 616 2 0.2250967714450637 p [0.15354071 0.89598877 1.        ]
+Disposal tree 616 3 0.010811963376913583 p [0.15901598 0.92898396 1.        ]
+Disposal tree 616 4 3.4564873446107924e-05 p [0.15618989 0.92905964 1.        ]
+Disposal tree 616 5 7.259784995383711e-10 p [0.15617693 0.92906121 1.        ]
+Disposal tree 1256 0 0.0002623919554090489 p [0.15617693 0.92906121 1.        ]
+Disposal tree 1256 1 5.692724185564954e-09 p [0.1561279  0.92905061 1.        ]
+Disposal tree 2536 0 6.802418447427398e-07 p [0.1561279  0.92905061 1.        ]
+Disposal tree 2536 1 3.239306970807358e-13 p [0.15612791 0.92905062 1.        ]
+{
+  "status": "PASS_FINITE_REVIEW_CREDIBILITY_REGIME",
+  "route": "adjacent reviews around 2029Q1",
+  "calendar": 1.0,
+  "incidence": "joint",
+  "dates": [
+    7,
+    8,
+    9
+  ],
+  "news": "2027Q1",
+  "production_closure": "free_disposal",
+  "postponed_adjustment": "2029Q1",
+  "creditor_price_error": 3.4416913763379853e-15,
+  "zero_severity_error": 4.533410683886056e-14,
+  "common_state_identical": true,
+  "limitations": [
+    "finite eligible review dates, not a recurrent global game",
+    "one default episode maximum",
+    "assumed50percent haircut",
+    "eight-quarter exclusion from both public markets",
+    "private external credit remains open",
+    "no nominal lower bound",
+    "enforcement cost, recovery and productivity loss not empirically calibrated"
+  ]
+}
