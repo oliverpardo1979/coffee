@@ -5,6 +5,7 @@ from pathlib import Path
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+from PIL import Image
 
 here = Path(__file__).resolve().parent
 with (here/"trayectorias.csv").open(encoding="utf-8") as f:
@@ -43,3 +44,6 @@ fig.legend(*axes.flat[0].get_legend_handles_labels(),loc="upper left",bbox_to_an
            ncol=3,frameon=False)
 fig.text(.065,.035,"Media ponderada por la probabilidad de cada rama. Los índices reales descuentan la tendencia de COFFEE.",fontsize=9)
 fig.savefig(here/"comparacion.png",dpi=145)
+with Image.open(here/"comparacion.png") as original:
+    compact = original.convert("RGB").quantize(colors=128)
+compact.save(here/"comparacion.png", optimize=True)

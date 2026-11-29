@@ -36,6 +36,11 @@ class CreditTree(DisposalTree):
     def kwargs(self):
         kw = super().kwargs()
         kw["cap"] = self.limit[self.time]
+        for ids in self.branch:
+            spell = ids[:self.exclusion]
+            kw["cap"][spell] = np.minimum(kw["cap"][spell],
+                (1-.15*self.intensity)*self.normal[self.time[spell]])
+        kw["closed"][:] = 0
         return kw
 
 def measures(path, date):
@@ -66,15 +71,16 @@ for H in (64, 160, 320):
     weight = np.r_[np.zeros(16),np.ones(H-16)]
     full, _ = solve(m,T,ck["x"][:H],initial,gap,weight)
     tree = CreditTree(m,T,initial,H=H,dates=dates,incidence="joint",
-                      availability=[.35]*len(dates))
+                      haircut=.10, tfp_loss=.005, availability=[.10]*len(dates))
     tree.gap, tree.weight = gap[tree.time], weight[tree.time]
     v = m.flows(np.vstack([initial,full[:-1]]),full)
     tree.limit = np.full(H, np.inf)
+    tree.normal = v["gross"]/m.unpack(full)["y"]
     tree.limit[:4] = v["gross"][:4]/m.unpack(full)["y"][:4] - funding_gap
     if prev is None:
         x = full[tree.time].copy()
         p = np.zeros(len(dates))
-        intensities = [.15,.4,.7,1.]
+        intensities = [.25,.5,.75,1.]
     else:
         x = full[tree.time].copy()
         for new, old in zip([np.arange(H),*tree.branch], segments):
@@ -114,11 +120,10 @@ lag,_ = tree.arrays(x)
 kw = tree.kwargs()
 v = m.default_flows(lag,x,kw["hD"],kw["hF"])
 gross = (np.maximum(v["fundsD"],0)+np.maximum(v["fundsF"],0))/m.unpack(x)["y"]
-open_2027 = (tree.time<4)&(kw["closed"]==0)
-slack = (kw["cap"]-gross)[open_2027]
+slack = (kw["cap"]-gross)[np.isfinite(kw["cap"])]
 assert np.min(slack)>-1e-8
 (here/"diagnostico.json").write_text(json.dumps(dict(
-    fechas=dates, oportunidad=.35, quita=tree.haircut, exclusion=tree.exclusion,
+    fechas=dates, oportunidad=.10, quita=tree.haircut, acceso_restringido_trimestres=tree.exclusion,
     brecha_pib=funding_gap, probabilidad_condicional=p.tolist(),
     masas_supervivencia_y_default=mass.tolist(), nodos_tope_activo=int(sum(abs(slack)<1e-7)),
     diferencia_horizontes=diff,auditoria=audit),indent=2),encoding="utf-8")
