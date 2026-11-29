@@ -1,0 +1,23 @@
+# Colombia · Cesación de pagos sin quita
+
+![Comparación 2027–2030](comparacion.png)
+
+Se resuelven dos trayectorias condicionales del modelo COFFEE desde el mismo estado de 2026-T4. La deuda neta inicial se aproxima al 60,2 % del PIB trimestral anualizado. Se adopta la interpretación acordada de reforma insuficiente: ahorro fiscal adicional nulo y déficit primario de 4,5 %, 4,9 %, 5,2 % y 4,9 % del PIB en 2027–2030, según el escenario inercial del [CARF](https://www.carf.gov.co/documents/d/guest/pronunciamiento-ley-de-rescate-economico). A partir de 2031 vuelve la regla estabilizadora del repositorio y el componente exógeno converge con semivida de ocho trimestres. La proyección de tasas y las amortizaciones geométricas de COFFEE determinan los intereses y vencimientos de este ejercicio.
+
+## Acceso al mercado y obligaciones pendientes
+
+En pago íntegro los mercados cubren la necesidad de financiación. En la trayectoria alternativa, durante los cuatro trimestres de 2027 los acreedores están dispuestos a refinanciar el principal que vence y cubrir la mitad de la necesidad neta adicional de cada trimestre. La capacidad se expresa en unidades reales del modelo. La necesidad incluye déficit primario, intereses y amortizaciones, descontando el flujo neto de activos del Gobierno. La primera obligación impaga aparece cuando la necesidad excede esa capacidad. La fecha y el monto se calculan en cada trayectoria; la ventana de estrés, la fracción de financiación y las condiciones de regularización se suponen. Los agentes conocen en 2027-T1 la trayectoria de acceso que enfrentan. Este experimento no estima una probabilidad de cesación.
+
+La insuficiencia de caja se reparte a prorrata entre principal e intereses corrientes, internos y externos. Cada obligación se registra en su moneda contractual, se mantiene vencida cuatro trimestres y se liquida por el nominal íntegro, sin penalidad ni intereses adicionales de mora. El mercado recupera el acceso pleno en 2028. Los tenedores asumen el costo financiero de la espera. El precio de los bonos incorpora el valor presente del pago diferido; los presupuestos del Gobierno y de los hogares y el balance externo reconocen el cambio de fecha. El servicio normal de la deuda continúa después del episodio. El déficit causado incluye intereses devengados; el de caja sustituye estos por intereses efectivamente pagados. El principal afecta la financiación y los atrasos, no el déficit. Los saldos de deuda incluyen deuda corriente más atrasos menos activos; el principal vencido sale de los bonos corrientes para evitar contarlo dos veces.
+
+## Resultados y límites
+
+En 2027-T1 se incumple el 40,65 % del servicio que vence ese trimestre. Los atrasos acumulados cierran 2027 en 4,07 % del PIB y se cancelan por completo al cierre de 2028. El saldo se convierte al cambio de cada fecha; las comparaciones como porcentaje del PIB anual también dependen del denominador de cada año. El déficit causado/de caja en la trayectoria de cesación pasa de 8,03/6,50 % del PIB en 2027 a 8,93/10,40 % en 2028. La financiación de caja pasa de 10,26 % a 19,66 % del PIB, incluidas las amortizaciones. En pago íntegro es 14,58 % y 16,19 %, respectivamente.
+
+Los cambios de PIB, consumo y tipo de cambio son pequeños bajo pago posterior cierto, acceso recuperado y la misma meta de déficit primario en ambas trayectorias. No hay un choque adicional a la productividad, a los bancos ni al crédito privado. Los resultados están condicionados a esta representación de un impago temporal. La sostenibilidad fiscal posterior depende también de la regla asumida desde 2031.
+
+## Archivos y comprobaciones
+
+Ejecutar `python outputs/cesacion2027/simular.py` y `python outputs/cesacion2027/graficar.py` desde la raíz. Se usa Python con NumPy, SciPy, Matplotlib y Pillow. Los dos CSV contienen únicamente los dos escenarios. Los índices reales están ajustados por tendencia y usan como base el promedio de pago íntegro de 2027. En las tablas anuales el déficit, flujos y saldos se miden como porcentaje del PIB nominal anual; en la trimestral los déficits usan el PIB del trimestre y la financiación, los flujos de mora y los saldos usan el PIB del año. El campo servicio_impago_pct es la fracción del servicio del trimestre que entra en mora.
+
+La auditoría reproduce el balance del Gobierno, de los hogares y del sector externo, la restricción de financiación, el mantenimiento de las metas primarias y la conservación nominal del principal e intereses vencidos en ambas monedas. El máximo residuo de equilibrio es inferior a 3 × 10⁻¹². La extensión del horizonte de 160 a 320 trimestres modifica las magnitudes anuales sin indexar o en puntos del PIB en menos de 0,000016.

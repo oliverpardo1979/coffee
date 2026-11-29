@@ -1,0 +1,19 @@
+{
+  "horizontes": [
+    160,
+    320
+  ],
+  "diferencia": 1.571342434658618e-05,
+  "escenarios": {
+    "Pago íntegro": {
+      "residuo": 4.371503159461554e-14,
+      "balances": 2.220446049250313e-15,
+      "conservacion_nominal": 0.0
+    },
+    "Cesación posible": {
+      "residuo": 2.254196829198918e-12,
+      "balances": 7.732529894166618e-14,
+      "conservacion_nominal": 0.0
+    }
+  }
+}
