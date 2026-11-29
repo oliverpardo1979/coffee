@@ -1,0 +1,27 @@
+{
+  "ajuste_anual_pp": 1.9562213363882002,
+  "sensibilidad_regla_terminal_un_anio_despues": {
+    "Ajuste creíble": {
+      "deuda_2030": 72.92078869740575,
+      "deuda_2032": 70.33324514537273,
+      "financiacion_2030": 10.503396494996563
+    },
+    "Sin ajuste": {
+      "deuda_2030": 92.22915749826427,
+      "deuda_2032": 116.40312954187578,
+      "financiacion_2030": 19.03341113069392
+    }
+  },
+  "diferencia_horizontes": 0.0001191249093182023,
+  "solucion_local": "UNIQUE_STABLE_LOCAL_SOLUTION",
+  "verificaciones": {
+    "Ajuste creíble": {
+      "residuo": 5.0422629035059195e-14,
+      "balances": 1.3322676295501878e-15
+    },
+    "Sin ajuste": {
+      "residuo": 2.8350793934706076e-12,
+      "balances": 1.3855583347321954e-13
+    }
+  }
+}
