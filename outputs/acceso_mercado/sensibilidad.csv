@@ -1,0 +1,73 @@
+fiscal,curva,pendiente,crecimiento_extra,caja_inicial_fraccion,primera_cesacion,primer_faltante_pct_PIB
+Sin ajuste,exponencial,0.37,0.0,0.0,2029-T2,3.509472485066007
+Sin ajuste,exponencial,0.37,0.0,1.0,2029-T2,2.9808687585304208
+Sin ajuste,exponencial,0.37,0.0,1.3451327433628317,2029-T2,2.7984303042393783
+Sin ajuste,exponencial,0.37,0.05,0.0,2030-T1,1.11089931108422
+Sin ajuste,exponencial,0.37,0.05,1.0,2030-T1,0.5848904849032235
+Sin ajuste,exponencial,0.37,0.05,1.3451327433628317,2030-T1,0.4033476156903133
+Sin ajuste,exponencial,0.37,0.1,0.0,2032-T2,2.551991686069756
+Sin ajuste,exponencial,0.37,0.1,1.0,2032-T2,2.1022345235199627
+Sin ajuste,exponencial,0.37,0.1,1.3451327433628317,2032-T2,1.9470086001620692
+Sin ajuste,exponencial,0.467,0.0,0.0,2028-T3,0.7008471759965945
+Sin ajuste,exponencial,0.467,0.0,1.0,2028-T3,0.12551876300566397
+Sin ajuste,exponencial,0.467,0.0,1.3451327433628317,2028-T4,3.8293225609060952
+Sin ajuste,exponencial,0.467,0.05,0.0,2029-T2,1.9564082545162296
+Sin ajuste,exponencial,0.467,0.05,1.0,2029-T2,1.4278045279806433
+Sin ajuste,exponencial,0.467,0.05,1.3451327433628317,2029-T2,1.2453660736896004
+Sin ajuste,exponencial,0.467,0.1,0.0,2030-T4,0.7407306207523455
+Sin ajuste,exponencial,0.467,0.1,1.0,2030-T4,0.214721794571349
+Sin ajuste,exponencial,0.467,0.1,1.3451327433628317,2030-T4,0.03317892535843877
+Sin ajuste,potencia,0.37,0.0,0.0,2030-T3,10.026174605948183
+Sin ajuste,potencia,0.37,0.0,1.0,2030-T3,9.500165779767187
+Sin ajuste,potencia,0.37,0.0,1.3451327433628317,2030-T3,9.318622910554277
+Sin ajuste,potencia,0.37,0.05,0.0,2031-T2,0.6565626755522456
+Sin ajuste,potencia,0.37,0.05,1.0,2031-T2,0.13093680444547584
+Sin ajuste,potencia,0.37,0.05,1.3451327433628317,2031-T3,26.117546615626896
+Sin ajuste,potencia,0.37,0.1,0.0,Sin cesación hasta 2032-T4,0.0
+Sin ajuste,potencia,0.37,0.1,1.0,Sin cesación hasta 2032-T4,0.0
+Sin ajuste,potencia,0.37,0.1,1.3451327433628317,Sin cesación hasta 2032-T4,0.0
+Sin ajuste,potencia,0.467,0.0,0.0,2029-T3,4.1158901157266925
+Sin ajuste,potencia,0.467,0.0,1.0,2029-T3,3.5872863891911058
+Sin ajuste,potencia,0.467,0.0,1.3451327433628317,2029-T3,3.4048479349000633
+Sin ajuste,potencia,0.467,0.05,0.0,2030-T2,4.254458917244748
+Sin ajuste,potencia,0.467,0.05,1.0,2030-T2,3.7284500910637512
+Sin ajuste,potencia,0.467,0.05,1.3451327433628317,2030-T2,3.5469072218508417
+Sin ajuste,potencia,0.467,0.1,0.0,2032-T1,7.468480294606182
+Sin ajuste,potencia,0.467,0.1,1.0,2032-T1,7.0187231320563885
+Sin ajuste,potencia,0.467,0.1,1.3451327433628317,2032-T1,6.8634972086984956
+Ajuste creíble,exponencial,0.37,0.0,0.0,2030-T3,0.9826328962180506
+Ajuste creíble,exponencial,0.37,0.0,1.0,2030-T3,0.50419784502833
+Ajuste creíble,exponencial,0.37,0.0,1.3451327433628317,2030-T3,0.33907424329028485
+Ajuste creíble,exponencial,0.37,0.05,0.0,Sin cesación hasta 2032-T4,0.0
+Ajuste creíble,exponencial,0.37,0.05,1.0,Sin cesación hasta 2032-T4,0.0
+Ajuste creíble,exponencial,0.37,0.05,1.3451327433628317,Sin cesación hasta 2032-T4,0.0
+Ajuste creíble,exponencial,0.37,0.1,0.0,Sin cesación hasta 2032-T4,0.0
+Ajuste creíble,exponencial,0.37,0.1,1.0,Sin cesación hasta 2032-T4,0.0
+Ajuste creíble,exponencial,0.37,0.1,1.3451327433628317,Sin cesación hasta 2032-T4,0.0
+Ajuste creíble,exponencial,0.467,0.0,0.0,2029-T3,0.44300112302510025
+Ajuste creíble,exponencial,0.467,0.0,1.0,2029-T4,3.427330670362783
+Ajuste creíble,exponencial,0.467,0.0,1.3451327433628317,2029-T4,3.256111289439357
+Ajuste creíble,exponencial,0.467,0.05,0.0,Sin cesación hasta 2032-T4,0.0
+Ajuste creíble,exponencial,0.467,0.05,1.0,Sin cesación hasta 2032-T4,0.0
+Ajuste creíble,exponencial,0.467,0.05,1.3451327433628317,Sin cesación hasta 2032-T4,0.0
+Ajuste creíble,exponencial,0.467,0.1,0.0,Sin cesación hasta 2032-T4,0.0
+Ajuste creíble,exponencial,0.467,0.1,1.0,Sin cesación hasta 2032-T4,0.0
+Ajuste creíble,exponencial,0.467,0.1,1.3451327433628317,Sin cesación hasta 2032-T4,0.0
+Ajuste creíble,potencia,0.37,0.0,0.0,2032-T2,4.912292382291274
+Ajuste creíble,potencia,0.37,0.0,1.0,2032-T2,4.493456482501911
+Ajuste creíble,potencia,0.37,0.0,1.3451327433628317,2032-T2,4.348902499388769
+Ajuste creíble,potencia,0.37,0.05,0.0,Sin cesación hasta 2032-T4,0.0
+Ajuste creíble,potencia,0.37,0.05,1.0,Sin cesación hasta 2032-T4,0.0
+Ajuste creíble,potencia,0.37,0.05,1.3451327433628317,Sin cesación hasta 2032-T4,0.0
+Ajuste creíble,potencia,0.37,0.1,0.0,Sin cesación hasta 2032-T4,0.0
+Ajuste creíble,potencia,0.37,0.1,1.0,Sin cesación hasta 2032-T4,0.0
+Ajuste creíble,potencia,0.37,0.1,1.3451327433628317,Sin cesación hasta 2032-T4,0.0
+Ajuste creíble,potencia,0.467,0.0,0.0,2030-T4,3.204399739071447
+Ajuste creíble,potencia,0.467,0.0,1.0,2030-T4,2.725964687881726
+Ajuste creíble,potencia,0.467,0.0,1.3451327433628317,2030-T4,2.560841086143682
+Ajuste creíble,potencia,0.467,0.05,0.0,Sin cesación hasta 2032-T4,0.0
+Ajuste creíble,potencia,0.467,0.05,1.0,Sin cesación hasta 2032-T4,0.0
+Ajuste creíble,potencia,0.467,0.05,1.3451327433628317,Sin cesación hasta 2032-T4,0.0
+Ajuste creíble,potencia,0.467,0.1,0.0,Sin cesación hasta 2032-T4,0.0
+Ajuste creíble,potencia,0.467,0.1,1.0,Sin cesación hasta 2032-T4,0.0
+Ajuste creíble,potencia,0.467,0.1,1.3451327433628317,Sin cesación hasta 2032-T4,0.0

@@ -1,0 +1,9 @@
+fiscal,curva,pendiente,crecimiento_extra_minimo_anual_pct_hasta_2030
+Sin ajuste,exponencial,0.37,7.754438667325303
+Sin ajuste,exponencial,0.467,10.033095389371738
+Sin ajuste,potencia,0.37,2.7161673875525594
+Sin ajuste,potencia,0.467,7.631725090323016
+Ajuste creíble,exponencial,0.37,0.7391990162432194
+Ajuste creíble,exponencial,0.467,3.034200140973553
+Ajuste creíble,potencia,0.37,0.0
+Ajuste creíble,potencia,0.467,0.4135655704885721
