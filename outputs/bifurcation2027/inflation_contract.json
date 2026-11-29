@@ -1,0 +1,47 @@
+{
+  "smaller_domestic_haircut": {
+    "inflation": [
+      -11.659733315334897,
+      27.970150312040197,
+      -6.192389172339208,
+      32.1722435738443
+    ],
+    "mean_absolute_change": 37.385685285979335,
+    "passed": true,
+    "residual": 8.460664576344831e-09,
+    "probability": [
+      0.9999999999998775
+    ]
+  },
+  "smaller_joint_haircut": {
+    "inflation": [
+      -11.909256286579096,
+      28.047903049500157,
+      -6.406006609698056,
+      32.32786694807564
+    ],
+    "mean_absolute_change": 37.71498085101705,
+    "passed": true,
+    "residual": 4.94974431812049e-14,
+    "probability": [
+      0.9999999999919343
+    ]
+  },
+  "shorter_exclusion": {
+    "failure": "Disposal line search"
+  },
+  "smaller_productivity_loss": {
+    "inflation": [
+      -11.529784432565593,
+      27.93346480315424,
+      -6.065156753042333,
+      32.08164171978638
+    ],
+    "mean_absolute_change": 37.20288975491504,
+    "passed": true,
+    "residual": 4.584295905848043e-13,
+    "probability": [
+      0.9999999999999972
+    ]
+  }
+}

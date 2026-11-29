@@ -1,0 +1,23 @@
+[
+  {
+    "factor": 0.8,
+    "terminal": "UNIQUE_STABLE_LOCAL_SOLUTION",
+    "inflation": [
+      -7.7916206738198435,
+      28.84549980907436,
+      -1.880932108475275,
+      32.46247523879078
+    ],
+    "mean_absolute_change": 33.9023199159033,
+    "passed": true,
+    "residual": 2.112430600812824e-12,
+    "probability": [
+      0.9999999999999892
+    ]
+  },
+  {
+    "factor": 0.6,
+    "terminal": "UNIQUE_STABLE_LOCAL_SOLUTION",
+    "failure": "Disposal line search"
+  }
+]
