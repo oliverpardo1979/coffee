@@ -1,0 +1,36 @@
+{
+  "TCO": {
+    "jornadas": 43,
+    "efectivo_adjudicado": 34.09519050774,
+    "efectivo_posturas": 78.72436381254,
+    "corte_min": 11.49,
+    "corte_max": 13.9
+  },
+  "COP": {
+    "jornadas": 18,
+    "efectivo_adjudicado": 35.09999727132,
+    "efectivo_posturas": 92.747288132576,
+    "corte_min": 11.78,
+    "corte_max": 14.789999999999997
+  },
+  "UVR": {
+    "jornadas": 20,
+    "efectivo_adjudicado": 13.912188390739637,
+    "efectivo_posturas": 34.0794038972486,
+    "corte_min": 5.670000000000001,
+    "corte_max": 7.88
+  },
+  "efectivo_total_con_no_competitivas": 103.00036165536552,
+  "posturas_sin_adjudicar": 122.44367967256497,
+  "tes_anualizados_pct": 6.405361483618642,
+  "directas_pct": 1.5,
+  "externo_pct": 2.2742679539656785,
+  "caja_2026_pct": 0.5856013804355431,
+  "periodo_de_mayor_colocacion": [
+    5,
+    7
+  ],
+  "colocado_tres_meses_billones": 49.50847411114346,
+  "fraccion_extra_para_cubrir_2030_sin_caja": 1.22391880304257,
+  "multiplicador_jornadas_para_2030_con_todas_las_posturas": 1.1216152887914534
+}

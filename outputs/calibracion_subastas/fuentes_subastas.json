@@ -1,0 +1,36 @@
+{
+  "hist": {
+    "url": "https://www.irc.gov.co/documents/d/guest/historico-colocacion-espanol-publicar-irc-1?download=true",
+    "sha256": "d13a6d5b2c8e8b8c540940eae45c2bfec4877773bedadad60b37aedaffa287dd"
+  },
+  "largo": {
+    "url": "https://www.irc.gov.co/documents/d/guest/publicarcronograma-de-subastas-de-largo-plazo-2026-2-1?download=true",
+    "sha256": "1a39fe014667d0ffe832b03fad87f762600422d07a73d460377fed7cd7d0187f"
+  },
+  "corto": {
+    "url": "https://www.irc.gov.co/documents/d/guest/publicarcronograma-de-subastas-de-corto-plazo-2026-1?download=true",
+    "sha256": "029d0bbfebef02eafb5e7b28baa0a7cd0e0f60a03a8d177129f8263b5388e7b4"
+  },
+  "control_total_billones": {
+    "('TCO', 'SUBASTA')": [
+      34.095190506795,
+      34.09519050774
+    ],
+    "('UVR', 'SUBASTA')": [
+      13.828240702918954,
+      13.912188390739633
+    ],
+    "('COP', 'SUBASTA')": [
+      35.099997312599996,
+      35.09999727132
+    ],
+    "('UVR', 'NO COMPETITIVA')": [
+      5.166623661119445,
+      5.08267671414989
+    ],
+    "('COP', 'NO COMPETITIVA')": [
+      14.810308771416002,
+      14.810308771416002
+    ]
+  }
+}
