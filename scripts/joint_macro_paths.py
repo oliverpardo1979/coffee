@@ -91,4 +91,16 @@ for name, group, start, stop, title in [
     fig.legend(*axes.flat[0].get_legend_handles_labels(),
                loc="outside lower center", ncol=len(group))
     fig.savefig(out/f"{name}.png", dpi=145)
+    if name == "trayectorias":
+        labels = ["1 · Ajuste desde 2027", "3 · Default conjunto con revisión en 2029-T1"]
+        for ax in axes.flat:
+            ax.set_ylim(ax.get_ylim())
+            ax.lines[3].remove()
+            ax.lines[1].remove()
+            ax.patches[-1].remove()
+            ax.axvline(2029, color="#888888", lw=.8, zorder=0)
+        fig.legends[0].remove()
+        fig.legend(axes.flat[0].lines[:2], labels, loc="outside lower center", ncol=2)
+        fig.suptitle("Ajuste desde 2027 y default conjunto con una revisión en 2029-T1", fontsize=17)
+        fig.savefig(out/"escenarios_1_3.png", dpi=145)
     plt.close(fig)
