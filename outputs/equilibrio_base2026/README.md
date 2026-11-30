@@ -2,6 +2,41 @@
 
 Corte informativo: 29 de noviembre de 2026. Una trayectoria trimestral de previsión perfecta, sin innovaciones, con las 38 ecuaciones de coffee_dynamics y la calibración steady_state_g26_r31. Ejecutar python scripts/equilibrio_base2026.py desde el repositorio con NumPy y SciPy.
 
+## Trayectorias de T1 2026 a T4 2036
+
+[Finanzas públicas](fiscal.svg) · [PIB, consumo y cambio real](actividad.svg) · [Inflación y política monetaria](precios.svg) · [Datos de los 44 trimestres](panel_trimestral.csv)
+
+Cada marca identifica un trimestre. Los círculos vacíos corresponden a datos de 2026 y los rombos al cierre estimado o a la base del índice cambiario. Los puntos llenos representan la solución de COFFEE. Las series de la simulación empiezan en T1 2027. Las celdas vacías indican que falta una cifra para ese concepto y periodo.
+
+### Cómo se obtiene el gasto primario en 2027
+
+En porcentaje del PIB de cada trimestre, las cuentas del modelo son las siguientes.
+
+| Trimestre | Ingresos | Intereses | Balance total | Gasto primario | Inversión pública | Consumo público |
+|---|---:|---:|---:|---:|---:|---:|
+| T1 2027 | 17,01 | 6,67 | −3,15 | 13,50 | −1,33 | 14,82 |
+| T2 2027 | 17,00 | 5,70 | −3,15 | 14,45 | 0,18 | 14,27 |
+| T3 2027 | 17,18 | 4,09 | −3,15 | 16,24 | 1,94 | 14,30 |
+| T4 2027 | 17,14 | 3,29 | −3,15 | 17,01 | 2,88 | 14,13 |
+
+La regla fija el balance total, por lo que el gasto primario equivale a los ingresos menos los intereses menos el balance total. De T1 a T4 los intereses caen 3,38 puntos del PIB y los ingresos suben 0,13. El gasto primario aumenta 3,52 puntos. La inversión aporta +4,21 y el consumo público −0,69. Los cambios se calculan antes del redondeo. La cantidad de consumo público por unidad de tendencia es fija, aunque su precio relativo y el PIB del trimestre cambian. Las transferencias son cero en esta calibración. La deuda doméstica de un trimestre transmite la tasa heredada al servicio de la deuda y la inversión pública ajusta para cumplir la regla.
+
+La caída grande del gasto primario se encuentra entre T4 2026 estimado (20,99 % del PIB del trimestre) y T1 2027 (13,50 %). Son dos coberturas y regímenes distintos. En 2026 se muestra el GNC, con estacionalidad y transferencias efectivas. COFFEE resuelve el presupuesto del sector público estilizado desde 2027. Para la inversión que incrementa el capital productivo de COFFEE falta una medición equivalente en T4 2026. La curva presupuestal del GNC se muestra por separado hasta septiembre. El valor negativo de T1 2027 limita la interpretación económica de toda esta rama.
+
+### Referencias de 2026
+
+* **Cuentas fiscales.** Los flujos observados de T1 a T3 provienen de la hoja «Trimestral ($MM)», en miles de millones de pesos. Se dividen por el PIB nominal original del trimestre. Se suma el préstamo neto al gasto para conciliar el balance publicado. Los flujos de T4 se calculan como el monto anual compatible con los cocientes del CARF menos la suma observada a septiembre. El PIB nominal anual es el del ejercicio. Su suma menos el PIB original observado hasta septiembre da el denominador de T4. La inversión presupuestal incluye pagos y deuda flotante y su cobertura difiere de la formación de capital del modelo. [Balance fiscal del GNC a septiembre de 2026, Ministerio de Hacienda](https://www.minhacienda.gov.co/documents/20119/421881/Balance+Fiscal+GNC+2004-2026+%28mensual+y+trimestral%29+P%C3%A1gina+web+%28sin+links%29+-+Septiembre+2026.xlsx) · [Cierre anual proyectado, CARF](https://www.carf.gov.co/documents/d/guest/pronunciamiento-ley-de-rescate-economico)
+* **Deuda.** Los datos de marzo y junio usan la deuda neta del GNC y el PIB acumulado de los últimos cuatro trimestres que reporta Hacienda en el gráfico 2 de cada cierre. En septiembre falta una referencia neta verificada. Diciembre usa el 60,2 % proyectado por el CARF. En COFFEE, el saldo al cierre se divide por la suma móvil del PIB nominal de cuatro trimestres. En T1, T2 y T3 de 2027 ese denominador todavía incluye trimestres de 2026, expresados en las unidades de la corrida. [Cierre fiscal T1](https://www.minhacienda.gov.co/documents/20119/3442874/Cierre%2BFiscal%2BSPNF%2B1T-2026%2B%281%29.pdf/27fd991f-7fe1-65c7-cc0a-426af3c7d69f) · [Cierre fiscal T2](https://www.minhacienda.gov.co/documents/20119/3637274/Cierre%2BFiscal%2BSPNF%2B2T-2026.pdf/c8c3ff82-e0c5-b37a-0d89-b43402cfd87d)
+* **Actividad.** El PIB real está ajustado por estacionalidad y calendario. Su promedio estimado de 2026 vale 100. La variación trimestral es frente al trimestre inmediato anterior y la interanual se calcula frente al mismo trimestre del año anterior. El consumo de hogares e ISFLH y su denominador usan precios corrientes y datos originales del DANE. Su última observación es T3 2026. El cambio real utiliza el nivel calibrado de T4 2026 como base. [PIB real](https://www.dane.gov.co/files/operaciones/PIB/anex-GastoConstantes-IIItrim2026.xlsx) · [PIB y consumo nominales](https://www.dane.gov.co/files/operaciones/PIB/anex-GastoCorriente-IIItrim2026.xlsx)
+* **Precios y tasas.** Se emplea el IPC de los meses de cierre. Las variaciones acumuladas desde diciembre de 2025 son 3,07 %, 4,77 % y 5,74 % a marzo, junio y septiembre de 2026. La proyección para diciembre es 7,1 %. La inflación interanual de los primeros tres trimestres de 2027 enlaza esas referencias con el índice de precios simulado. La tasa de política observada es la vigente en el último día del trimestre. Para T4 2026 se conserva la tasa de octubre. [IPC de marzo](https://www.dane.gov.co/files/operaciones/IPC/mar2026/graf-IPC-mar2026.html) · [IPC de junio](https://www.dane.gov.co/files/operaciones/IPC/jun2026/bol-IPC-jun2026.pdf) · [IPC de septiembre](https://www.dane.gov.co/files/operaciones/IPC/sep2026/bol-IPC-sep2026.pdf) · [Tasas de política del Banco de la República](https://suameca.banrep.gov.co/descarga-multiple-de-datos/) · [Informe de octubre](https://www.banrep.gov.co/sites/default/files/publicaciones/archivos/presentacion-informe-politica-monetaria-octubre-2026.pdf)
+
+Los insumos trimestrales están en [historia.csv](historia.csv). Para reproducir las figuras, ejecutar los dos scripts desde la raíz una vez instalados NumPy, SciPy y Matplotlib.
+
+```sh
+python scripts/equilibrio_base2026.py
+python scripts/graficar_equilibrio_base2026.py
+```
+
 ## Condiciones iniciales
 
 * La deuda neta proyectada por el CARF (60,2 % del PIB anual) aproxima el pasivo público agregado de COFFEE. Se distribuye según la composición interna/externa de la deuda bruta de octubre (938,780 y 261,459 billones de pesos). El modelo carece de una cuenta separada de activos del Tesoro. Referencia fiscal: [CARF, pronunciamiento 20](https://www.carf.gov.co/documents/d/guest/pronunciamiento-ley-de-rescate-economico).

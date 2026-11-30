@@ -8,6 +8,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'replication'))
 from coffee_long_debt import BatchCore
 from qz_solver import solve_qz
+from base2026_history import DEBT_RATIO_2026, POLICY_PCT_2026Q4, load_history
 import news_path
 
 
@@ -19,19 +20,14 @@ class OriginalEquations(BatchCore):
 model = OriginalEquations()
 output = ROOT / 'outputs' / 'equilibrio_base2026'
 output.mkdir(parents=True, exist_ok=True)
-# DANE expenditure, 2026Q3 vintage, table 2, B.1b, seasonally adjusted.
-volumes = [252551.314, 253029.412, 258279.906, 257212.291,
-           258421.725, 261591.235, 259546.211]
-nominal = [483762.676, 500315.050, 502076.010]
-volumes.append(sum(volumes[:4]) * 1.02 - sum(volumes[4:]))
-nominal.append(nominal[-1] * volumes[-1] / volumes[-2])
+_, volumes, nominal = load_history(output)
 history = model.ss.copy()
 growth = model.s['G']
 for j in range(1, 5):
     history[f'y{j}'] = volumes[-1-j] / volumes[-1] * growth**j
-stock = .602 * sum(nominal) / nominal[-1]
+stock = DEBT_RATIO_2026 * sum(nominal) / nominal[-1]
 domestic = 938.780 / (938.780 + 261.459)
-history.update(b=stock*domestic, bgf=stock*(1-domestic)/history['Z'], R=1.1225**.25)
+history.update(b=stock*domestic, bgf=stock*(1-domestic)/history['Z'], R=(1+POLICY_PCT_2026Q4/100)**.25)
 initial = model.pack(history)
 status, transition, _ = solve_qz(*model.linearize())
 assert transition is not None, status
@@ -64,7 +60,9 @@ for t, current in enumerate(path):
                      primary_deficit=v['dp']/d['y'],deficit=v['dt']/d['y'],
                      public_investment=v['pdF']*d['ig']/d['y'],
                      real_fx=100*d['Z']/history['Z'],policy=100*(d['R']**4-1),
-                     debt=(d['b']+d['Z']*d['bgf'])*factor*price))
+                     debt=(d['b']+d['Z']*d['bgf'])*factor*price,
+                     public_consumption=v['pdF']*model.s['cg']/d['y'],
+                     transfers=model.s['tl']/d['y']))
     lag=current
 
 def save(name, records):

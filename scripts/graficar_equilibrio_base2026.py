@@ -1,101 +1,238 @@
-"""Render annual paths and reconstruct inflation directly from the saved price index."""
+"""Quarterly figures for the calibrated COFFEE baseline; percentages use quarterly flows."""
 import csv
+import sys
 from pathlib import Path
+
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
+from matplotlib.lines import Line2D
 from matplotlib.ticker import FuncFormatter, MaxNLocator
 
-folder = Path(__file__).resolve().parents[1] / "outputs" / "equilibrio_base2026"
-def read(name):
-    with (folder / name).open(encoding="utf-8-sig") as f:
-        rows = list(csv.DictReader(f))
-    return {k: np.array([float(r[k]) for r in rows]) for k in rows[0]}
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "replication"))
+from base2026_history import DEBT_RATIO_2026, POLICY_PCT_2026Q4, load_history
 
-a = read("anual.csv")
-q = read("trimestres.csv")
-years = a["year"]
-price = np.r_[1., q["price"]]  # 2026Q4 = 1
-quarterly = 100 * (price[1:] / price[:-1] - 1)
-december = price[::4]
-annual = 100 * (december[1:] / december[:-1] - 1)
-assert np.allclose(np.prod((1 + quarterly/100).reshape(-1,4),axis=1),1+annual/100)
-with (folder/"inflacion.csv").open("w",newline="",encoding="utf-8") as f:
-    w=csv.writer(f)
-    w.writerow(["year","quarter","inflation_qoq_pct","inflation_q4_q4_pct"])
-    for i,rate in enumerate(quarterly):
-        w.writerow([int(q["year"][i]),int(q["quarter"][i]),rate,annual[i//4] if i%4==3 else ""])
+FOLDER = ROOT / "outputs" / "equilibrio_base2026"
+IPC_CIERRE_2026 = 7.1
 
-# References for 2026 only. The saved simulation starts in 2027.
-# CARF pronunciamiento 20; DANE national accounts through September;
-# Banco de la República October 2026 forecast and October policy decision.
-reference = dict(real_gdp_index=100.,growth_pct=2.,consumption=73.2,
-                 real_fx_q4=100.,total_spend=23.8,revenues=16.,primary_spend=19.9,
-                 primary_deficit=3.9,deficit=7.8,debt=60.2,interest=3.9,
-                 public_investment=np.nan,policy_q4=12.25)
-for field, value in reference.items():
-    a[field] = np.r_[value, a[field]]
-years = np.r_[2026, years]
-annual = np.r_[7.1, annual]
-# Estimated Dec/Sep change implied by forecast Dec/Dec and observed Sep/Dec.
-quarter_reference = 100 * (1.071 / 1.0574 - 1)
 
-plt.rcParams.update({"font.size":10,"font.family":"DejaVu Sans","svg.fonttype":"none",
-                     "axes.spines.top":False,"axes.spines.right":False,"axes.spines.left":False,
-                     "axes.edgecolor":"#A8B5BC","axes.titleweight":"bold","axes.titlelocation":"left"})
-colors=["#006D77","#AB481F","#575691"]
-def panel(ax,x,title,unit,series,quarter=False):
-    ax.set_title(title,pad=9)
-    ax.set_ylabel(unit)
-    ax.grid(axis="y",color="#DDE4E6",linewidth=.75)
+def quarter_data():
+    obs, real_history, nominal_sa = load_history(FOLDER)
+    obs = obs[obs["year"] == 2026]
+    sim = np.genfromtxt(FOLDER / "trimestres.csv", names=True, delimiter=",")
+    annual = np.genfromtxt(FOLDER / "anual.csv", names=True, delimiter=",")
+    periods = 4 * sim["year"] + sim["quarter"] - 1
+    np.testing.assert_array_equal(periods, np.arange(4 * 2027, 4 * 2037))
+
+    # Quarterly GDP in 2026Q4 model units is re-expressed on the same DANE scale.
+    real = np.r_[real_history, sim["real_y"] * real_history[-1]]
+    nominal_year = sum(nominal_sa)
+    nominal_original = np.r_[obs["gdp_nom_original"], nominal_year - sum(obs["gdp_nom_original"])]
+    nominal_model = np.r_[nominal_sa / nominal_sa[-1], sim["nominal_y"]]
+    four_quarters = np.convolve(nominal_model, np.ones(4), mode="valid")
+    debt_share = 100 * sim["debt"] / four_quarters[1:]
+
+    # The workbook's net lending enters the official balance separately.
+    effective_spend = obs["spend_gnc"] + obs["net_lending_gnc"]
+    np.testing.assert_allclose(obs["rev_gnc"] - effective_spend, obs["balance_gnc"])
+
+    def fiscal_2026(first_three, annual_share):
+        q4 = annual_share * nominal_year - first_three.sum()
+        return 100 * np.r_[first_three, q4] / nominal_original
+
+    # Annual CARF references: revenue 16.0%, primary deficit 3.9%, total deficit 7.8%.
+    revenue = fiscal_2026(obs["rev_gnc"], .160)
+    total_balance = fiscal_2026(obs["balance_gnc"], -.078)
+    interest = fiscal_2026(obs["interest_gnc"], .078 - .039)
+    spending = revenue - total_balance
+    primary_spending = spending - interest
+
+    # Historical CPI compares quarter-end months. COFFEE's price index is anchored
+    # at December 2026, so the first three forward-looking YoY observations straddle the join.
+    cpi_2026 = 1 + np.r_[obs["ipc_ytd_pct"], IPC_CIERRE_2026] / 100
+    cpi = np.r_[cpi_2026, cpi_2026[-1] * sim["price"]]
+    inflation_qoq = 100 * (cpi / np.r_[1., cpi[:-1]] - 1)
+    inflation_yoy = np.r_[obs["ipc_yoy_pct"], IPC_CIERRE_2026,
+                          100 * (cpi[4:] / cpi[:-4] - 1)]
+
+    # Missing history stays missing, particularly productive investment vs. the
+    # GNC fiscal investment category. They are displayed as separate series.
+    missing_year = np.full(4, np.nan)
+    no_simulation = np.full(len(sim), np.nan)
+    out = {
+        "pib_real_indice": 100 * real[4:] / np.mean(real_history[-4:]),
+        "pib_var_trimestral_pct": 100 * (real[4:] / real[3:-1] - 1),
+        "pib_var_interanual_pct": 100 * (real[4:] / real[:-4] - 1),
+        "consumo_privado_pct_pib": np.r_[100 * obs["cons_nom_original"] / nominal_original[:3],
+                                        np.nan, 100 * sim["consumption"]],
+        "cambio_real_indice": np.r_[np.full(3, np.nan), 100., sim["real_fx"]],
+        "ingresos_pct_pib": np.r_[revenue, 100 * sim["revenues"]],
+        "gasto_primario_pct_pib": np.r_[primary_spending, 100 * sim["primary_spend"]],
+        "intereses_pct_pib": np.r_[interest, 100 * sim["interest"]],
+        "gasto_total_pct_pib": np.r_[spending, 100 * sim["total_spend"]],
+        "balance_primario_pct_pib": np.r_[total_balance + interest, -100 * sim["primary_deficit"]],
+        "balance_total_pct_pib": np.r_[total_balance, -100 * sim["deficit"]],
+        "inversion_publica_coffee_pct_pib": np.r_[missing_year, 100 * sim["public_investment"]],
+        "inversion_presupuestal_gnc_pct_pib": np.r_[100 * obs["budget_investment_gnc"] /
+                                                   nominal_original[:3], np.nan, no_simulation],
+        "consumo_publico_coffee_pct_pib": np.r_[missing_year, 100 * sim["public_consumption"]],
+        "transferencias_coffee_pct_pib": np.r_[missing_year, 100 * sim["transfers"]],
+        "deuda_pct_pib_4t": np.r_[obs["debt_net_pct"], 100 * DEBT_RATIO_2026, debt_share],
+        "inflacion_trimestral_pct": inflation_qoq,
+        "inflacion_interanual_pct": inflation_yoy,
+        "tasa_politica_ea_pct": np.r_[obs["policy_end_pct"], POLICY_PCT_2026Q4, sim["policy"]],
+    }
+    np.testing.assert_allclose(out["ingresos_pct_pib"] - out["gasto_primario_pct_pib"],
+                               out["balance_primario_pct_pib"], atol=1e-10)
+    np.testing.assert_allclose(out["balance_primario_pct_pib"] - out["intereses_pct_pib"],
+                               out["balance_total_pct_pib"], atol=1e-10)
+    np.testing.assert_allclose(sim["primary_spend"], sim["public_investment"] +
+                               sim["public_consumption"] + sim["transfers"], atol=1e-12)
+    np.testing.assert_allclose(debt_share[3::4], annual["debt"], atol=1e-10)
+    np.testing.assert_allclose(out["pib_real_indice"][4:].reshape(-1, 4).mean(axis=1),
+                               annual["real_gdp_index"], atol=1e-10)
+    for name, reference in [("ingresos_pct_pib", 16.), ("gasto_primario_pct_pib", 19.9),
+                            ("balance_primario_pct_pib", -3.9), ("balance_total_pct_pib", -7.8)]:
+        np.testing.assert_allclose(np.average(out[name][:4], weights=nominal_original), reference)
+    return out, sim
+
+
+def write_tables(data, sim):
+    with (FOLDER / "panel_trimestral.csv").open("w", newline="", encoding="utf-8") as f:
+        writer = csv.writer(f)
+        writer.writerow(["periodo", "origen", *data])
+        for i in range(len(data["pib_real_indice"])):
+            label = f"{2026 + i // 4}-T{1 + i % 4}"
+            origin = "COFFEE" if i >= 4 else ("cierre estimado/base" if i == 3 else "observado")
+            values = [f"{v[i]:.10f}" if np.isfinite(v[i]) else "" for v in data.values()]
+            writer.writerow([label, origin, *values])
+
+    # Preserve the original 2027–36 inflation export with its previous schema.
+    price = np.r_[1., sim["price"]]
+    rate = 100 * (price[1:] / price[:-1] - 1)
+    q4_prices = price[::4]
+    annual = 100 * (q4_prices[1:] / q4_prices[:-1] - 1)
+    np.testing.assert_allclose(data["inflacion_trimestral_pct"][4:], rate, atol=1e-10)
+    np.testing.assert_allclose(data["inflacion_interanual_pct"][7::4], annual, atol=1e-10)
+    with (FOLDER / "inflacion.csv").open("w", newline="", encoding="utf-8") as f:
+        writer = csv.writer(f)
+        writer.writerow(["year", "quarter", "inflation_qoq_pct", "inflation_q4_q4_pct"])
+        for i, value in enumerate(rate):
+            writer.writerow([int(sim["year"][i]), int(sim["quarter"][i]), value,
+                             annual[i // 4] if i % 4 == 3 else ""])
+
+
+INK = "#213540"
+TEAL = "#006E70"
+BLUE = "#325BA1"
+RUST = "#A54522"
+PLUM = "#755080"
+GRAY = "#626D76"
+QUARTERS = np.arange(44)
+
+
+def panel(ax, title, unit, series, data):
+    ax.axvspan(-.5, 3.5, color="#F2F5F7", zorder=0)
+    for year_end in range(3, 43, 4):
+        ax.axvline(year_end + .5, color="#CAD3D8", lw=.7, zorder=0)
+    handles = []
+    for key, label, color, style in series:
+        y = data[key]
+        ax.plot(QUARTERS[:3], y[:3], color=color, ls=":", lw=1.4, marker="o",
+                markersize=4.2, mfc="white", mec=color)
+        if np.isfinite(y[3]):
+            ax.plot([2, 3], y[2:4], color=color, ls=":", lw=1.2)
+            ax.plot(3, y[3], marker="D", ms=5.4, mfc="white", mec=color, mew=1.5)
+        ax.plot(QUARTERS[4:], y[4:], color=color, ls=style, lw=1.9,
+                marker="o", markersize=3.1, zorder=3)
+        handles.append(Line2D([], [], color=color, lw=2, ls=style, label=label))
+    if ax.get_ylim()[0] < 0 < ax.get_ylim()[1]:
+        ax.axhline(0, color="#667A83", linewidth=1, linestyle=(0, (3, 3)), zorder=1)
+    ax.set_xlim(-.5, 43.5)
+    ax.margins(y=.15)
+    ax.set_title(title, loc="left", fontsize=12, fontweight="bold", color=INK, pad=7)
+    ax.set_ylabel(unit, fontsize=9, color=INK)
+    ax.set_xticks(QUARTERS, [f"T{q % 4 + 1}" for q in QUARTERS], fontsize=8, color=INK)
+    for year in range(2026, 2037):
+        ax.text(1.5 + 4 * (year - 2026), -.19, str(year), transform=ax.get_xaxis_transform(),
+                ha="center", va="top", fontsize=9.5, fontweight="bold", color=INK)
+    ax.yaxis.set_major_locator(MaxNLocator(nbins=4))
+    ax.yaxis.set_major_formatter(FuncFormatter(lambda v, _: f"{v:g}".replace("-", "−").replace(".", ",")))
+    ax.grid(axis="y", color="#DFE5E8", lw=.7)
     ax.set_axisbelow(True)
-    for i,(label,y) in enumerate(series):
-        ax.plot(x[1:],y[1:],color=colors[i],label=label,marker=["o","s","D"][i],ms=4,lw=2)
-        if np.isfinite(y[0]):
-            ax.plot(x[:2],y[:2],color=colors[i],lw=1.2,ls=":",zorder=1)
-            ax.plot(x[0],y[0],marker=["o","s","D"][i],mfc="white",mec=colors[i],mew=1.6,ms=6)
-    ax.set_xlim(x[0]-.28,x[-1]+.28)
-    if title == 'Balance primario y balance total':
-        ax.axhline(0,color='#59666B',linewidth=1,linestyle='--')
-    if len(series)>1:
-        ax.legend(loc="best",fontsize=8,framealpha=.93)
-    ticks=x if quarter else [2026,2027,2029,2031,2033,2036]
-    ax.set_xticks(ticks,labels=[("T4 26" if t==0 else f"T{int(t)} 27") if quarter else str(int(t)) for t in ticks])
-    ax.yaxis.set_major_locator(MaxNLocator(nbins=5))
-    ax.yaxis.set_major_formatter(FuncFormatter(lambda y,_: f"{y:g}".replace(".",",")))
-    ax.tick_params(length=0,pad=5)
-    ax.margins(x=.045,y=.16)
+    ax.tick_params(axis="y", length=0, labelsize=9, pad=4)
+    ax.tick_params(axis="x", length=2, color="#C0CBD0", pad=3)
+    if len(series) > 1:
+        ax.legend(handles=handles, loc="lower right", bbox_to_anchor=(1., 1.01),
+                  borderaxespad=0., frameon=False, ncol=len(series), columnspacing=1.3,
+                  handlelength=2.4, fontsize=8.5)
 
-def figure(name,title,items):
-    fig,axes=plt.subplots(2,2,figsize=(10.3,6.4))
-    fig.subplots_adjust(left=.095,right=.98,bottom=.09,top=.84,wspace=.27,hspace=.58)
-    fig.suptitle(title,x=.06,y=.97,ha="left",fontsize=18,fontweight="bold")
-    notes = {"actividad":"Consumo 2026 observado a septiembre. PIB y cambio real con base 100.",
-             "fiscal":"GNC 2026 según el CARF. Inversión pública comparable disponible desde 2027.",
-             "precios":"Inflación 2026 estimada a diciembre. Tasa de política de octubre mantenida al cierre."}
-    fig.text(.06,.89,"Marcador vacío: referencia 2026   ·   Marcador lleno: COFFEE desde 2027",fontsize=10)
-    fig.text(.06,.015,notes[name],fontsize=9,color="#495963")
-    for ax,args in zip(axes.flat,items):
-        panel(ax,*args)
-    for extension in ["svg","png"]:
-        fig.savefig(folder/f"{name}.{extension}",dpi=140)
+
+def figure(filename, heading, panels, footer, data):
+    height = 2.18 * len(panels) + 1.45
+    fig, axes = plt.subplots(len(panels), 1, figsize=(12.7, height))
+    fig.subplots_adjust(left=.085, right=.985, top=1-.97/height, bottom=.93/height, hspace=.95)
+    fig.text(.035, 1-.28/height, heading, fontsize=19, fontweight="bold", va="center", color=INK)
+    fig.text(.036, 1-.61/height,
+             "○  2026 observado      ◇  T4 2026 estimado o base del índice      ●  COFFEE desde T1 2027",
+             fontsize=10, color=GRAY)
+    for ax, specs in zip(axes, panels):
+        panel(ax, *specs, data=data)
+    fig.text(.036, .12/height, footer, color=GRAY, fontsize=9, va="bottom")
+    for suffix in ["svg", "png"]:
+        fig.savefig(FOLDER / f"{filename}.{suffix}", dpi=150, facecolor="white",
+                    metadata={"Date": None} if suffix == "svg" else None)
     plt.close(fig)
 
-figure("actividad","Actividad y tasa de cambio real · 2026–2036",[
-    (years,"PIB real","2026 = 100",[("PIB",a["real_gdp_index"])]),
-    (years,"Crecimiento del PIB real","% anual",[("Crecimiento",a["growth_pct"])]),
-    (years,"Consumo privado","% del PIB",[("Consumo",a["consumption"])]),
-    (years,"Tasa de cambio real al cierre","2026-T4 = 100",[("Cambio real",a["real_fx_q4"])])])
-figure("fiscal","Finanzas públicas · 2026–2036",[
-    (years,"Ingresos y gastos","% del PIB",[("Gasto total",a["total_spend"]),("Ingresos",a["revenues"]),("Gasto primario",a["primary_spend"])]),
-    (years,"Balance primario y balance total","% del PIB",[("Balance primario",-a["primary_deficit"]),("Balance total",-a["deficit"])]),
-    (years,"Deuda pública al cierre","% del PIB anual",[("Deuda",a["debt"])]),
-    (years,"Intereses e inversión pública","% del PIB",[("Intereses",a["interest"]),("Inversión pública",a["public_investment"])])])
-quarters=np.arange(5)
-figure("precios","Inflación, política monetaria y ajuste inicial",[
-    (years,"Inflación al cierre","% T4 contra T4",[("Inflación",annual)]),
-    (years,"Tasa de política al cierre","% efectivo anual",[("Política",a["policy_q4"])]),
-    (quarters,"Inflación trimestral","% frente al trimestre previo",[("Inflación",np.r_[quarter_reference,quarterly[:4]])],True),
-    (quarters,"Inversión pública trimestral","% del PIB trimestral",[("Inversión pública",np.r_[np.nan,100*q["public_investment"][:4]])],True)])
-print("Inflación anual",annual.round(3),"Trimestral 2027",quarterly[:4].round(3))
+
+def render(data):
+    plt.rcParams.update({"font.family": "DejaVu Sans", "svg.fonttype": "none",
+                         "svg.hashsalt": "coffee-trimestral", "axes.spines.top": False,
+                         "axes.spines.right": False, "axes.spines.left": False,
+                         "axes.edgecolor": "#CAD3D8", "ytick.color": INK})
+    pct = "% del PIB trimestral"
+    figure("fiscal", "Cuentas fiscales por trimestre", [
+        ("Ingresos y gastos", pct, [
+            ("gasto_total_pct_pib", "Gasto total", PLUM, "-."),
+            ("gasto_primario_pct_pib", "Gasto primario", TEAL, "-"),
+            ("ingresos_pct_pib", "Ingresos", BLUE, "--")]),
+        ("Inversión e intereses", pct, [
+            ("inversion_publica_coffee_pct_pib", "Inversión COFFEE", TEAL, "-"),
+            ("inversion_presupuestal_gnc_pct_pib", "Inversión presupuestal GNC", GRAY, ":"),
+            ("intereses_pct_pib", "Intereses", RUST, "--")]),
+        ("Balance primario y balance total", pct, [
+            ("balance_primario_pct_pib", "Balance primario", TEAL, "-"),
+            ("balance_total_pct_pib", "Balance total", PLUM, "--")]),
+        ("Deuda pública al cierre", "% del PIB de 4 trimestres", [
+            ("deuda_pct_pib_4t", "Deuda", BLUE, "-")]),
+    ], "En 2026 se muestra el Gobierno Nacional Central. La inversión presupuestal y la formación de capital de COFFEE tienen distinta cobertura.\n"
+       "Los flujos de T4 2026 se infieren del cierre anual del CARF. Un balance positivo indica superávit.", data)
+    figure("actividad", "Actividad económica y tasa de cambio por trimestre", [
+        ("Nivel del PIB real", "Promedio 2026 = 100", [
+            ("pib_real_indice", "PIB real", TEAL, "-")]),
+        ("Crecimiento del PIB real", "%", [
+            ("pib_var_trimestral_pct", "Frente al trimestre anterior", TEAL, "-"),
+            ("pib_var_interanual_pct", "Frente al mismo trimestre del año anterior", BLUE, "--")]),
+        ("Consumo privado", pct, [
+            ("consumo_privado_pct_pib", "Consumo", TEAL, "-")]),
+        ("Tasa de cambio real", "T4 2026 = 100", [
+            ("cambio_real_indice", "Cambio real", BLUE, "-")]),
+    ], "PIB real ajustado por estacionalidad en 2026. Consumo observado hasta T3 2026.\n"
+       "En el índice de tasa de cambio real, un aumento indica depreciación.", data)
+    figure("precios", "Inflación y política monetaria por trimestre", [
+        ("Inflación del trimestre", "% trimestre a trimestre", [
+            ("inflacion_trimestral_pct", "Inflación trimestral", RUST, "-")]),
+        ("Inflación de los últimos cuatro trimestres", "% interanual", [
+            ("inflacion_interanual_pct", "Inflación interanual", TEAL, "-")]),
+        ("Tasa de política monetaria", "% efectivo anual", [
+            ("tasa_politica_ea_pct", "Política", BLUE, "-")]),
+    ], "IPC de marzo, junio y septiembre de 2026. Diciembre estimado con la proyección de inflación interanual de 7,1 %.\n"
+       "La tasa de política de T4 2026 supone que el 12,25 % de octubre se mantiene hasta diciembre.", data)
+
+
+if __name__ == "__main__":
+    data, simulation = quarter_data()
+    write_tables(data, simulation)
+    render(data)
