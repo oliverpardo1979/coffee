@@ -174,6 +174,7 @@ def preparar_cierre(*, guardar_estimaciones=False):
     }
     cierre["posicion_y_costo_externos_estimados_2026t4"] = {
         "cobertura_bf": externa["cobertura"],
+        "decisiones": externa["decisiones"],
         "lectura": "Calibración provisional de las condiciones iniciales, con información hasta el 30 de noviembre.",
         "neto_privado_aproximado_millones_usd": externa["diciembre_estimado"]["neto"],
         "unidades_modelo": externa["unidades_modelo"],

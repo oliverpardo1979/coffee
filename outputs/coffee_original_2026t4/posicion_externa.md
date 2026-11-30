@@ -4,6 +4,8 @@ Con información disponible el 30 de noviembre de 2026, estimamos para diciembre
 
 ## Posición externa
 
+Para representar el bono, se acordó incluir títulos de deuda, préstamos a terceros y moneda y depósitos. El tratamiento por propiedad se documenta más abajo. [Registro de decisiones](registro_decisiones.md)
+
 En el artículo, el bono agregado de los hogares es $B^f_t=(1-f)B^{o,f}_t$. Una posición positiva representa un activo frente al exterior. La ecuación 53 incorpora la razón $S_t(B^{g,f}_t-B^f_t)/(\mathrm{PIB}_t)$ y la deuda pública interna respecto de sus referencias. La estimación ya agrega el sector residente. La deuda pública y las reservas del banco central se identifican por separado desde la selección de sectores. [COFFEE, mercado externo](https://repositorio.banrep.gov.co/server/api/core/bitstreams/55a2ff84-61be-4a3e-ad3d-7421b7dff87c/content#page=19) · [Agregación de hogares](https://repositorio.banrep.gov.co/server/api/core/bitstreams/55a2ff84-61be-4a3e-ad3d-7421b7dff87c/content#page=29)
 
 | Millones de USD equivalentes | Activos estimados | Pasivos estimados | Activos menos pasivos |
@@ -26,6 +28,8 @@ Repetimos este procedimiento para los nueve diciembres de 2017–2025. El error 
 Con la TRM de cierre supuesta de 3.498,46 pesos por dólar, el saldo central equivale a −30,35 billones de pesos. El PIB anual estimado es 1.992,85 billones y el PIB nominal trimestral usado para COFFEE es 522,60 billones. De ahí se obtienen $Zb^f/y=-0,05807$ y $Z(b^{g,f}-b^f)/y=0,59841$, incluida la deuda externa bruta del GNC estimada previamente. Para inicializar los niveles estacionarizados se requieren las escalas de producto y de tipo de cambio real. La prima depende además de las referencias de largo plazo y de la deuda interna. [Deuda y denominadores](deuda_y_activos.md)
 
 ## Costo del financiamiento
+
+Proponemos interpretar el bono como un contrato a un trimestre. Por cada USD 100 que se reciben el 31 de diciembre de 2026, se devuelven aproximadamente USD 101,54 el 31 de marzo de 2027. Esta convención está pendiente de confirmación. Estimar el pago de intereses de la cartera que Colombia contrató en años anteriores requiere sus cupones, saldos y fechas de pago.
 
 COFFEE tiene un bono externo de un trimestre. Hogares y Gobierno afrontan la misma tasa nominal. El contrato de 2026-T4 remunera el saldo heredado en 2027-T1. El nuevo contrato emitido en 2027-T1 se valora dentro del equilibrio de ese trimestre. [COFFEE, ecuaciones 45, 52 y 53](https://repositorio.banrep.gov.co/server/api/core/bitstreams/55a2ff84-61be-4a3e-ad3d-7421b7dff87c/content#page=19)
 

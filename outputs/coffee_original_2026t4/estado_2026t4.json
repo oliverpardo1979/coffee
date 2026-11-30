@@ -169,6 +169,15 @@
   },
   "posicion_y_costo_externos_estimados_2026t4": {
     "cobertura_bf": "Títulos, préstamos ajenos a inversión directa y depósitos de S122 + S1Z (incluidas empresas públicas).",
+    "decisiones": {
+      "instrumentos_acordados": [
+        "titulos_de_deuda",
+        "prestamos_a_terceros",
+        "moneda_y_depositos"
+      ],
+      "propiedad": "Aproximación institucional. El control privado de los activos queda por identificar.",
+      "tasa": "Se propone el costo de contratar el bono por un trimestre. Pendiente de confirmación."
+    },
     "lectura": "Calibración provisional de las condiciones iniciales, con información hasta el 30 de noviembre.",
     "neto_privado_aproximado_millones_usd": -8674.000525815994,
     "unidades_modelo": {

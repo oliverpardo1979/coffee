@@ -5,6 +5,15 @@
   "unidad_saldos": "millones de USD equivalentes",
   "convencion": "Activos menos pasivos, positivo si acreedor",
   "cobertura": "Títulos, préstamos ajenos a inversión directa y depósitos de S122 + S1Z (incluidas empresas públicas).",
+  "decisiones": {
+    "instrumentos_acordados": [
+      "titulos_de_deuda",
+      "prestamos_a_terceros",
+      "moneda_y_depositos"
+    ],
+    "propiedad": "Aproximación institucional. El control privado de los activos queda por identificar.",
+    "tasa": "Se propone el costo de contratar el bono por un trimestre. Pendiente de confirmación."
+  },
   "pii_junio": {
     "activos": 81435.04500871817,
     "pasivos": 86954.43964648676,
