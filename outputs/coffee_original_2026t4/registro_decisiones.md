@@ -4,6 +4,14 @@
 
 [Estado inicial reconstruido](estado_2026t4.json) · [164 observaciones recuperadas](fuentes_20261130/observaciones.csv) · [87 trimestres de balances fiscales y PIB](fuentes_20261130/panel_fiscal_pib.csv) · [Catálogo con fuentes, unidades y método](fuentes_20261130/catalogo.json) · [Calibración fiscal parcial](calibracion_parcial_regla_48.json)
 
+## Equilibrio y solución numérica
+
+El criterio para presentar una trayectoria como equilibrio es la [definición del manuscrito](https://oliverpardoeconomia.com/investigacion/coffee#equilibrio). Cada corrida identifica estados iniciales, parámetros, información de los agentes y régimen de política. La verificación abarca optimalidad de los agentes, vaciamiento de mercados, presupuestos, reglas de política, factibilidad de cada trimestre y coherencia de las expectativas. En una transición numérica se documentan además los residuos por bloque y la sensibilidad a la condición terminal y al horizonte.
+
+Al 30 de noviembre de 2026, el [núcleo dinámico](../../replication/coffee_dynamics.py) resuelve una especificación con 38 condiciones independientes, IVA fijo y meta constante de balance total. La [aproximación lineal local](../../replication/qz_solver.py) determina la condición terminal y el [método de Newton](../../replication/news_path.py) resuelve conjuntamente los trimestres bajo previsión perfecta. En el [ejercicio anterior desde 2026-T4](../equilibrio_base2026/README.md#resultado-y-prueba-de-factibilidad), dos soluciones algebraicas con residuos pequeños requerían inversión pública bruta de −1,33 % y −1,58 % del PIB trimestral en 2027-T1. Ambas incumplen el piso acordado.
+
+Para la aplicación vigente, el [módulo de la regla fiscal](../../replication/regla_fiscal_48.py) calcula la meta primaria y la combinación de inversión e IVA a precios, base gravable y PIB dados. Sus [pruebas](../../scripts/test_regla_fiscal_48.py) cubren esa operación por separado. Falta incorporar la regla al sistema simultáneo para que consumidores y productores respondan al IVA y el cambio en la base gravable vuelva al presupuesto del mismo trimestre. El vector inicial y los parámetros pendientes se detallan en los 16 asuntos de este registro.
+
 ## Crecimiento, inflación y tasas
 
 | Fecha y alcance | Decisión o dato | Fundamento y vigencia |
