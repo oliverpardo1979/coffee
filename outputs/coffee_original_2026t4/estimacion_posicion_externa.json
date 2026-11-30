@@ -1,0 +1,164 @@
+{
+  "fecha_corte": "2026-11-30",
+  "fecha_estado_estimado": "2026-12-31",
+  "primer_pago": "2027-T1",
+  "unidad_saldos": "millones de USD equivalentes",
+  "convencion": "Activos menos pasivos, positivo si acreedor",
+  "cobertura": "Títulos, préstamos ajenos a inversión directa y depósitos de S122 + S1Z (incluidas empresas públicas).",
+  "pii_junio": {
+    "activos": 81435.04500871817,
+    "pasivos": 86954.43964648676,
+    "neto": -5519.394637768593
+  },
+  "diciembre_estimado": {
+    "activos": 81435.04500871817,
+    "pasivos": 90109.04553453416,
+    "neto": -8674.000525815994
+  },
+  "diciembre_por_instrumento": {
+    "titulos": {
+      "activos": 50761.60152625429,
+      "pasivos": 30193.230368140088,
+      "neto": 20568.371158114205,
+      "pasivos_pii_junio": 29497.184634123103,
+      "variacion_deuda_junio_agosto": 696.0457340169851
+    },
+    "prestamos": {
+      "activos": 8612.8158409903,
+      "pasivos": 59091.27562836255,
+      "neto": -50478.45978737225,
+      "pasivos_pii_junio": 56632.715474332144,
+      "variacion_deuda_junio_agosto": 2458.560154030408
+    },
+    "depositos": {
+      "activos": 22060.62764147357,
+      "pasivos": 824.53953803152,
+      "neto": 21236.08810344205,
+      "pasivos_pii_junio": 824.53953803152,
+      "variacion_deuda_junio_agosto": 0.0
+    }
+  },
+  "comparacion_historica": {
+    "constante_error_absoluto_medio": 2795.394685747837,
+    "estacional_error_absoluto_medio": 2958.7055792010597,
+    "resultados_por_anio": [
+      {
+        "anio": 2017,
+        "neto_pii_diciembre": -9043.83626376457,
+        "error_constante": -3055.1652851906038,
+        "error_estacional": -3348.9130955622386
+      },
+      {
+        "anio": 2018,
+        "neto_pii_diciembre": -11047.937387697893,
+        "error_constante": 2735.9574411498033,
+        "error_estacional": 3046.860579843509
+      },
+      {
+        "anio": 2019,
+        "neto_pii_diciembre": -14592.978144763365,
+        "error_constante": 3515.16062773428,
+        "error_estacional": 4383.265802022623
+      },
+      {
+        "anio": 2020,
+        "neto_pii_diciembre": -9347.748229013021,
+        "error_constante": -3351.011416750691,
+        "error_estacional": -2407.694799496152
+      },
+      {
+        "anio": 2021,
+        "neto_pii_diciembre": -7690.40387986727,
+        "error_constante": -3450.310801304404,
+        "error_estacional": -2358.0087330698225
+      },
+      {
+        "anio": 2022,
+        "neto_pii_diciembre": -10451.362085361332,
+        "error_constante": 242.91119572856405,
+        "error_estacional": -938.8896799748836
+      },
+      {
+        "anio": 2023,
+        "neto_pii_diciembre": -8279.96685213619,
+        "error_constante": -1666.3409681020712,
+        "error_estacional": -2918.0605439409846
+      },
+      {
+        "anio": 2024,
+        "neto_pii_diciembre": -8031.899751048375,
+        "error_constante": 415.9003588962805,
+        "error_estacional": 681.2167702541628
+      },
+      {
+        "anio": 2025,
+        "neto_pii_diciembre": -4705.623299530707,
+        "error_constante": -6725.794076873834,
+        "error_estacional": -6545.440208645159
+      }
+    ],
+    "diciembre_2026_alternativa_estacional": {
+      "activos": 86093.80337339536,
+      "pasivos": 92589.1238590058,
+      "neto": -6495.320485610442
+    }
+  },
+  "empresas_publicas_y_privadas": {
+    "pasivos_estrictamente_privados_agosto_faciales": 56420.19409087991,
+    "pasivos_empresas_publicas_agosto_faciales": 34243.311433024624,
+    "pasivos_totales_agosto_faciales": 90663.50552390453,
+    "diferencia_pasivo_puente_pii_menos_facial": -554.4599893703707,
+    "saldo_privado_si_todos_los_activos_fueran_privados": 25014.85091783826,
+    "fraccion_privada_activos_necesaria_para_neto_cero": 0.692824496932982
+  },
+  "sensibilidad_cobertura": {
+    "proveedores": {
+      "activos": 2199.9726565918104,
+      "pasivos": 6748.424506115681,
+      "neto": -4548.45184952387
+    },
+    "neto_con_proveedores": -13222.452375339864,
+    "pasivos_vinculadas_identificados_empresas_agosto": 34242.480224180385,
+    "activos_vinculadas_pais_junio": 3074.7352989899996,
+    "pasivos_vinculadas_pais_junio": 35491.178369350404,
+    "neto_con_proveedores_y_vinculadas_rango": [
+      -47464.93259952025,
+      -44390.19730053025
+    ]
+  },
+  "unidades_modelo": {
+    "trm_cop_usd": 3498.46,
+    "pib_anual_billones_cop": 1992.8511169387148,
+    "pib_trimestral_modelo_billones_cop": 522.6026681829636,
+    "bf_neto_billones_cop": -30.345643879546223,
+    "bf_neto_pct_pib_anual": -1.522725085763616,
+    "z_bf_sobre_y": -0.05806637762691672,
+    "z_bgf_sobre_y": 0.540341415549072,
+    "z_bgf_menos_bf_sobre_y": 0.5984077931759887
+  },
+  "costo_externo": {
+    "dias_2027t1": 90,
+    "plazos_observados_dias": [
+      80,
+      149
+    ],
+    "peso_bono_abril": 0.14492753623188406,
+    "tasa_libre_pct_anual_simple": 4.31,
+    "margen_soberano_90d_pb_anuales": 193.7826086956522,
+    "tasa_externa_pct_anual_simple": 6.247826086956522,
+    "interes_pct_2027t1": 1.540559857057766,
+    "factor_r_estrella_trimestral": 1.010627397260274,
+    "factor_rf_heredado": 1.0154055985705777,
+    "prima_neta_multiplicativa_trimestral": 0.004727955449512766,
+    "alternativas": {
+      "rendimiento_directo_interpolado_pct_cotizacion": 6.257971014492754,
+      "letra_mas_embig_pct_anual_simple": 6.289999999999999,
+      "fondeo_bancario_comercio_pct_anual_act360": 4.7873,
+      "fondeo_bancario_comercio_interes_pct_90d": 1.196825,
+      "saldo_privado_largo_medio_millones_usd": 61839.376606051504,
+      "intereses_privados_largo_sep25_ago26_millones_usd": 4158.936642520787,
+      "costo_implicito_privado_largo_12_meses_pct": 6.725385782937858,
+      "cupon_gnc_octubre_usd_pct": 4.0697888136862845
+    }
+  }
+}

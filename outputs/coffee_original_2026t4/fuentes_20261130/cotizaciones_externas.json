@@ -1,0 +1,36 @@
+{
+  "bonos": {
+    "fecha": "2026-11-27",
+    "moneda": "USD",
+    "cotizaciones": [
+      {"vencimiento": "2027-02-15", "rendimiento_pct": 6.40, "margen_pb": 209, "vigente_millones_usd": 74},
+      {"vencimiento": "2027-04-25", "rendimiento_pct": 5.42, "margen_pb": 104, "vigente_millones_usd": 910}
+    ],
+    "embig_colombia_pb": 198,
+    "url": "https://www.irc.gov.co/documents/d/guest/informe-diario-27-de-noviembre-2026?download=true",
+    "sha256": "c24749d235f95c46e837e97e12ca2ba0372c73376cbca7c2d3a3aed6c2ebb892"
+  },
+  "letra_13_semanas": {
+    "fecha": "2026-11-30",
+    "rendimiento_inversion_pct": 4.31,
+    "campo": "ROUND_B1_YIELD_13WK_2",
+    "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/pages/xml?data=daily_treasury_bill_rates&field_tdr_date_value=2026",
+    "sha256": "72d6c5648ee9da0bebd001d0a2b136ffc57e3a7cae3a5a72115e7e64c1ef528a",
+    "convencion": "https://treasurydirect.fiscal.treasury.gov/forms/sec009.pdf#page=6"
+  },
+  "bancos": {
+    "trimestre_encuesta": "2026-T3",
+    "margenes_comercio_exterior_1_a_3_meses_pb": [91.33, 75, 100],
+    "url_encuesta": "https://repositorio.banrep.gov.co/bitstreams/b186adb8-3f4f-4437-83dc-639fcc8250ab/download#page=4",
+    "fecha_sofr": "2026-11-30",
+    "sofr_90_dias_retrospectiva_pct": 3.874,
+    "url_sofr": "https://markets.newyorkfed.org/api/rates/secured/sofrai/search.json?startDate=2026-11-20&endDate=2026-11-30&type=rate",
+    "sha256_sofr": "b39c8b8c01d85ce7fcfc60cb96567bd25c667e64f2f63753b99e247ccaa54eb0"
+  },
+  "cartera_gnc": {
+    "fecha": "2026-10-31",
+    "cupon_medio_usd_fraccion": 0.04069788813686285,
+    "celda": "Resumen-Total!K15",
+    "url": "https://www.taxonomiaverde.gov.co/documents/d/guest/perfil-deuda-bruta-gnc-octubre-2026?download=true"
+  }
+}

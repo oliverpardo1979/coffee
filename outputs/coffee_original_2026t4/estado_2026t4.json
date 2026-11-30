@@ -130,7 +130,7 @@
   },
   "otros_estados_pendientes_de_medicion_en_unidades_del_modelo": [
     "Capital privado y público de cierre",
-    "Posición externa privada y costo externo heredado",
+    "Escalas reales de las posiciones externas y referencias de largo plazo de la prima",
     "Inversión privada, trabajo e insumos importados rezagados",
     "Salarios, precios relativos e inflaciones sectoriales rezagados",
     "Registros petroleros para utilidades y rentas diferidas"
@@ -166,5 +166,24 @@
       "cobertura": "Deuda bruta fiscal del GNC como aproximación a los dos bonos agregados. La clasificación de Hacienda no identifica la residencia de cada tenedor ni la tasa contractual de cada pasivo."
     },
     "archivo": "estimacion_deuda_gnc.json"
+  },
+  "posicion_y_costo_externos_estimados_2026t4": {
+    "cobertura_bf": "Títulos, préstamos ajenos a inversión directa y depósitos de S122 + S1Z (incluidas empresas públicas).",
+    "lectura": "Calibración provisional de las condiciones iniciales, con información hasta el 30 de noviembre.",
+    "neto_privado_aproximado_millones_usd": -8674.000525815994,
+    "unidades_modelo": {
+      "trm_cop_usd": 3498.46,
+      "pib_anual_billones_cop": 1992.8511169387148,
+      "pib_trimestral_modelo_billones_cop": 522.6026681829636,
+      "bf_neto_billones_cop": -30.345643879546223,
+      "bf_neto_pct_pib_anual": -1.522725085763616,
+      "z_bf_sobre_y": -0.05806637762691672,
+      "z_bgf_sobre_y": 0.540341415549072,
+      "z_bgf_menos_bf_sobre_y": 0.5984077931759887
+    },
+    "tasa_externa_pct_anual_simple": 6.247826086956522,
+    "rf_bruto_trimestral_heredado_para_pagos_2027t1": 1.0154055985705777,
+    "r_estrella_bruto_trimestral_cierre": 1.010627397260274,
+    "archivo": "estimacion_posicion_externa.json"
   }
 }

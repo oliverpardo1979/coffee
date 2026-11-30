@@ -58,6 +58,15 @@ class ReglaFiscalTest(unittest.TestCase):
         self.assertAlmostEqual(cierre["insumos_regla_48"]["deuda_interna_mas_externa_t4_sobre_pib_en_unidades_del_modelo"],
                                saldos["bruta_total"] / deuda["razones_para_coffee"]["pib_trimestral_antes_de_impuesto_selectivo_billones_cop"])
 
+    def test_posicion_externa_y_tasa_heredada_tienen_signo_y_plazo_del_modelo(self):
+        cierre = preparar_cierre()["posicion_y_costo_externos_estimados_2026t4"]
+        unidades = cierre["unidades_modelo"]
+        self.assertAlmostEqual(cierre["neto_privado_aproximado_millones_usd"], -8674.000526, places=5)
+        self.assertAlmostEqual(unidades["z_bgf_menos_bf_sobre_y"],
+                               unidades["z_bgf_sobre_y"] - unidades["z_bf_sobre_y"])
+        self.assertAlmostEqual(cierre["rf_bruto_trimestral_heredado_para_pagos_2027t1"],
+                               1 + cierre["tasa_externa_pct_anual_simple"] / 100 * 90 / 365)
+
     def test_persistencia_trimestral_adoptada_en_colombia(self):
         insumos = preparar_cierre()["insumos_regla_48"]
         adoptados = insumos["aplicacion_colombia"]["coeficientes_adoptados"]

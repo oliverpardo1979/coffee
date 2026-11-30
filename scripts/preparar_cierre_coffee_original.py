@@ -7,6 +7,7 @@ import numpy as np
 
 from estimar_cierre_fiscal_2026t4 import CENTRAL, estimar as estimar_balance_iva
 from estimar_deuda_gnc_2026t4 import estimar as estimar_deuda, guardar_json
+from estimar_posicion_externa_2026t4 import estimar as estimar_posicion_externa
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "replication"))
@@ -133,7 +134,7 @@ def preparar_cierre(*, guardar_estimaciones=False):
         },
         "otros_estados_pendientes_de_medicion_en_unidades_del_modelo": [
             "Capital privado y público de cierre",
-            "Posición externa privada y costo externo heredado",
+            "Escalas reales de las posiciones externas y referencias de largo plazo de la prima",
             "Inversión privada, trabajo e insumos importados rezagados",
             "Salarios, precios relativos e inflaciones sectoriales rezagados",
             "Registros petroleros para utilidades y rentas diferidas",
@@ -141,6 +142,7 @@ def preparar_cierre(*, guardar_estimaciones=False):
     }
     fiscal = estimar_balance_iva(cierre)
     deuda = estimar_deuda(cierre, fiscal)
+    externa = estimar_posicion_externa(deuda)
     primario, iva = fiscal["balance_primario"], fiscal["iva"]
     regla = cierre["insumos_regla_48"]
     aplicacion = regla["aplicacion_colombia"]
@@ -170,10 +172,21 @@ def preparar_cierre(*, guardar_estimaciones=False):
         "porcentajes_pib_anual": deuda["porcentajes_pib_anual"], "razones_para_coffee": deuda["razones_para_coffee"],
         "archivo": "estimacion_deuda_gnc.json",
     }
+    cierre["posicion_y_costo_externos_estimados_2026t4"] = {
+        "cobertura_bf": externa["cobertura"],
+        "lectura": "Calibración provisional de las condiciones iniciales, con información hasta el 30 de noviembre.",
+        "neto_privado_aproximado_millones_usd": externa["diciembre_estimado"]["neto"],
+        "unidades_modelo": externa["unidades_modelo"],
+        "tasa_externa_pct_anual_simple": externa["costo_externo"]["tasa_externa_pct_anual_simple"],
+        "rf_bruto_trimestral_heredado_para_pagos_2027t1": externa["costo_externo"]["factor_rf_heredado"],
+        "r_estrella_bruto_trimestral_cierre": externa["costo_externo"]["factor_r_estrella_trimestral"],
+        "archivo": "estimacion_posicion_externa.json",
+    }
     if guardar_estimaciones:
         carpeta = data / "coffee_original_2026t4"
         guardar_json(carpeta / "estimacion_balance_iva.json", fiscal)
         guardar_json(carpeta / "estimacion_deuda_gnc.json", deuda)
+        guardar_json(carpeta / "estimacion_posicion_externa.json", externa)
     return cierre
 
 
