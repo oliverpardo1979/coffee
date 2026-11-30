@@ -38,6 +38,8 @@ def panel(ax,x,title,unit,series,quarter=False):
     ax.set_axisbelow(True)
     for i,(label,y) in enumerate(series):
         ax.plot(x,y,color=colors[i],label=label,marker=["o","s","D"][i],ms=4,lw=2)
+    if title == 'Balance primario y balance total':
+        ax.axhline(0,color='#59666B',linewidth=1,linestyle='--')
     if len(series)>1:
         ax.legend(loc="best",fontsize=8,framealpha=.93)
     ticks=x if quarter else [2027,2029,2031,2033,2036]
@@ -64,7 +66,7 @@ figure("actividad","Actividad y tasa de cambio real · 2027–2036",[
     (years,"Tasa de cambio real al cierre","2026-T4 = 100",[("Cambio real",a["real_fx_q4"])])])
 figure("fiscal","Finanzas públicas · 2027–2036",[
     (years,"Ingresos y gastos","% del PIB",[("Gasto total",a["total_spend"]),("Ingresos",a["revenues"]),("Gasto primario",a["primary_spend"])]),
-    (years,"Déficit total y balance primario","% del PIB",[("Déficit total (+)",a["deficit"]),("Superávit primario (+)",-a["primary_deficit"])]),
+    (years,"Balance primario y balance total","% del PIB",[("Balance primario",-a["primary_deficit"]),("Balance total",-a["deficit"])]),
     (years,"Deuda pública al cierre","% del PIB anual",[("Deuda",a["debt"])]),
     (years,"Intereses e inversión pública","% del PIB",[("Intereses",a["interest"]),("Inversión pública",a["public_investment"])])])
 quarters=np.arange(1,5)
