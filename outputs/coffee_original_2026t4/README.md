@@ -108,6 +108,22 @@ En la primera fila, cada trimestre de 2027 equivale a `ρ⁴` veces su homólogo
 
 Estas velocidades describen dos maneras de distribuir el margen **autorizado**. Atribuirlas a `ρ_D` en la ecuación 48 requeriría el supuesto adicional de que el déficit efectivo del modelo corrige su brecha a ese ritmo, una vez tenidos en cuenta deuda, PIB y petróleo. El balance primario del GNC estimado para 2026-T4 aún requiere los ajustes correspondientes para medir un desvío de BPNE comparable. El retorno al cumplimiento ordinario previsto para 2028 introduce un cambio de régimen. Prolongar mecánicamente la primera fila dejaría un margen anual de 0,32 puntos en 2028. [CARF, análisis del MFMP 2026, página 10](https://www.carf.gov.co/documents/279032/1189251/Documento%2Bt%C3%A9cnico%2BCARF%2BMFMP%2B2026.pdf/e497a1b3-ed46-6e77-5381-62ad8c1a5c0d?download=true&t=1782477299092&version=2.0#page=10)
 
+### Persistencia del déficit primario trimestral
+
+El 30 de noviembre de 2026 se propuso **`ρ_D = 0,20` por trimestre** para la aplicación colombiana. Con las mismas brechas de PIB, deuda y petróleo, un déficit efectivo superior en un punto del PIB de su trimestre eleva en 0,20 puntos del PIB trimestral la meta de déficit del siguiente. La decisión de adoptar la cifra sigue abierta. [Ecuación 48](https://repositorio.banrep.gov.co/server/api/core/bitstreams/55a2ff84-61be-4a3e-ad3d-7421b7dff87c/content#page=18) · [Registro de decisiones](registro_decisiones.md#historial-y-uso-de-los-datos)
+
+Como referencia empírica se utilizaron los **87 trimestres observados de 2005-T1 a 2026-T3**. El déficit primario del GNC se calcula cambiando el signo del balance primario y dividiendo por el PIB nominal del mismo trimestre. Se estima por mínimos cuadrados su relación con el déficit del trimestre anterior, con un intercepto distinto para T1, T2, T3 y T4. Se incluyen únicamente pares de trimestres consecutivos dentro de cada muestra. Los intervalos del 95 % son aproximados, con errores estándar robustos a heterocedasticidad y autocorrelación hasta cuatro trimestres. [Datos de Hacienda y del DANE](fuentes_20261130/panel_fiscal_pib.csv) · [Cálculo reproducible](../../scripts/estimar_persistencia_primaria.py)
+
+| Muestra de trimestres | Pares consecutivos | Persistencia observada | Intervalo del 95 % |
+|---|---:|---:|---:|
+| 2005-T1 a 2026-T3 | 86 | 0,15 | −0,03 a 0,33 |
+| Desde 2012-T1 | 58 | 0,24 | 0,04 a 0,45 |
+| Muestra completa, excluyendo 2020 y 2021 | 77 | 0,08 | −0,11 a 0,27 |
+| Muestra completa, con cambios de nivel en 2012-T1, 2020-T1 y 2022-T1 | 86 | −0,02 | −0,17 a 0,12 |
+| Desde 2022-T1 | 18 | 0,42 | −0,06 a 0,91 |
+
+La propuesta de 0,20 toma como referencia las estimaciones de la muestra completa y de la que comienza en 2012. Ambas usan el saldo primario efectivamente ejecutado. La ejecución recoge también los movimientos del PIB, la deuda, el petróleo y otras variaciones de ingresos y pagos. Para estimar la reacción propia de la meta de política hace falta aislar esos efectos. La sensibilidad a cambios de nivel justifica probar **0,00** como caso de baja persistencia. Para alta persistencia se propone **0,67**, valor ilustrativo obtenido arriba al suponer que la corrección proporcional del margen de escape empieza en 2027-T1. Los cuatro aportes iguales al cambio del piso anual ya se acordaron por separado. [Reparto de 2027](ajuste_uniforme_2027.csv)
+
 ## Qué falta para resolver la trayectoria
 
 - **Configuración fiscal.** La meta usa el balance primario. Se ajustan primero inversión, con piso cero, y luego IVA, sin tope y sin rezago desde 2027-T1. Quedan por determinar la inversión programada, la tarifa efectiva inicial del IVA y la respuesta de la meta. La tabla 3 del artículo omite los valores de `ρ_D`, `ρ_PIB`, `ρ_B` y `ρ_oil`. La meta trimestral fija de −3,15 % utilizada en la réplica previa corresponde al ejercicio archivado. [Tabla 3, página impresa 43](https://repositorio.banrep.gov.co/server/api/core/bitstreams/55a2ff84-61be-4a3e-ad3d-7421b7dff87c/content#page=44) · [Ejercicio previo](../equilibrio_base2026/README.md)
@@ -118,10 +134,11 @@ En el archivo oficial del Borrador 1324 figura el PDF del artículo. Tampoco se 
 
 ## Reproducción
 
-Estos comandos regeneran el cierre, calculan el reparto uniforme y comprueban la ecuación desde la raíz del repositorio con Python 3.10 o posterior y NumPy.
+Estos comandos regeneran el cierre, calculan el reparto uniforme, estiman la persistencia observada y comprueban la ecuación desde la raíz del repositorio con Python 3.10 o posterior y NumPy.
 
 ```sh
 python scripts/preparar_cierre_coffee_original.py
 python scripts/repartir_ajuste_2027.py
+python scripts/estimar_persistencia_primaria.py
 python scripts/test_regla_fiscal_48.py
 ```
