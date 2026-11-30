@@ -88,7 +88,7 @@ def extraer(rutas, boletines):
     for s, x in leer_sdmx(rutas["IMF_ICSD"]):
         if s["INDICATOR"] in capital and x["TIME_PERIOD"] == "2019":
             punto, serie = capital[s["INDICATOR"]]
-            guardar(punto, serie, "2019", "", "2019-12-31", float(x["OBS_VALUE"]), "% PIB a precios constantes", "IMF_ICSD")
+            guardar(punto, serie, "2019", "", "2019-01-01", float(x["OBS_VALUE"]), "% PIB a precios constantes", "IMF_ICSD")
 
     codigos = {"P_F3_S1Z_MV": "titulos_de_deuda_cartera_otros_sectores",
                "O_F4_S1Z_NV": "prestamos_otros_sectores", "IIP": "pii_nacional_total"}

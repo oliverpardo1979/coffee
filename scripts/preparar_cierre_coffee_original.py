@@ -6,6 +6,7 @@ from pathlib import Path
 import numpy as np
 
 from estimar_cierre_fiscal_2026t4 import CENTRAL, estimar as estimar_balance_iva
+from estimar_capital_2026t4 import estimar as estimar_capital, guardar_resultados as guardar_capital
 from estimar_deuda_gnc_2026t4 import estimar as estimar_deuda, guardar_json
 from estimar_posicion_externa_2026t4 import estimar as estimar_posicion_externa
 
@@ -133,10 +134,10 @@ def preparar_cierre(*, guardar_estimaciones=False):
             "precio_petroleo_en_pesos_t4_relativo_a_su_referencia_del_modelo": None,
         },
         "otros_estados_pendientes_de_medicion_en_unidades_del_modelo": [
-            "Capital privado y público de cierre",
+            "Capital privado y público de cierre en unidades de tendencia, dados los stocks reales estimados y los precios relativos",
             "PIB de los cuatro trimestres de 2026, IPC relativo, tipo de cambio real y posiciones de bonos en las unidades del modelo",
             "Componente de la prima de riesgo heredado, deducible con las referencias de la ecuación 53",
-            "Inversión privada, trabajo e insumos importados rezagados",
+            "Inversión privada estimada pendiente de normalización, trabajo e insumos importados rezagados",
             "Salarios, precios relativos e inflaciones sectoriales rezagados",
             "Registros petroleros para utilidades y rentas diferidas",
         ],
@@ -185,6 +186,16 @@ def preparar_cierre(*, guardar_estimaciones=False):
         "r_estrella_bruto_trimestral_cierre": externa["costo_externo"]["factor_r_estrella_trimestral"],
         "archivo": "estimacion_posicion_externa.json",
     }
+    capital, trayectoria_capital = estimar_capital(cierre)
+    cierre["capital_estimado_2026t4"] = {
+        "unidad": capital["unidad"], "saldos_t4": capital["saldos_t4"], "pct_pib_real_anual": capital["pct_pib_real_anual"],
+        "inversion_privada_t4": capital["inversion_cierre"]["inversion_privada"],
+        "razones_valor_reposicion_sobre_pib_nominal_trimestral_coffee":
+            capital["razones_valor_reposicion_sobre_pib_nominal_trimestral_coffee"],
+        "convencion_de_referencia": "Eficiencia de 0,5 para el inventario público de 2019 y los flujos. Referencia de acumulación ordinaria. El ajuste por daño extraordinario se documenta como sensibilidad.",
+        "pendiente_para_vector": "Confirmar la valoración inicial de 2019 y el tratamiento de los daños. Fijar el PIB y los precios relativos en unidades de COFFEE.",
+        "archivo": "estimacion_capital.json",
+    }
     cierre["estado_inicial_parcial"] = {
         "deficit_primario": aplicacion["deficit_primario_heredado_ec48_sobre_pib_t4"],
         "tau_vat": instrumentos["tarifa_iva_efectiva_heredada_de_2026t4"],
@@ -196,6 +207,7 @@ def preparar_cierre(*, guardar_estimaciones=False):
         guardar_json(carpeta / "estimacion_balance_iva.json", fiscal)
         guardar_json(carpeta / "estimacion_deuda_gnc.json", deuda)
         guardar_json(carpeta / "estimacion_posicion_externa.json", externa)
+        guardar_capital(capital, trayectoria_capital)
     return cierre
 
 

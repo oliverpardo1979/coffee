@@ -16,7 +16,7 @@
       "organismo": "DANE, PIB por enfoque del gasto a precios corrientes",
       "url": "https://www.dane.gov.co/files/operaciones/PIB/anex-GastoCorriente-IIItrim2026.xlsx",
       "sha256_descarga": "92cf99bb3338b76824c1d0fbab8ccf7788ef6f42ae018437509c20a0eef48518",
-      "extraccion": "Cuadro 1, fila 21, PIB nominal original para los balances, y fila 20 (P.7), importaciones de bienes y servicios para reconstruir las ventas de COFFEE. Miles de millones de COP corrientes del trimestre."
+      "extraccion": "Cuadro 1, fila 21, PIB nominal original para los balances. Fila 20 (P.7), importaciones para las ventas de COFFEE. Fila 18 (P.51), FBCF original para el deflactor de inversión. Miles de millones de COP corrientes del trimestre."
     },
     {
       "id": "DANE_PIB_REAL",
@@ -24,7 +24,7 @@
       "organismo": "DANE, PIB por enfoque del gasto en volumen",
       "url": "https://www.dane.gov.co/files/operaciones/PIB/anex-GastoConstantes-IIItrim2026.xlsx",
       "sha256_descarga": "1a7504838f59ad22cf573e80ba1583c2c453b572e27e3997a65e872c4b59a934",
-      "extraccion": "Cuadro 2, fila 21, PIB real ajustado por efecto estacional y calendario, series encadenadas con referencia 2015, miles de millones de COP de 2015."
+      "extraccion": "Cuadro 2, fila 21, PIB ajustado por efecto estacional y calendario. Para el capital se leen también el PIB original del cuadro 1 y la FBCF, fila 18 (P.51), de los cuadros 1 y 2. Volúmenes encadenados con referencia 2015, miles de millones de COP de 2015."
     },
     {
       "id": "IMF_ICSD",
@@ -32,7 +32,16 @@
       "organismo": "FMI, Investment and Capital Stock Dataset",
       "url": "https://api.imf.org/external/sdmx/2.1/data/IMF.FAD,ICSD/COL..?startPeriod=2019&endPeriod=2026",
       "sha256_descarga": "588fe50a66eff0d3cfa44ea3d99b0c539a495bc49be09891ef31044fbc63bf33",
-      "extraccion": "Colombia, anual. CAPSTCK_PS_Q_POGDP_PT y CAPSTCK_S13_Q_POGDP_PT, capital privado y gobierno general, precios constantes, porcentaje del PIB. Último año recuperado 2019."
+      "extraccion": "Colombia, anual. CAPSTCK_PS_Q_POGDP_PT y CAPSTCK_S13_Q_POGDP_PT. Capital al comienzo de 2019 en porcentaje del PIB real de 2019. Véase la verificación temporal en capital_productivo.md."
+    },
+    {
+      "id": "IMF_ICSD_HIST",
+      "archivo": "cap_icsd_1519.xml",
+      "organismo": "FMI, Investment and Capital Stock Dataset",
+      "url": "https://api.imf.org/external/sdmx/2.1/data/IMF.FAD,ICSD/COL..?startPeriod=2015&endPeriod=2019",
+      "sha256_descarga": "7a7438d80d7dbbf43c10a30745b3ffd818ca64e40111184bd5200c322aea60eb",
+      "sha256_extracto": "a77035c03cac44f132532721560d2ff79829b855021c2987ab7d52a224e57d5b",
+      "extraccion": "Colombia 2015–2019. Stocks, FBCF y PIB en volúmenes PPP de 2017, además de las razones stock/PIB. El encabezado SDMX contiene la hora de consulta. Extracto de datos estable en capital_icsd_2015_2019.csv."
     },
     {
       "id": "IMF_PII",
@@ -48,7 +57,7 @@
       "organismo": "DANE, Cuentas Nacionales Trimestrales por Sector Institucional",
       "url": "https://www.dane.gov.co/files/operaciones/CNTSI/anex-CNTSI-Serie-IItrim2026.xlsx",
       "sha256_descarga": "b76d7200d7e120dbeef533c905a71dbce542fb9206feed034e569bb9819d55f9",
-      "extraccion": "Anexo de 2026-T2, publicado el 28 de septiembre. S1 y S13, fila P51g, miles de millones de COP corrientes, desde 2020-T1. Para el IVA se lee D211 de S131, fila 42, entre 2016-T1 y 2026-T2. D211 de S13 coincide con S131 en todos esos trimestres."
+      "extraccion": "Anexo de 2026-T2, publicado el 28 de septiembre. S1 y S13, fila 167 P51g, miles de millones de COP corrientes. El inventario agregado resume desde 2020-T1 y el panel para capital extrae desde 2016-T1. Para el IVA se lee D211 de S131, fila 42, entre 2016-T1 y 2026-T2. D211 de S13 coincide con S131 en todos esos trimestres."
     },
     {
       "id": "DIAN_RECAUDO_MENSUAL_202609",

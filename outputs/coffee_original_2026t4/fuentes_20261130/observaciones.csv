@@ -14,8 +14,8 @@ punto,serie,periodo,desde,hasta,valor,unidad,fuente,observaciones_base
 10,trm_fin_mes,2026-09,2026-09-30,2026-09-30,3341.23,COP/USD,SFC_TRM,1
 10,trm_fin_mes,2026-10,2026-10-31,2026-10-31,3182.99,COP/USD,SFC_TRM,1
 10,trm_fin_mes,2026-11,2026-11-30,2026-11-30,3498.46,COP/USD,SFC_TRM,1
-11,capital_privado_fmi,2019,,2019-12-31,176.4440616,% PIB a precios constantes,IMF_ICSD,1
-12,capital_gobierno_general_fmi,2019,,2019-12-31,38.17598304,% PIB a precios constantes,IMF_ICSD,1
+11,capital_privado_fmi,2019,,2019-01-01,176.4440616,% PIB a precios constantes,IMF_ICSD,1
+12,capital_gobierno_general_fmi,2019,,2019-01-01,38.17598304,% PIB a precios constantes,IMF_ICSD,1
 12,fbcf_gobierno_general,2020-T1,2020-01-01,2020-03-31,3460,miles de millones COP corrientes,DANE_CNTSI,1
 12,fbcf_gobierno_general,2020-T2,2020-04-01,2020-06-30,4648,miles de millones COP corrientes,DANE_CNTSI,1
 12,fbcf_gobierno_general,2020-T3,2020-07-01,2020-09-30,9041,miles de millones COP corrientes,DANE_CNTSI,1

@@ -1,0 +1,15 @@
+{
+  "institucion": "Unidad Nacional para la Gestión del Riesgo de Desastres de Colombia",
+  "titulo": "Plan de Acción Específico nacional, sismo del 10 de agosto de 2026",
+  "fuente": "https://portal.gestiondelriesgo.gov.co/pae/Documents/PAE-SISMO-2026.pdf#page=56",
+  "ubicacion": "Tabla 8, páginas impresas 56–57, columna Daños. Selección por rama y total nacional.",
+  "danos_millones_cop": {
+    "vivienda": 20087500.0,
+    "educacion": 10786030.9,
+    "justicia": 125025.2,
+    "defensa": 560701.0,
+    "total": 38658854.1
+  },
+  "perdidas_de_flujos_millones_cop_excluidas": 5989412.7,
+  "nota": "La tabla publica daño por actividad. La asignación institucional y la equivalencia con pérdida de capital neto se varían como supuesto de medición."
+}

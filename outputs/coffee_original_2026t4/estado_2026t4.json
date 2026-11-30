@@ -129,10 +129,10 @@
     "deuda_interna_mas_externa_t4_sobre_pib_en_unidades_del_modelo": 2.3637288304749813
   },
   "otros_estados_pendientes_de_medicion_en_unidades_del_modelo": [
-    "Capital privado y público de cierre",
+    "Capital privado y público de cierre en unidades de tendencia, dados los stocks reales estimados y los precios relativos",
     "PIB de los cuatro trimestres de 2026, IPC relativo, tipo de cambio real y posiciones de bonos en las unidades del modelo",
     "Componente de la prima de riesgo heredado, deducible con las referencias de la ecuación 53",
-    "Inversión privada, trabajo e insumos importados rezagados",
+    "Inversión privada estimada pendiente de normalización, trabajo e insumos importados rezagados",
     "Salarios, precios relativos e inflaciones sectoriales rezagados",
     "Registros petroleros para utilidades y rentas diferidas"
   ],
@@ -197,6 +197,32 @@
     "rf_bruto_trimestral_heredado_para_pagos_2027t1": 1.0154,
     "r_estrella_bruto_trimestral_cierre": 1.010627397260274,
     "archivo": "estimacion_posicion_externa.json"
+  },
+  "capital_estimado_2026t4": {
+    "unidad": "billones de pesos en volumen, referencia 2015",
+    "saldos_t4": {
+      "capital_privado_coffee": 2075.805076755793,
+      "capital_publico_coffee": 149.3205405556327,
+      "inventario_privado": 2079.6813495251354,
+      "inventario_gobierno": 298.6410811112654,
+      "capital_publico_inicial_completo": 224.13650044734393
+    },
+    "pct_pib_real_anual": {
+      "capital_privado_coffee": 199.31025204820244,
+      "capital_publico_coffee": 14.337143167907486,
+      "inventario_privado": 199.68243579094224,
+      "inventario_gobierno": 28.674286335814973,
+      "capital_publico_inicial_completo": 21.520663427213336
+    },
+    "inversion_privada_t4": 37.65915729824052,
+    "razones_valor_reposicion_sobre_pib_nominal_trimestral_coffee": {
+      "capital_privado_coffee": 7.184303018209347,
+      "capital_publico_coffee": 0.5167941933503075,
+      "inversion_privada": 0.13033728478196568
+    },
+    "convencion_de_referencia": "Eficiencia de 0,5 para el inventario público de 2019 y los flujos. Referencia de acumulación ordinaria. El ajuste por daño extraordinario se documenta como sensibilidad.",
+    "pendiente_para_vector": "Confirmar la valoración inicial de 2019 y el tratamiento de los daños. Fijar el PIB y los precios relativos en unidades de COFFEE.",
+    "archivo": "estimacion_capital.json"
   },
   "estado_inicial_parcial": {
     "deficit_primario": 0.04657032208241584,

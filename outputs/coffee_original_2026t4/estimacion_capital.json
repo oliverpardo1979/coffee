@@ -1,0 +1,110 @@
+{
+  "fecha_corte": "2026-11-30",
+  "cierre": "2026-T4",
+  "unidad": "billones de pesos en volumen, referencia 2015",
+  "alcance": "Estimación condicional. Inversión y depreciación en la referencia. El sismo se valora por separado.",
+  "ancla_2019_t1_apertura": {
+    "pib_real_anual_2019": 881.224,
+    "fecha_stock": "2019-01-01",
+    "depreciacion_anual_implicita_icsd": {
+      "privado": {
+        "2015": 0.05379470779492861,
+        "2016": 0.053999991478553964,
+        "2017": 0.05420534063462682,
+        "2018": 0.05441076714466924
+      },
+      "gobierno": {
+        "2015": 0.03506102474827839,
+        "2016": 0.03524386578133188,
+        "2017": 0.035426833195898656,
+        "2018": 0.03560978516945501
+      }
+    },
+    "privado": 1554.867417393984,
+    "gobierno": 336.41592478440964
+  },
+  "parametros": {
+    "delta": 0.011,
+    "delta_g": 0.025,
+    "phi": 0.5,
+    "zeta_I": 1.05,
+    "G_trimestral": 1.0064375693345553,
+    "zI": 1.0
+  },
+  "privada_2018t4_rezago": 39.651601805380785,
+  "pesos_estacionales_gobierno": {
+    "1": 0.1779303941921106,
+    "2": 0.1938554813308318,
+    "3": 0.2381962090773804,
+    "4": 0.38154404851441137
+  },
+  "pib_real_anual_2026": 1041.4943814599999,
+  "pib_nominal_coffee_trimestral_2026t4": 522.6026681829636,
+  "deflactor_inversion_t3_heredado_en_t4": 1.808713143827051,
+  "inversion_cierre": {
+    "fbcf_total_original": 48.40204282249858,
+    "total_sa_conciliado": 44.13455037231204,
+    "inversion_privada": 37.65915729824052,
+    "inversion_gobierno": 6.475393074071517
+  },
+  "saldos_t4": {
+    "capital_privado_coffee": 2075.805076755793,
+    "capital_publico_coffee": 149.3205405556327,
+    "inventario_privado": 2079.6813495251354,
+    "inventario_gobierno": 298.6410811112654,
+    "capital_publico_inicial_completo": 224.13650044734393
+  },
+  "pct_pib_real_anual": {
+    "capital_privado_coffee": 199.31025204820244,
+    "capital_publico_coffee": 14.337143167907486,
+    "inventario_privado": 199.68243579094224,
+    "inventario_gobierno": 28.674286335814973,
+    "capital_publico_inicial_completo": 21.520663427213336
+  },
+  "razones_valor_reposicion_sobre_pib_nominal_trimestral_coffee": {
+    "capital_privado_coffee": 7.184303018209347,
+    "capital_publico_coffee": 0.5167941933503075,
+    "inversion_privada": 0.13033728478196568
+  },
+  "sensibilidad_proyeccion_de_flujos": {
+    "solo_total_interanual": {
+      "inversion_privada": 38.65594720366385,
+      "inversion_gobierno": 6.668365632378683,
+      "capital_privado_coffee": 2076.7897882451994,
+      "capital_publico_coffee": 149.4525281862175
+    },
+    "solo_cuotas_2025": {
+      "inversion_privada": 37.41175302738762,
+      "inversion_gobierno": 6.722797344924427,
+      "capital_privado_coffee": 2075.283597340806,
+      "capital_publico_coffee": 149.57578874342764
+    },
+    "ambas_variaciones": {
+      "inversion_privada": 38.4009900140103,
+      "inversion_gobierno": 6.923322822032235,
+      "capital_privado_coffee": 2076.260449879719,
+      "capital_publico_coffee": 149.71227618310505
+    }
+  },
+  "sensibilidad_inventario_con_tasas_icsd": {
+    "privado": {
+      "depreciacion_trimestral": 0.013889394534607469,
+      "stock_t4": 1934.446001198884,
+      "pct_pib_real_anual": 185.7375359516694
+    },
+    "gobierno": {
+      "depreciacion_trimestral": 0.009023858161333886,
+      "stock_t4": 437.27992938068195,
+      "pct_pib_real_anual": 41.98581741436656
+    }
+  },
+  "sensibilidad_danos_sismo": {
+    "supuesto": "Vivienda al resto de la economía. Educación, justicia y defensa al gobierno. Se ilustra un peso de baja neta por peso de daño y pérdida proporcional de eficiencia pública.",
+    "baja_privada_real_t4": 10.983796721886174,
+    "baja_inventario_gobierno_real_t4": 6.1839342577197005,
+    "baja_capital_publico_efectivo_t4": 3.0919671288598503,
+    "privado_coffee_t4": 2064.8212800339065,
+    "publico_coffee_t4": 146.22857342677284,
+    "otros_danos_sin_asignar_billones_corrientes": 7.099597
+  }
+}
