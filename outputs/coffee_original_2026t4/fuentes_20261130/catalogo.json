@@ -1,0 +1,258 @@
+{
+  "fecha_de_consulta": "2026-11-30",
+  "anexos": [
+    {
+      "id": "MHCP_GNC",
+      "archivo": "hist_mhcp.xlsx",
+      "organismo": "MHCP, ejecución fiscal del Gobierno Nacional Central",
+      "url": "https://www.minhacienda.gov.co/documents/20119/421881/Balance+Fiscal+GNC+2004-2026+%28mensual+y+trimestral%29+P%C3%A1gina+web+%28sin+links%29+-+Septiembre+2026.xlsx",
+      "sha256_descarga": "9a80123a5c96bc3a4a76ed95b9dae9f7f00fa03e551f4cccae10ec8ede83901a",
+      "extraccion": "Hoja Trimestral ($MM), filas 8, 11, 17, 19, 29 y 31. Serie en pesos, original y con inclusión de pagos y deuda flotante según el anexo. Balance primario igual a balance total más intereses. Panel empalmado desde 2005-T1."
+    },
+    {
+      "id": "DANE_PIB_NOM",
+      "archivo": "pib_nom.xlsx",
+      "organismo": "DANE, PIB por enfoque del gasto a precios corrientes",
+      "url": "https://www.dane.gov.co/files/operaciones/PIB/anex-GastoCorriente-IIItrim2026.xlsx",
+      "sha256_descarga": "92cf99bb3338b76824c1d0fbab8ccf7788ef6f42ae018437509c20a0eef48518",
+      "extraccion": "Cuadro 1, fila 21, PIB nominal original, miles de millones de COP del trimestre. Denominador para los balances."
+    },
+    {
+      "id": "DANE_PIB_REAL",
+      "archivo": "pib_real.xlsx",
+      "organismo": "DANE, PIB por enfoque del gasto en volumen",
+      "url": "https://www.dane.gov.co/files/operaciones/PIB/anex-GastoConstantes-IIItrim2026.xlsx",
+      "sha256_descarga": "1a7504838f59ad22cf573e80ba1583c2c453b572e27e3997a65e872c4b59a934",
+      "extraccion": "Cuadro 2, fila 21, PIB real ajustado por efecto estacional y calendario, series encadenadas con referencia 2015, miles de millones de COP de 2015."
+    },
+    {
+      "id": "IMF_ICSD",
+      "archivo": "imfcol.data",
+      "organismo": "FMI, Investment and Capital Stock Dataset",
+      "url": "https://api.imf.org/external/sdmx/2.1/data/IMF.FAD,ICSD/COL..?startPeriod=2019&endPeriod=2026",
+      "sha256_descarga": "588fe50a66eff0d3cfa44ea3d99b0c539a495bc49be09891ef31044fbc63bf33",
+      "extraccion": "Colombia, anual. CAPSTCK_PS_Q_POGDP_PT y CAPSTCK_S13_Q_POGDP_PT, capital privado y gobierno general, precios constantes, porcentaje del PIB. Último año recuperado 2019."
+    },
+    {
+      "id": "IMF_PII",
+      "archivo": "iipcol.data",
+      "organismo": "FMI, International Investment Position, BPM6",
+      "url": "https://api.imf.org/external/sdmx/2.1/data/IMF.STA,IIP/COL....Q?startPeriod=2026-Q2&endPeriod=2026-Q2",
+      "sha256_descarga": "eee143688dabe35484e0fa6418e3ade5a66167077add7306b16d536329379e25",
+      "extraccion": "Colombia, 2026-T2, USD. A_P y L_P. IIP son los totales nacionales. P_F3_S1Z_MV y O_F4_S1Z_NV corresponden a títulos de deuda de cartera a valor de mercado y préstamos a valor nominal de otros sectores. OBS_VALUE se expresa en USD y se divide por un millón. Se cotejó el agregado con el informe del Banco."
+    },
+    {
+      "id": "DANE_CNTSI",
+      "archivo": "fbcf.xlsx",
+      "organismo": "DANE, Cuentas Nacionales Trimestrales por Sector Institucional",
+      "url": "https://www.dane.gov.co/files/operaciones/CNTSI/anex-CNTSI-Serie-IItrim2026.xlsx",
+      "sha256_descarga": "b76d7200d7e120dbeef533c905a71dbce542fb9206feed034e569bb9819d55f9",
+      "extraccion": "Anexo de junio de 2026, S1 y S13, fila P51g, miles de millones de COP corrientes. Los trimestres 2020-T1 a 2026-T2 se extraen de la misma edición. El resto de la economía se obtiene restando S13 de S1."
+    },
+    {
+      "id": "DANE_EMMET",
+      "archivo": "emmet.xlsx",
+      "organismo": "DANE, Encuesta Mensual Manufacturera con Enfoque Territorial",
+      "url": "https://www.dane.gov.co/files/operaciones/EMMET/anex-EMMET-TotalNacional-sep2026.xlsx",
+      "sha256_descarga": "afd31c63e1114091a106c4c70218a30530166624e6aa070c10a5e6450c4d042c",
+      "extraccion": "Septiembre 2026. Hoja 2, Total Industria, columna Total Sueldos, celda J14, variación porcentual interanual. Cobertura manufacturera."
+    },
+    {
+      "id": "ANH",
+      "archivo": "oilraw.xlsx",
+      "organismo": "Agencia Nacional de Hidrocarburos, producción fiscalizada de crudo",
+      "url": "https://www.anh.gov.co/documents/33830/Producci%C3%B3n_Fiscalizada_Crudo_2026_9x9dS8I.xlsx",
+      "sha256_descarga": "bccda380a873a25ddafb318ea198f5ea9d8ff44f7dc2a6b88bae2436f8e0db12",
+      "extraccion": "Enero a septiembre de 2026. Hoja Campos bpdc, fila Total General, columnas F a N. Barriles por día calendario. Se cotejó el total nacional con las filas por campo y contrato."
+    },
+    {
+      "id": "EIA",
+      "archivo": "eiaapi.data",
+      "organismo": "US Energy Information Administration, Europe Brent Spot Price FOB",
+      "url": "https://api.eia.gov/v2/petroleum/pri/spt/data/?api_key=DEMO_KEY&frequency=daily&data%5B0%5D=value&facets%5Bseries%5D%5B%5D=RBRTE&start=2026-01-01&end=2026-11-30&sort%5B0%5D%5Bcolumn%5D=period&sort%5B0%5D%5Bdirection%5D=asc&length=500",
+      "sha256_descarga": "bb6ca89ee099d9f6a5af2d56199734c5d59cfa48edcb7e228b4785e6b48163ea",
+      "extraccion": "RBRTE, USD por barril. Cotizaciones de 2 de enero a 24 de noviembre disponibles en el corte. La media en pesos usa el producto Brent × TRM vigente del mismo día. Noviembre es parcial."
+    },
+    {
+      "id": "SFC_TRM",
+      "archivo": "trm.data",
+      "organismo": "Superintendencia Financiera de Colombia, TRM histórica",
+      "url": "https://www.datos.gov.co/resource/mcec-87by.json?%24where=vigenciadesde+between+%272025-12-23T00%3A00%3A00%27+and+%272026-11-30T23%3A59%3A59%27&%24order=vigenciadesde&%24limit=500",
+      "sha256_descarga": "1d140ebf6e686e85ad92e547ffdd05bab6a3cea58721b536faa3949ec60c0e4f",
+      "extraccion": "Valor en COP por USD, desde y hasta son fechas inclusivas. Se aplicó la vigencia de cada observación a los días calendario, incluidos fines de semana y festivos. Corte 30 de noviembre."
+    },
+    {
+      "id": "DANE_CUODE_MAR",
+      "archivo": "cuode_mar.xlsx",
+      "organismo": "DANE y DIAN, importaciones según CUODE",
+      "url": "https://www.dane.gov.co/files/operaciones/IMP/anex-IMP-ImpoClasiCUODE-mar2026.xlsx",
+      "sha256_descarga": "1f10fcd2979cc0f034ad65767299f07ccd4f42afbeb9e7b18f7ae8c1ddd1a391",
+      "extraccion": "CUODE, BD14. Materias primas y productos intermedios, acumulado enero al mes de la edición, millones de USD CIF. El flujo trimestral se calcula por diferencia entre cortes acumulados. Las revisiones entre ediciones pueden afectar la diferencia."
+    },
+    {
+      "id": "DANE_CUODE_JUN",
+      "archivo": "cuode_jun.xlsx",
+      "organismo": "DANE y DIAN, importaciones según CUODE",
+      "url": "https://www.dane.gov.co/files/operaciones/IMP/anex-IMP-ImpoClasiCUODE-jun2026.xlsx",
+      "sha256_descarga": "2245456542a01e94bcaefe5afed107103fd0ee9bdef48c4b4e2162d4c3ce31ff",
+      "extraccion": "CUODE, BD14. Materias primas y productos intermedios, acumulado enero al mes de la edición, millones de USD CIF. El flujo trimestral se calcula por diferencia entre cortes acumulados. Las revisiones entre ediciones pueden afectar la diferencia."
+    },
+    {
+      "id": "DANE_CUODE_SEP",
+      "archivo": "cuode.xlsx",
+      "organismo": "DANE y DIAN, importaciones según CUODE",
+      "url": "https://www.dane.gov.co/files/operaciones/IMP/anex-IMP-ImpoClasiCUODE-sep2026.xlsx",
+      "sha256_descarga": "d41289238b0387607dc07ca54ccfa5b8a353d85569410f845febd6ba7d15f70a",
+      "extraccion": "CUODE, BD14. Materias primas y productos intermedios, acumulado enero al mes de la edición, millones de USD CIF. El flujo trimestral se calcula por diferencia entre cortes acumulados. Las revisiones entre ediciones pueden afectar la diferencia."
+    }
+  ],
+  "boletines_transcritos": [
+    {
+      "id": "CARF_SEG",
+      "url": "https://www.carf.gov.co/documents/d/guest/seguimiento-fiscal-noviembre",
+      "ubicacion": "Diapositivas 20 y 28. Balance con superávit positivo. Para octubre el CARF estima el gasto sólo por pagos.",
+      "observaciones": [
+        {
+          "punto": 9,
+          "serie": "balance_primario_gnc_acumulado",
+          "periodo": "2026-01/09",
+          "desde": "2026-01-01",
+          "hasta": "2026-09-30",
+          "valor": -1.8,
+          "unidad": "% PIB anual"
+        },
+        {
+          "punto": 9,
+          "serie": "gasto_gnc_acumulado_solo_pagos_estimacion_carf",
+          "periodo": "2026-01/10",
+          "desde": "2026-01-01",
+          "hasta": "2026-10-31",
+          "valor": 18.5,
+          "unidad": "% PIB anual"
+        },
+        {
+          "punto": 9,
+          "serie": "gasto_primario_gnc_acumulado_solo_pagos_estimacion_carf",
+          "periodo": "2026-01/10",
+          "desde": "2026-01-01",
+          "hasta": "2026-10-31",
+          "valor": 15.9,
+          "unidad": "% PIB anual"
+        }
+      ],
+      "sha256_descarga": "879a44980c686992843919fddf56b6aeaa132007ebe19a83e807e025835f5328"
+    },
+    {
+      "id": "BANREP_BANCOS",
+      "url": "https://repositorio.banrep.gov.co/bitstreams/b186adb8-3f4f-4437-83dc-639fcc8250ab/download",
+      "ubicacion": "Informe de septiembre, p. 2 y cuadro 1.A (entidad 2, comercio exterior, plazo de 3 a 6 meses). El saldo se reporta para T3 sin precisar el día del corte semanal. Se conserva el período y se dejan vacías las fechas exactas del saldo. Lectura del PDF público.",
+      "observaciones": [
+        {
+          "punto": 13,
+          "serie": "deuda_externa_sistema_bancario",
+          "periodo": "2026-T3",
+          "desde": "",
+          "hasta": "",
+          "valor": 11827,
+          "unidad": "millones USD"
+        },
+        {
+          "punto": 13,
+          "serie": "margen_sobre_sofr_3m_entidad_2_comercio_exterior",
+          "periodo": "2026-T3",
+          "desde": "2026-07-01",
+          "hasta": "2026-09-30",
+          "valor": 75,
+          "unidad": "puntos basicos"
+        }
+      ]
+    },
+    {
+      "id": "DANE_GEIH",
+      "url": "https://www.dane.gov.co/files/operaciones/GEIH/bol-GEIH-sep2026.pdf",
+      "ubicacion": "Boletín de septiembre, secciones 1.3 y 2. Total nacional.",
+      "observaciones": [
+        {
+          "punto": 14,
+          "serie": "ocupados_total_nacional",
+          "periodo": "2026-09",
+          "desde": "2026-09-01",
+          "hasta": "2026-09-30",
+          "valor": 24249,
+          "unidad": "miles de personas"
+        },
+        {
+          "punto": 14,
+          "serie": "tasa_ocupacion_nacional",
+          "periodo": "2026-T3",
+          "desde": "2026-07-01",
+          "hasta": "2026-09-30",
+          "valor": 58.5,
+          "unidad": "% poblacion en edad de trabajar"
+        }
+      ],
+      "sha256_descarga": "b63ec0bd800deccb2081a4d0a555631c49acc1a9637a20b015abd0c93a078c84"
+    },
+    {
+      "id": "DANE_IPC",
+      "url": "https://www.dane.gov.co/files/operaciones/IPC/oct2026/bol-IPC-oct2026.pdf",
+      "ubicacion": "Total nacional, octubre, boletín secciones 1 y 3.",
+      "observaciones": [
+        {
+          "punto": 15,
+          "serie": "ipc_variacion_mensual",
+          "periodo": "2026-10",
+          "desde": "2026-10-01",
+          "hasta": "2026-10-31",
+          "valor": 0.2,
+          "unidad": "% mensual"
+        },
+        {
+          "punto": 15,
+          "serie": "ipc_variacion_anual",
+          "periodo": "2026-10",
+          "desde": "2025-10-31",
+          "hasta": "2026-10-31",
+          "valor": 6.3,
+          "unidad": "% interanual"
+        }
+      ],
+      "sha256_descarga": "5c89ffaa17bee2d3ed6782898fa7eabb8e5eabbc680dd5f3abc5f256e47f4abd"
+    },
+    {
+      "id": "DANE_IPP",
+      "url": "https://www.dane.gov.co/files/operaciones/IPP/bol-IPP-oct2026.pdf",
+      "ubicacion": "Octubre 2026. Total de las clasificaciones producción nacional, producidos para consumo interno e importados.",
+      "observaciones": [
+        {
+          "punto": 15,
+          "serie": "ipp_produccion_nacional",
+          "periodo": "2026-10",
+          "desde": "2026-10-01",
+          "hasta": "2026-10-31",
+          "valor": 0.79,
+          "unidad": "% mensual"
+        },
+        {
+          "punto": 15,
+          "serie": "ipp_producidos_consumo_interno",
+          "periodo": "2026-10",
+          "desde": "2026-10-01",
+          "hasta": "2026-10-31",
+          "valor": 0.31,
+          "unidad": "% mensual"
+        },
+        {
+          "punto": 15,
+          "serie": "ipp_importados",
+          "periodo": "2026-10",
+          "desde": "2026-10-01",
+          "hasta": "2026-10-31",
+          "valor": 0.57,
+          "unidad": "% mensual"
+        }
+      ],
+      "sha256_descarga": "4c77014532d1c2edd170eb4acb1e67cdf7780ff2e0caf17464d2864d7fc2d2f5"
+    }
+  ]
+}

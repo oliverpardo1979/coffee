@@ -1,0 +1,165 @@
+punto,serie,periodo,desde,hasta,valor,unidad,fuente,observaciones_base
+9,balance_primario_gnc_acumulado,2026-01/09,2026-01-01,2026-09-30,-1.8,% PIB anual,CARF_SEG,1
+9,gasto_gnc_acumulado_solo_pagos_estimacion_carf,2026-01/10,2026-01-01,2026-10-31,18.5,% PIB anual,CARF_SEG,1
+9,gasto_primario_gnc_acumulado_solo_pagos_estimacion_carf,2026-01/10,2026-01-01,2026-10-31,15.9,% PIB anual,CARF_SEG,1
+10,trm_fin_mes,2026-01,2026-01-31,2026-01-31,3670.47,COP/USD,SFC_TRM,1
+10,trm_fin_mes,2026-02,2026-02-28,2026-02-28,3766.3,COP/USD,SFC_TRM,1
+10,trm_fin_mes,2026-03,2026-03-31,2026-03-31,3669.96,COP/USD,SFC_TRM,1
+10,trm_fin_mes,2026-04,2026-04-30,2026-04-30,3621.86,COP/USD,SFC_TRM,1
+10,trm_fin_mes,2026-05,2026-05-31,2026-05-31,3678.15,COP/USD,SFC_TRM,1
+10,trm_fin_mes,2026-06,2026-06-30,2026-06-30,3443.59,COP/USD,SFC_TRM,1
+10,trm_fin_mes,2026-07,2026-07-31,2026-07-31,3132.42,COP/USD,SFC_TRM,1
+10,trm_fin_mes,2026-08,2026-08-31,2026-08-31,3202.79,COP/USD,SFC_TRM,1
+10,trm_fin_mes,2026-09,2026-09-30,2026-09-30,3341.23,COP/USD,SFC_TRM,1
+10,trm_fin_mes,2026-10,2026-10-31,2026-10-31,3182.99,COP/USD,SFC_TRM,1
+10,trm_fin_mes,2026-11,2026-11-30,2026-11-30,3498.46,COP/USD,SFC_TRM,1
+11,capital_privado_fmi,2019,,2019-12-31,176.4440616,% PIB a precios constantes,IMF_ICSD,1
+12,capital_gobierno_general_fmi,2019,,2019-12-31,38.17598304,% PIB a precios constantes,IMF_ICSD,1
+12,fbcf_gobierno_general,2020-T1,2020-01-01,2020-03-31,3460,miles de millones COP corrientes,DANE_CNTSI,1
+12,fbcf_gobierno_general,2020-T2,2020-04-01,2020-06-30,4648,miles de millones COP corrientes,DANE_CNTSI,1
+12,fbcf_gobierno_general,2020-T3,2020-07-01,2020-09-30,9041,miles de millones COP corrientes,DANE_CNTSI,1
+12,fbcf_gobierno_general,2020-T4,2020-10-01,2020-12-31,10379,miles de millones COP corrientes,DANE_CNTSI,1
+12,fbcf_gobierno_general,2021-T1,2021-01-01,2021-03-31,4843,miles de millones COP corrientes,DANE_CNTSI,1
+12,fbcf_gobierno_general,2021-T2,2021-04-01,2021-06-30,3627,miles de millones COP corrientes,DANE_CNTSI,1
+12,fbcf_gobierno_general,2021-T3,2021-07-01,2021-09-30,8022,miles de millones COP corrientes,DANE_CNTSI,1
+12,fbcf_gobierno_general,2021-T4,2021-10-01,2021-12-31,12065,miles de millones COP corrientes,DANE_CNTSI,1
+12,fbcf_gobierno_general,2022-T1,2022-01-01,2022-03-31,7807,miles de millones COP corrientes,DANE_CNTSI,1
+12,fbcf_gobierno_general,2022-T2,2022-04-01,2022-06-30,8020,miles de millones COP corrientes,DANE_CNTSI,1
+12,fbcf_gobierno_general,2022-T3,2022-07-01,2022-09-30,9250,miles de millones COP corrientes,DANE_CNTSI,1
+12,fbcf_gobierno_general,2022-T4,2022-10-01,2022-12-31,14208,miles de millones COP corrientes,DANE_CNTSI,1
+12,fbcf_gobierno_general,2023-T1,2023-01-01,2023-03-31,8614,miles de millones COP corrientes,DANE_CNTSI,1
+12,fbcf_gobierno_general,2023-T2,2023-04-01,2023-06-30,11351,miles de millones COP corrientes,DANE_CNTSI,1
+12,fbcf_gobierno_general,2023-T3,2023-07-01,2023-09-30,12126,miles de millones COP corrientes,DANE_CNTSI,1
+12,fbcf_gobierno_general,2023-T4,2023-10-01,2023-12-31,16646,miles de millones COP corrientes,DANE_CNTSI,1
+12,fbcf_gobierno_general,2024-T1,2024-01-01,2024-03-31,7063,miles de millones COP corrientes,DANE_CNTSI,1
+12,fbcf_gobierno_general,2024-T2,2024-04-01,2024-06-30,7091,miles de millones COP corrientes,DANE_CNTSI,1
+12,fbcf_gobierno_general,2024-T3,2024-07-01,2024-09-30,10123,miles de millones COP corrientes,DANE_CNTSI,1
+12,fbcf_gobierno_general,2024-T4,2024-10-01,2024-12-31,16350,miles de millones COP corrientes,DANE_CNTSI,1
+12,fbcf_gobierno_general,2025-T1,2025-01-01,2025-03-31,9906,miles de millones COP corrientes,DANE_CNTSI,1
+12,fbcf_gobierno_general,2025-T2,2025-04-01,2025-06-30,9395,miles de millones COP corrientes,DANE_CNTSI,1
+12,fbcf_gobierno_general,2025-T3,2025-07-01,2025-09-30,11971,miles de millones COP corrientes,DANE_CNTSI,1
+12,fbcf_gobierno_general,2025-T4,2025-10-01,2025-12-31,17865,miles de millones COP corrientes,DANE_CNTSI,1
+12,fbcf_gobierno_general,2026-T1,2026-01-01,2026-03-31,10862,miles de millones COP corrientes,DANE_CNTSI,1
+12,fbcf_gobierno_general,2026-T2,2026-04-01,2026-06-30,9888,miles de millones COP corrientes,DANE_CNTSI,1
+13,deuda_externa_sistema_bancario,2026-T3,,,11827,millones USD,BANREP_BANCOS,1
+13,margen_sobre_sofr_3m_entidad_2_comercio_exterior,2026-T3,2026-07-01,2026-09-30,75,puntos basicos,BANREP_BANCOS,1
+13,pii_nacional_total_activos,2026-T2,,2026-06-30,316853.19829994,millones USD,IMF_PII,1
+13,pii_nacional_total_pasivos,2026-T2,,2026-06-30,521092.9616885,millones USD,IMF_PII,1
+13,prestamos_otros_sectores_activos,2026-T2,,2026-06-30,7092.97672645,millones USD,IMF_PII,1
+13,prestamos_otros_sectores_pasivos,2026-T2,,2026-06-30,46793.48707346,millones USD,IMF_PII,1
+13,titulos_de_deuda_cartera_otros_sectores_activos,2026-T2,,2026-06-30,47444.07081882,millones USD,IMF_PII,1
+13,titulos_de_deuda_cartera_otros_sectores_pasivos,2026-T2,,2026-06-30,26160.33963412,millones USD,IMF_PII,1
+14,fbcf_economia,2020-T1,2020-01-01,2020-03-31,47807,miles de millones COP corrientes,DANE_CNTSI,1
+14,fbcf_economia,2020-T2,2020-04-01,2020-06-30,35152,miles de millones COP corrientes,DANE_CNTSI,1
+14,fbcf_economia,2020-T3,2020-07-01,2020-09-30,45388,miles de millones COP corrientes,DANE_CNTSI,1
+14,fbcf_economia,2020-T4,2020-10-01,2020-12-31,54993,miles de millones COP corrientes,DANE_CNTSI,1
+14,fbcf_economia,2021-T1,2021-01-01,2021-03-31,52072,miles de millones COP corrientes,DANE_CNTSI,1
+14,fbcf_economia,2021-T2,2021-04-01,2021-06-30,52182,miles de millones COP corrientes,DANE_CNTSI,1
+14,fbcf_economia,2021-T3,2021-07-01,2021-09-30,54817,miles de millones COP corrientes,DANE_CNTSI,1
+14,fbcf_economia,2021-T4,2021-10-01,2021-12-31,67407,miles de millones COP corrientes,DANE_CNTSI,1
+14,fbcf_economia,2022-T1,2022-01-01,2022-03-31,65805,miles de millones COP corrientes,DANE_CNTSI,1
+14,fbcf_economia,2022-T2,2022-04-01,2022-06-30,64016,miles de millones COP corrientes,DANE_CNTSI,1
+14,fbcf_economia,2022-T3,2022-07-01,2022-09-30,70503,miles de millones COP corrientes,DANE_CNTSI,1
+14,fbcf_economia,2022-T4,2022-10-01,2022-12-31,80218,miles de millones COP corrientes,DANE_CNTSI,1
+14,fbcf_economia,2023-T1,2023-01-01,2023-03-31,70064,miles de millones COP corrientes,DANE_CNTSI,1
+14,fbcf_economia,2023-T2,2023-04-01,2023-06-30,60579,miles de millones COP corrientes,DANE_CNTSI,1
+14,fbcf_economia,2023-T3,2023-07-01,2023-09-30,62183,miles de millones COP corrientes,DANE_CNTSI,1
+14,fbcf_economia,2023-T4,2023-10-01,2023-12-31,67857,miles de millones COP corrientes,DANE_CNTSI,1
+14,fbcf_economia,2024-T1,2024-01-01,2024-03-31,65006,miles de millones COP corrientes,DANE_CNTSI,1
+14,fbcf_economia,2024-T2,2024-04-01,2024-06-30,64927,miles de millones COP corrientes,DANE_CNTSI,1
+14,fbcf_economia,2024-T3,2024-07-01,2024-09-30,67430,miles de millones COP corrientes,DANE_CNTSI,1
+14,fbcf_economia,2024-T4,2024-10-01,2024-12-31,80476,miles de millones COP corrientes,DANE_CNTSI,1
+14,fbcf_economia,2025-T1,2025-01-01,2025-03-31,70506,miles de millones COP corrientes,DANE_CNTSI,1
+14,fbcf_economia,2025-T2,2025-04-01,2025-06-30,69114,miles de millones COP corrientes,DANE_CNTSI,1
+14,fbcf_economia,2025-T3,2025-07-01,2025-09-30,75728,miles de millones COP corrientes,DANE_CNTSI,1
+14,fbcf_economia,2025-T4,2025-10-01,2025-12-31,82177,miles de millones COP corrientes,DANE_CNTSI,1
+14,fbcf_economia,2026-T1,2026-01-01,2026-03-31,75686,miles de millones COP corrientes,DANE_CNTSI,1
+14,fbcf_economia,2026-T2,2026-04-01,2026-06-30,75613,miles de millones COP corrientes,DANE_CNTSI,1
+14,fbcf_fuera_gobierno_general,2020-T1,2020-01-01,2020-03-31,44347,miles de millones COP corrientes,DANE_CNTSI,2
+14,fbcf_fuera_gobierno_general,2020-T2,2020-04-01,2020-06-30,30504,miles de millones COP corrientes,DANE_CNTSI,2
+14,fbcf_fuera_gobierno_general,2020-T3,2020-07-01,2020-09-30,36347,miles de millones COP corrientes,DANE_CNTSI,2
+14,fbcf_fuera_gobierno_general,2020-T4,2020-10-01,2020-12-31,44614,miles de millones COP corrientes,DANE_CNTSI,2
+14,fbcf_fuera_gobierno_general,2021-T1,2021-01-01,2021-03-31,47229,miles de millones COP corrientes,DANE_CNTSI,2
+14,fbcf_fuera_gobierno_general,2021-T2,2021-04-01,2021-06-30,48555,miles de millones COP corrientes,DANE_CNTSI,2
+14,fbcf_fuera_gobierno_general,2021-T3,2021-07-01,2021-09-30,46795,miles de millones COP corrientes,DANE_CNTSI,2
+14,fbcf_fuera_gobierno_general,2021-T4,2021-10-01,2021-12-31,55342,miles de millones COP corrientes,DANE_CNTSI,2
+14,fbcf_fuera_gobierno_general,2022-T1,2022-01-01,2022-03-31,57998,miles de millones COP corrientes,DANE_CNTSI,2
+14,fbcf_fuera_gobierno_general,2022-T2,2022-04-01,2022-06-30,55996,miles de millones COP corrientes,DANE_CNTSI,2
+14,fbcf_fuera_gobierno_general,2022-T3,2022-07-01,2022-09-30,61253,miles de millones COP corrientes,DANE_CNTSI,2
+14,fbcf_fuera_gobierno_general,2022-T4,2022-10-01,2022-12-31,66010,miles de millones COP corrientes,DANE_CNTSI,2
+14,fbcf_fuera_gobierno_general,2023-T1,2023-01-01,2023-03-31,61450,miles de millones COP corrientes,DANE_CNTSI,2
+14,fbcf_fuera_gobierno_general,2023-T2,2023-04-01,2023-06-30,49228,miles de millones COP corrientes,DANE_CNTSI,2
+14,fbcf_fuera_gobierno_general,2023-T3,2023-07-01,2023-09-30,50057,miles de millones COP corrientes,DANE_CNTSI,2
+14,fbcf_fuera_gobierno_general,2023-T4,2023-10-01,2023-12-31,51211,miles de millones COP corrientes,DANE_CNTSI,2
+14,fbcf_fuera_gobierno_general,2024-T1,2024-01-01,2024-03-31,57943,miles de millones COP corrientes,DANE_CNTSI,2
+14,fbcf_fuera_gobierno_general,2024-T2,2024-04-01,2024-06-30,57836,miles de millones COP corrientes,DANE_CNTSI,2
+14,fbcf_fuera_gobierno_general,2024-T3,2024-07-01,2024-09-30,57307,miles de millones COP corrientes,DANE_CNTSI,2
+14,fbcf_fuera_gobierno_general,2024-T4,2024-10-01,2024-12-31,64126,miles de millones COP corrientes,DANE_CNTSI,2
+14,fbcf_fuera_gobierno_general,2025-T1,2025-01-01,2025-03-31,60600,miles de millones COP corrientes,DANE_CNTSI,2
+14,fbcf_fuera_gobierno_general,2025-T2,2025-04-01,2025-06-30,59719,miles de millones COP corrientes,DANE_CNTSI,2
+14,fbcf_fuera_gobierno_general,2025-T3,2025-07-01,2025-09-30,63757,miles de millones COP corrientes,DANE_CNTSI,2
+14,fbcf_fuera_gobierno_general,2025-T4,2025-10-01,2025-12-31,64312,miles de millones COP corrientes,DANE_CNTSI,2
+14,fbcf_fuera_gobierno_general,2026-T1,2026-01-01,2026-03-31,64824,miles de millones COP corrientes,DANE_CNTSI,2
+14,fbcf_fuera_gobierno_general,2026-T2,2026-04-01,2026-06-30,65725,miles de millones COP corrientes,DANE_CNTSI,2
+14,importaciones_materias_primas_e_intermedios,2026-T1,2026-01-01,2026-03-31,7740.97828737,millones USD CIF corrientes,DANE_CUODE_MAR,1
+14,importaciones_materias_primas_e_intermedios,2026-T2,2026-04-01,2026-06-30,9494.44035277,millones USD CIF corrientes,DANE_CUODE_MAR+DANE_CUODE_JUN,2
+14,importaciones_materias_primas_e_intermedios,2026-T3,2026-07-01,2026-09-30,10853.34641212,millones USD CIF corrientes,DANE_CUODE_JUN+DANE_CUODE_SEP,2
+14,ocupados_total_nacional,2026-09,2026-09-01,2026-09-30,24249,miles de personas,DANE_GEIH,1
+14,tasa_ocupacion_nacional,2026-T3,2026-07-01,2026-09-30,58.5,% poblacion en edad de trabajar,DANE_GEIH,1
+15,ipc_variacion_anual,2026-10,2025-10-31,2026-10-31,6.3,% interanual,DANE_IPC,1
+15,ipc_variacion_mensual,2026-10,2026-10-01,2026-10-31,0.2,% mensual,DANE_IPC,1
+15,ipp_importados,2026-10,2026-10-01,2026-10-31,0.57,% mensual,DANE_IPP,1
+15,ipp_produccion_nacional,2026-10,2026-10-01,2026-10-31,0.79,% mensual,DANE_IPP,1
+15,ipp_producidos_consumo_interno,2026-10,2026-10-01,2026-10-31,0.31,% mensual,DANE_IPP,1
+15,sueldos_total_industria_variacion_anual,2026-09,2025-09-30,2026-09-30,3.60155543,% interanual,DANE_EMMET,1
+16,brent_en_pesos,2026-01,2026-01-02,2026-01-30,246248.30980476,COP/barril,EIA+SFC_TRM,21
+16,brent_en_pesos,2026-02,2026-02-02,2026-02-27,260349.609705,COP/barril,EIA+SFC_TRM,20
+16,brent_en_pesos,2026-03,2026-03-02,2026-03-31,382866.86473636,COP/barril,EIA+SFC_TRM,22
+16,brent_en_pesos,2026-04,2026-04-01,2026-04-30,424029.072025,COP/barril,EIA+SFC_TRM,20
+16,brent_en_pesos,2026-05,2026-05-01,2026-05-29,399345.20093684,COP/barril,EIA+SFC_TRM,19
+16,brent_en_pesos,2026-06,2026-06-01,2026-06-30,299989.92235909,COP/barril,EIA+SFC_TRM,22
+16,brent_en_pesos,2026-07,2026-07-01,2026-07-31,273281.05266957,COP/barril,EIA+SFC_TRM,23
+16,brent_en_pesos,2026-08,2026-08-03,2026-08-28,284505.618825,COP/barril,EIA+SFC_TRM,20
+16,brent_en_pesos,2026-09,2026-09-01,2026-09-30,363178.34541364,COP/barril,EIA+SFC_TRM,22
+16,brent_en_pesos,2026-10,2026-10-01,2026-10-30,396551.95609091,COP/barril,EIA+SFC_TRM,22
+16,brent_en_pesos,2026-11,2026-11-02,2026-11-24,313409.62178824,COP/barril,EIA+SFC_TRM,17
+16,brent_spot,2026-01,2026-01-02,2026-01-30,66.60238095,USD/barril,EIA,21
+16,brent_spot,2026-02,2026-02-02,2026-02-27,70.887,USD/barril,EIA,20
+16,brent_spot,2026-03,2026-03-02,2026-03-31,103.13454545,USD/barril,EIA,22
+16,brent_spot,2026-04,2026-04-01,2026-04-30,117.2875,USD/barril,EIA,20
+16,brent_spot,2026-05,2026-05-01,2026-05-29,107.13947368,USD/barril,EIA,19
+16,brent_spot,2026-06,2026-06-01,2026-06-30,85.39909091,USD/barril,EIA,22
+16,brent_spot,2026-07,2026-07-01,2026-07-31,83.75869565,USD/barril,EIA,23
+16,brent_spot,2026-08,2026-08-03,2026-08-28,91.076,USD/barril,EIA,20
+16,brent_spot,2026-09,2026-09-01,2026-09-30,114.15909091,USD/barril,EIA,22
+16,brent_spot,2026-10,2026-10-01,2026-10-30,123.92727273,USD/barril,EIA,22
+16,brent_spot,2026-11,2026-11-02,2026-11-24,95.03647059,USD/barril,EIA,17
+16,produccion_fiscalizada_crudo,2026-01,2026-01-01,2026-01-31,746443.66,barriles por dia calendario,ANH,1
+16,produccion_fiscalizada_crudo,2026-02,2026-02-01,2026-02-28,734924.44,barriles por dia calendario,ANH,1
+16,produccion_fiscalizada_crudo,2026-03,2026-03-01,2026-03-31,740497.06,barriles por dia calendario,ANH,1
+16,produccion_fiscalizada_crudo,2026-04,2026-04-01,2026-04-30,724909.9,barriles por dia calendario,ANH,1
+16,produccion_fiscalizada_crudo,2026-05,2026-05-01,2026-05-31,728834.84,barriles por dia calendario,ANH,1
+16,produccion_fiscalizada_crudo,2026-06,2026-06-01,2026-06-30,712800.51,barriles por dia calendario,ANH,1
+16,produccion_fiscalizada_crudo,2026-07,2026-07-01,2026-07-31,727919.62,barriles por dia calendario,ANH,1
+16,produccion_fiscalizada_crudo,2026-08,2026-08-01,2026-08-31,732717.285,barriles por dia calendario,ANH,1
+16,produccion_fiscalizada_crudo,2026-09,2026-09-01,2026-09-30,729592.85,barriles por dia calendario,ANH,1
+16,trm_media_calendario,2026-01,2026-01-01,2026-01-31,3702.99903226,COP/USD,SFC_TRM,31
+16,trm_media_calendario,2026-02,2026-02-01,2026-02-28,3675.64142857,COP/USD,SFC_TRM,28
+16,trm_media_calendario,2026-03,2026-03-01,2026-03-31,3717.55741935,COP/USD,SFC_TRM,31
+16,trm_media_calendario,2026-04,2026-04-01,2026-04-30,3617.51866667,COP/USD,SFC_TRM,30
+16,trm_media_calendario,2026-05,2026-05-01,2026-05-31,3714.02096774,COP/USD,SFC_TRM,31
+16,trm_media_calendario,2026-06,2026-06-01,2026-06-30,3500.983,COP/USD,SFC_TRM,30
+16,trm_media_calendario,2026-07,2026-07-01,2026-07-31,3268.95290323,COP/USD,SFC_TRM,31
+16,trm_media_calendario,2026-08,2026-08-01,2026-08-31,3130.87354839,COP/USD,SFC_TRM,31
+16,trm_media_calendario,2026-09,2026-09-01,2026-09-30,3179.77633333,COP/USD,SFC_TRM,30
+16,trm_media_calendario,2026-10,2026-10-01,2026-10-31,3198.90774194,COP/USD,SFC_TRM,31
+16,trm_media_calendario,2026-11,2026-11-01,2026-11-30,3355.757,COP/USD,SFC_TRM,30
+16,valor_produccion_a_brent_aproximado,2026-01,2026-01-01,2026-01-31,5698.12517882,miles de millones COP corrientes,ANH+EIA+SFC_TRM,21
+16,valor_produccion_a_brent_aproximado,2026-02,2026-02-01,2026-02-28,5357.44415127,miles de millones COP corrientes,ANH+EIA+SFC_TRM,20
+16,valor_produccion_a_brent_aproximado,2026-03,2026-03-01,2026-03-31,8788.86541897,miles de millones COP corrientes,ANH+EIA+SFC_TRM,22
+16,valor_produccion_a_brent_aproximado,2026-04,2026-04-01,2026-04-30,9221.48616596,miles de millones COP corrientes,ANH+EIA+SFC_TRM,20
+16,valor_produccion_a_brent_aproximado,2026-05,2026-05-01,2026-05-31,9022.75756452,miles de millones COP corrientes,ANH+EIA+SFC_TRM,19
+16,valor_produccion_a_brent_aproximado,2026-06,2026-06-01,2026-06-30,6414.98908957,miles de millones COP corrientes,ANH+EIA+SFC_TRM,22
+16,valor_produccion_a_brent_aproximado,2026-07,2026-07-01,2026-07-31,6166.72584039,miles de millones COP corrientes,ANH+EIA+SFC_TRM,23
+16,valor_produccion_a_brent_aproximado,2026-08,2026-08-01,2026-08-31,6462.32772237,miles de millones COP corrientes,ANH+EIA+SFC_TRM,20
+16,valor_produccion_a_brent_aproximado,2026-09,2026-09-01,2026-09-30,7949.16972266,miles de millones COP corrientes,ANH+EIA+SFC_TRM,22

@@ -1,5 +1,7 @@
 # COFFEE original desde el cierre estimado de 2026-T4
 
+El [registro de decisiones e insumos](registro_decisiones.md) conserva el historial de crecimiento y tasas, el estado de los 16 asuntos y sus fuentes. El [corte del 30 de noviembre](fuentes_20261130/observaciones.csv) reúne los datos para medir el cierre. El [panel histórico de balances y PIB](fuentes_20261130/panel_fiscal_pib.csv) cubre 87 trimestres, desde 2005-T1 hasta 2026-T3.
+
 Al 30 de noviembre de 2026 se pueden reconstruir las referencias colombianas de cierre y escribir la regla fiscal publicada. Los insumos disponibles todavía dejan indeterminada la trayectoria de equilibrio desde 2027-T1. El archivo de cierre contiene exclusivamente historia y estimaciones hasta 2026-T4. [Datos de partida](estado_2026t4.json)
 
 ## Qué se conoce del cierre
