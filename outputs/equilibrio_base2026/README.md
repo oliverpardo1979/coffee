@@ -1,6 +1,6 @@
 # COFFEE desde el cierre estimado de 2026
 
-Corte informativo: 29 de noviembre de 2026. Una trayectoria trimestral de previsión perfecta, sin innovaciones, con las 38 ecuaciones de coffee_dynamics y la calibración steady_state_g26_r31. Ejecutar python scripts/equilibrio_base2026.py desde el repositorio con NumPy y SciPy.
+Corte informativo del 29 de noviembre de 2026. Las gráficas muestran una trayectoria trimestral de previsión perfecta, sin innovaciones, con las 38 ecuaciones de coffee_dynamics y la calibración steady_state_g26_r31. El mismo cierre de 2026 admite al menos dos soluciones de las ecuaciones. Ambas dan inversión pública bruta negativa en el primer trimestre. La [prueba de factibilidad y sensibilidad](#resultado-y-prueba-de-factibilidad) precisa el alcance económico de las gráficas.
 
 ## Trayectorias desde el cierre de T4 2026 hasta T4 2036
 
@@ -48,9 +48,25 @@ python scripts/graficar_equilibrio_base2026.py
 
 ## Resultado y prueba de factibilidad
 
-La solución algebraica exige inversión pública bruta de −1,3265 % del PIB en 2027-T1. La regla fija el déficit total en 3,1537 % del PIB, el consumo público real está fijado y el bono doméstico es de un trimestre. En T1 los intereses son 6,6715 % del PIB trimestral y el superávit primario requerido es 3,5178 %. La corrida con inversión estrictamente positiva no convergió. El resultado con signo libre es un diagnóstico de la rama calculada y no demuestra inexistencia de otras soluciones globales.
+La regla de esta réplica fija el balance total en −3,1537 % del PIB desde el primer trimestre simulado. El bono doméstico es de un trimestre, de modo que la tasa de política heredada se transmite enseguida al servicio de la deuda interna. En la trayectoria graficada, los intereses alcanzan el 6,67 % del PIB de T1 2027. Cumplir la meta requiere un superávit primario de 3,52 % del PIB de ese trimestre. El consumo público real por unidad de tendencia está fijo y la inversión pública absorbe el ajuste. El artículo de COFFEE utiliza este mecanismo en uno de los experimentos de su figura 5. Su regla general también admite otros instrumentos y un ajuste gradual. [Artículo original, ecuación 48 y figura 5](https://repositorio.banrep.gov.co/server/api/core/bitstreams/55a2ff84-61be-4a3e-ad3d-7421b7dff87c/content)
 
-Las ecuaciones se resolvieron durante 192 trimestres con condición terminal estable local. Residuo escalado máximo 4,42e−14. Las identidades del presupuesto y la balanza de pagos cierran con error inferior a 1e−8. Reducir el horizonte a 96 trimestres cambia las coordenadas de los primeros 40 trimestres como máximo en 1,47e−5.
+Con idéntico estado en T4 2026, deuda inicial de 60,2 % del PIB y tasa inicial de 12,25 % efectiva anual, dos puntos de partida del algoritmo conducen a dos soluciones distintas de las mismas ecuaciones.
+
+| Variable | Trayectoria graficada | Segunda solución |
+|---|---:|---:|
+| PIB real, variación de T4 2026 a T1 2027 | −5,33 % | −6,58 % |
+| PIB real, variación de T1 a T2 2027 | +5,32 % | +3,95 % |
+| Inflación de T1 2027, trimestral | −1,93 % | −2,61 % |
+| Inflación de T2 2027, trimestral | +4,85 % | +0,03 % |
+| Inversión pública bruta en T1 2027, % del PIB trimestral | −1,33 % | −1,58 % |
+
+Las dos soluciones satisfacen las ecuaciones con residuo escalado máximo inferior a 5 × 10⁻¹⁴. Las identidades del presupuesto y de la balanza de pagos cierran con error inferior a 10⁻⁸. Al ampliar el horizonte de 192 a 384 trimestres bajo la misma condición terminal, cada resultado de la tabla cambia menos de 0,0001 puntos porcentuales. En la trayectoria graficada, reducir el horizonte de 192 a 96 trimestres cambia las coordenadas de los primeros 40 trimestres como máximo en 1,47 × 10⁻⁵.
+
+Para hallar la segunda solución se usaron trayectorias calculadas con tasas de cierre próximas como aproximaciones numéricas. La última corrida vuelve al vector original completo de T4 2026. En tres intentos con inversión estrictamente positiva el algoritmo terminó sin converger. Sigue abierta la existencia de una trayectoria con inversión bruta no negativa para ese cierre. [Resultados trimestrales](sensibilidad_cierre.csv) · [Intentos con inversión positiva](factibilidad_cierre.csv)
+
+Para aislar el papel de las condiciones iniciales, se cambió una sola a la vez. Al sustituir la tasa de 12,25 % por la de largo plazo calibrada de 6,193 %, manteniendo la deuda, el cálculo da intereses de 3,52 % del PIB e inversión de +2,77 % en T1. Al llevar únicamente la deuda de 60,2 % a 57,5 %, manteniendo su composición y la tasa de 12,25 %, la inversión aún llega a −0,90 % del PIB. Estas comparaciones describen las soluciones encontradas con la misma aproximación inicial. El control que parte de todos los valores de largo plazo reproduce exactamente la senda de crecimiento balanceado.
+
+Las pruebas se pueden reproducir con `python scripts/sensibilidad_cierre2026.py` desde la raíz del repositorio, con NumPy y SciPy. [Código de las pruebas](../../scripts/sensibilidad_cierre2026.py)
 
 ## Lectura de los archivos
 
