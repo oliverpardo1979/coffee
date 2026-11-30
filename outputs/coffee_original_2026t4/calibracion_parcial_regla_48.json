@@ -10,6 +10,7 @@
   "coeficientes_adoptados_colombia": {
     "rho_D": 0.2
   },
+  "elasticidad_recaudo_tributario_no_petrolero_al_pib": 1.0,
   "coeficientes_pendientes_de_estimacion": [
     "rho_PIB",
     "rho_oil"

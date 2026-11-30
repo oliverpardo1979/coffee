@@ -8,7 +8,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "replication"))
-from regla_fiscal_48 import COEFICIENTES_ADOPTADOS_COLOMBIA
+from regla_fiscal_48 import COEFICIENTES_ADOPTADOS_COLOMBIA, ELASTICIDAD_RECAUDO_NO_PETROLERO_PIB_COLOMBIA
 
 CARPETA = ROOT / "outputs" / "coffee_original_2026t4"
 # MFMP 2026, pp. 46 y 49. Cifras en puntos del PIB anual.
@@ -42,6 +42,7 @@ def equivalencia_deuda(deuda_neta_previa, referencia_deuda_coffee):
         "deuda_referencia_coffee_fraccion_pib_anual": float(referencia_deuda_coffee),
         "rho_B_equivalente_directo_condicional": float(rho_B_directo),
         "coeficientes_adoptados_colombia": COEFICIENTES_ADOPTADOS_COLOMBIA.copy(),
+        "elasticidad_recaudo_tributario_no_petrolero_al_pib": ELASTICIDAD_RECAUDO_NO_PETROLERO_PIB_COLOMBIA,
         "coeficientes_pendientes_de_estimacion": [
             c for c in ("rho_D", "rho_PIB", "rho_oil") if c not in COEFICIENTES_ADOPTADOS_COLOMBIA
         ],

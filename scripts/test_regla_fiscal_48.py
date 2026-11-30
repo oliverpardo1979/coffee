@@ -7,7 +7,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "replication"))
 from regla_fiscal_48 import (PresupuestoPrimarioTrimestral, aplicar_ajuste_colombia,
-                              aplicar_inversion_luego_iva, deficit_objetivo, deficit_objetivo_colombia)
+                              aplicar_inversion_luego_iva, deficit_objetivo, deficit_objetivo_colombia,
+                              recaudo_no_petrolero_con_brecha)
 from preparar_cierre_coffee_original import preparar_cierre
 from repartir_ajuste_2027 import equivalencia_deuda
 
@@ -65,6 +66,20 @@ class ReglaFiscalTest(unittest.TestCase):
         self.assertAlmostEqual(base, deficit_objetivo(deficit_previo=.03, **(adoptados | estado)))
         con_mas_deficit = deficit_objetivo_colombia(deficit_previo=.04, **estado)
         self.assertAlmostEqual(100 * (con_mas_deficit - base), .20)
+
+    def test_elasticidad_unitaria_del_recaudo_no_petrolero(self):
+        colombia = preparar_cierre()["insumos_regla_48"]["aplicacion_colombia"]
+        calibracion = equivalencia_deuda(Decimal("60.2"), Decimal("0.575"))
+        clave = "elasticidad_recaudo_tributario_no_petrolero_al_pib"
+        self.assertEqual(colombia[clave], 1.0)
+        self.assertEqual(calibracion[clave], colombia[clave])
+        self.assertNotIn(clave, colombia["coeficientes_adoptados"])
+        # Unidades ilustrativas. El recaudo varía en la misma proporción que el PIB aplicable.
+        for pib, recaudo_esperado in ((99., 14.85), (100., 15.), (101., 15.15)):
+            with self.subTest(pib=pib):
+                recaudo = recaudo_no_petrolero_con_brecha(15., pib_relativo=pib / 100.)
+                self.assertAlmostEqual(recaudo, recaudo_esperado)
+                self.assertAlmostEqual(recaudo / pib, .15)
 
     def test_conversion_de_la_pendiente_legal_al_regresor_de_coffee(self):
         c = equivalencia_deuda(Decimal("60.2"), Decimal("0.575"))

@@ -6,6 +6,7 @@ from numbers import Integral
 
 
 COEFICIENTES_ADOPTADOS_COLOMBIA = {"rho_D": 0.20}  # Persistencia trimestral.
+ELASTICIDAD_RECAUDO_NO_PETROLERO_PIB_COLOMBIA = 1.0
 PISO_INVERSION_PUBLICA_COLOMBIA = 0.0  # Fracción del PIB nominal del trimestre.
 PRIMER_TRIMESTRE_IVA_COLOMBIA = (2027, 1)
 REZAGO_IVA_COLOMBIA = 0
@@ -36,6 +37,17 @@ def deficit_objetivo(*, deficit_tendencial, deficit_previo, pib_relativo,
 
 
 deficit_objetivo_colombia = partial(deficit_objetivo, **COEFICIENTES_ADOPTADOS_COLOMBIA)
+
+
+def recaudo_no_petrolero_con_brecha(recaudo_de_referencia, *, pib_relativo):
+    """Calibración del recaudo de un bloque tributario con precios y tarifas fijos.
+
+    pib_relativo es el PIB dividido por su tendencia en el período al que responde
+    ese tributo. El resultado tiene las mismas unidades que el recaudo de referencia.
+    """
+    if not isfinite(pib_relativo) or pib_relativo <= 0 or not isfinite(recaudo_de_referencia):
+        raise ValueError("Se requieren un PIB relativo positivo y valores finitos.")
+    return recaudo_de_referencia * pib_relativo ** ELASTICIDAD_RECAUDO_NO_PETROLERO_PIB_COLOMBIA
 
 
 @dataclass(frozen=True)
