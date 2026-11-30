@@ -5,6 +5,9 @@ from numbers import Integral
 
 
 PISO_INVERSION_PUBLICA_COLOMBIA = 0.0  # Fracción del PIB nominal del trimestre.
+PRIMER_TRIMESTRE_IVA_COLOMBIA = (2027, 1)
+REZAGO_IVA_COLOMBIA = 0
+TOPE_IVA_COLOMBIA = None
 
 
 def terminos_heredados(deficit_tendencial, deficit_previo):
@@ -60,44 +63,67 @@ class PresupuestoPrimarioTrimestral:
     def con_tarifa_vigente(self, tarifa):
         if not isfinite(tarifa) or tarifa < 0:
             raise ValueError("La tarifa efectiva del IVA debe ser finita y no negativa.")
-        recaudo = tarifa * self.base_iva
-        deficit_programado = self.deficit_programado_sin_recaudo_iva - recaudo
+        deficit_programado = self.deficit_programado_sin_recaudo_iva - tarifa * self.base_iva
         ajuste_necesario = max(0., deficit_programado - self.meta_deficit)
         recorte = min(ajuste_necesario, self.inversion_programada - self.inversion_no_aplazable)
-        faltante = ajuste_necesario - recorte
+        return self._balance_con_recorte(tarifa, recorte)
+
+    def _balance_con_recorte(self, tarifa, recorte):
+        recaudo = tarifa * self.base_iva
+        deficit = self.deficit_programado_sin_recaudo_iva - recaudo - recorte
+        faltante = max(0., deficit - self.meta_deficit)
         return {
             "tarifa_iva_vigente": tarifa,
             "recaudo_iva_sobre_pib": recaudo,
             "recorte_inversion_sobre_pib": recorte,
             "inversion_ejecutada_sobre_pib": self.inversion_programada - recorte,
-            "deficit_primario_efectivo": deficit_programado - recorte,
+            "deficit_primario_efectivo": deficit,
             "faltante_frente_a_meta": 0. if isclose(faltante, 0., abs_tol=1e-12) else faltante,
         }
 
 
-def aplicar_inversion_luego_iva(actual, previsto_para_vigencia, *, tarifas_iva_ya_aprobadas,
-                                rezago_iva_trimestres, tarifa_iva_maxima):
-    """Evalúa un trimestre del ajuste, dado un presupuesto actual y uno previsto en t para t+L.
+def aplicar_inversion_luego_iva(actual, previsto_para_vigencia=None, *, tarifas_iva_ya_aprobadas,
+                                rezago_iva_trimestres=REZAGO_IVA_COLOMBIA, tarifa_iva_maxima=TOPE_IVA_COLOMBIA):
+    """Aplaza inversión y, si persiste un faltante, calcula la tarifa efectiva.
 
-    Las L tarifas ya aprobadas cubren t hasta t+L-1. La última es la referencia
-    para t+L. La decisión de hoy se incorpora al calendario del próximo trimestre.
+    Con rezago cero se recibe la tarifa heredada y se usa la base realizada en t.
+    Con rezago L positivo se reciben las L tarifas aprobadas para t hasta t+L-1
+    y el presupuesto previsto en t para t+L. Un tope de None deja la tarifa sin límite.
     """
     aprobadas = tuple(tarifas_iva_ya_aprobadas)
     if isinstance(rezago_iva_trimestres, bool) or not isinstance(rezago_iva_trimestres, Integral):
         raise ValueError("El rezago del IVA se expresa en trimestres enteros.")
-    if rezago_iva_trimestres < 1 or len(aprobadas) != rezago_iva_trimestres:
-        raise ValueError("Se requiere una tarifa vigente o ya aprobada por cada trimestre del rezago positivo.")
-    if not isfinite(tarifa_iva_maxima) or not all(isfinite(t) and 0 <= t <= tarifa_iva_maxima for t in aprobadas):
+    if rezago_iva_trimestres < 0 or len(aprobadas) != max(1, rezago_iva_trimestres):
+        raise ValueError("Se requiere la tarifa heredada con rezago cero o una tarifa por trimestre de rezago.")
+    if rezago_iva_trimestres and previsto_para_vigencia is None:
+        raise ValueError("Un rezago positivo requiere el presupuesto previsto para la entrada en vigor.")
+    if tarifa_iva_maxima is not None and (not isfinite(tarifa_iva_maxima) or tarifa_iva_maxima < 0):
+        raise ValueError("El tope debe ser finito y no negativo, o None para IVA sin tope.")
+    limite = float("inf") if tarifa_iva_maxima is None else tarifa_iva_maxima
+    if not all(isfinite(t) and 0 <= t <= limite for t in aprobadas):
         raise ValueError("Las tarifas de IVA deben estar entre cero y el tope efectivo.")
 
     resultado = actual.con_tarifa_vigente(aprobadas[0])
     ultima = aprobadas[-1]
     para_vigencia = ultima
-    if (resultado["faltante_frente_a_meta"] > 0 and ultima < tarifa_iva_maxima
-            and previsto_para_vigencia.base_iva > 0):
-        previsto = previsto_para_vigencia.con_tarifa_vigente(ultima)
-        aumento_necesario = previsto["faltante_frente_a_meta"] / previsto_para_vigencia.base_iva
-        para_vigencia = min(tarifa_iva_maxima, ultima + aumento_necesario)
+    vigencia = previsto_para_vigencia if rezago_iva_trimestres else actual
+    if resultado["faltante_frente_a_meta"] > 0 and ultima < limite and vigencia.base_iva > 0:
+        balance = vigencia.con_tarifa_vigente(ultima) if rezago_iva_trimestres else resultado
+        para_vigencia = min(limite, ultima + balance["faltante_frente_a_meta"] / vigencia.base_iva)
+        if rezago_iva_trimestres == 0:
+            resultado = actual._balance_con_recorte(para_vigencia, resultado["recorte_inversion_sobre_pib"])
     resultado["tarifa_iva_programada_para_t_mas_L"] = para_vigencia
     resultado["tarifas_iva_para_siguiente_trimestre"] = aprobadas[1:] + (para_vigencia,)
     return resultado
+
+
+def aplicar_ajuste_colombia(presupuesto, *, anio, trimestre, tarifa_iva_heredada):
+    """Evalúa el trimestre desde 2027-T1 con la tarifa efectiva del trimestre anterior."""
+    if (any(isinstance(v, bool) or not isinstance(v, Integral) for v in (anio, trimestre))
+            or not 1 <= trimestre <= 4):
+        raise ValueError("Se requieren el año y un trimestre entero entre 1 y 4.")
+    if (anio, trimestre) < PRIMER_TRIMESTRE_IVA_COLOMBIA:
+        raise ValueError("El ajuste colombiano comienza en 2027-T1.")
+    if presupuesto.inversion_no_aplazable != PISO_INVERSION_PUBLICA_COLOMBIA:
+        raise ValueError("El escenario colombiano requiere piso cero para la inversión.")
+    return aplicar_inversion_luego_iva(presupuesto, tarifas_iva_ya_aprobadas=(tarifa_iva_heredada,))

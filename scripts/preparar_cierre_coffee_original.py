@@ -8,7 +8,8 @@ import numpy as np
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "replication"))
 from base2026_history import GDP_GROWTH_2026, POLICY_PCT_2026Q4, load_history
-from regla_fiscal_48 import PISO_INVERSION_PUBLICA_COLOMBIA, terminos_heredados
+from regla_fiscal_48 import (PISO_INVERSION_PUBLICA_COLOMBIA, PRIMER_TRIMESTRE_IVA_COLOMBIA,
+                              REZAGO_IVA_COLOMBIA, TOPE_IVA_COLOMBIA, terminos_heredados)
 
 
 def preparar_cierre():
@@ -95,12 +96,14 @@ def preparar_cierre():
                 "instrumentos_de_ajuste": {
                     "orden": ["inversion_publica_aplazable", "tarifa_efectiva_iva"],
                     "faltante_que_persiste": "desvio_del_balance_primario_respecto_de_la_meta",
-                    "criterio_para_proponer_el_alza": "mínima alza que cubriría el faltante previsto al entrar en vigor, hasta el tope",
+                    "criterio_para_proponer_el_alza": "cubrir el faltante del trimestre después de agotar la inversión, con la base de IVA del mismo trimestre",
                     "inversion_programada_sobre_pib_por_trimestre": None,
                     "piso_inversion_publica_sobre_pib_trimestral": PISO_INVERSION_PUBLICA_COLOMBIA,
-                    "tarifa_iva_efectiva_maxima": None,
-                    "rezago_iva_trimestres": None,
-                    "tarifas_iva_vigentes_o_ya_aprobadas_al_cierre": None,
+                    "primer_trimestre_respuesta_iva": "{}-T{}".format(*PRIMER_TRIMESTRE_IVA_COLOMBIA),
+                    "iva_sin_tope": TOPE_IVA_COLOMBIA is None,
+                    "tarifa_iva_efectiva_maxima": TOPE_IVA_COLOMBIA,
+                    "rezago_iva_trimestres": REZAGO_IVA_COLOMBIA,
+                    "tarifa_iva_efectiva_heredada_de_2026t4": None,
                 },
             },
             "deficit_t4_sobre_pib_t4_positivo_si_faltante_referencia_gnc": deficits_t4,
