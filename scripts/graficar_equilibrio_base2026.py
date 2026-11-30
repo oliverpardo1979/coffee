@@ -13,9 +13,11 @@ from matplotlib.ticker import FuncFormatter, MaxNLocator
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "replication"))
 from base2026_history import DEBT_RATIO_2026, POLICY_PCT_2026Q4, load_history
+from coffee_dynamics import Model
 
 FOLDER = ROOT / "outputs" / "equilibrio_base2026"
 IPC_CIERRE_2026 = 7.1
+CALIBRATED_AT_CLOSE = {"consumo_privado_pct_pib", "inversion_publica_coffee_pct_pib"}
 
 
 def quarter_data():
@@ -57,8 +59,14 @@ def quarter_data():
     inflation_yoy = np.r_[obs["ipc_yoy_pct"], IPC_CIERRE_2026,
                           100 * (cpi[4:] / cpi[:-4] - 1)]
 
-    # Missing history stays missing, particularly productive investment vs. the
-    # GNC fiscal investment category. They are displayed as separate series.
+    # Two control variables have no comparable measured Q4 flow. Read their
+    # calibrated reference from the saved initial vector, in the same units as
+    # the simulated series. Only c and pdF are used; neither depends on a lag.
+    with (FOLDER / "inicial.csv").open(encoding="utf-8-sig") as f:
+        initial = {row["variable"]: float(row["initial"]) for row in csv.DictReader(f)}
+    close = Model().derive(initial, initial)
+    consumption_close = 100 * close["c"] / initial["y"]
+    investment_close = 100 * close["pdF"] * initial["ig"] / initial["y"]
     missing_year = np.full(4, np.nan)
     no_simulation = np.full(len(sim), np.nan)
     out = {
@@ -66,7 +74,7 @@ def quarter_data():
         "pib_var_trimestral_pct": 100 * (real[4:] / real[3:-1] - 1),
         "pib_var_interanual_pct": 100 * (real[4:] / real[:-4] - 1),
         "consumo_privado_pct_pib": np.r_[100 * obs["cons_nom_original"] / nominal_original[:3],
-                                        np.nan, 100 * sim["consumption"]],
+                                        consumption_close, 100 * sim["consumption"]],
         "cambio_real_indice": np.r_[np.full(3, np.nan), 100., sim["real_fx"]],
         "ingresos_pct_pib": np.r_[revenue, 100 * sim["revenues"]],
         "gasto_primario_pct_pib": np.r_[primary_spending, 100 * sim["primary_spend"]],
@@ -74,7 +82,8 @@ def quarter_data():
         "gasto_total_pct_pib": np.r_[spending, 100 * sim["total_spend"]],
         "balance_primario_pct_pib": np.r_[total_balance + interest, -100 * sim["primary_deficit"]],
         "balance_total_pct_pib": np.r_[total_balance, -100 * sim["deficit"]],
-        "inversion_publica_coffee_pct_pib": np.r_[missing_year, 100 * sim["public_investment"]],
+        "inversion_publica_coffee_pct_pib": np.r_[np.full(3, np.nan), investment_close,
+                                                  100 * sim["public_investment"]],
         "inversion_presupuestal_gnc_pct_pib": np.r_[100 * obs["budget_investment_gnc"] /
                                                    nominal_original[:3], np.nan, no_simulation],
         "consumo_publico_coffee_pct_pib": np.r_[missing_year, 100 * sim["public_consumption"]],
@@ -105,7 +114,9 @@ def write_tables(data, sim):
         writer.writerow(["periodo", "origen", *data])
         for i in range(len(data["pib_real_indice"])):
             label = f"{2026 + i // 4}-T{1 + i % 4}"
-            origin = "COFFEE" if i >= 4 else ("cierre estimado/base" if i == 3 else "observado")
+            origin = "COFFEE" if i >= 4 else "observado"
+            if i == 3:
+                origin = "cierre estimado/base (consumo privado e inversión COFFEE calibrados)"
             values = [f"{v[i]:.10f}" if np.isfinite(v[i]) else "" for v in data.values()]
             writer.writerow([label, origin, *values])
 
@@ -130,33 +141,31 @@ BLUE = "#325BA1"
 RUST = "#A54522"
 PLUM = "#755080"
 GRAY = "#626D76"
-QUARTERS = np.arange(44)
+DISPLAY_QUARTERS = np.arange(3, 44)  # 2026Q4 followed by forty simulated quarters.
 
 
 def panel(ax, title, unit, series, data):
-    ax.axvspan(-.5, 3.5, color="#F2F5F7", zorder=0)
     for year_end in range(3, 43, 4):
         ax.axvline(year_end + .5, color="#CAD3D8", lw=.7, zorder=0)
     handles = []
     for key, label, color, style in series:
-        y = data[key]
-        ax.plot(QUARTERS[:3], y[:3], color=color, ls=":", lw=1.4, marker="o",
-                markersize=4.2, mfc="white", mec=color)
-        if np.isfinite(y[3]):
-            ax.plot([2, 3], y[2:4], color=color, ls=":", lw=1.2)
-            ax.plot(3, y[3], marker="D", ms=5.4, mfc="white", mec=color, mew=1.5)
-        ax.plot(QUARTERS[4:], y[4:], color=color, ls=style, lw=1.9,
-                marker="o", markersize=3.1, zorder=3)
+        y = data[key][DISPLAY_QUARTERS]
+        ax.plot(DISPLAY_QUARTERS, y, color=color, ls=style, lw=1.9, marker="o",
+                markevery=slice(1, None), markersize=3.1, zorder=3)
+        marker = "s" if key in CALIBRATED_AT_CLOSE else "D"
+        ax.plot(DISPLAY_QUARTERS[0], y[0], marker=marker, ms=5.4,
+                mfc="white", mec=color, mew=1.5, zorder=4)
         handles.append(Line2D([], [], color=color, lw=2, ls=style, label=label))
     if ax.get_ylim()[0] < 0 < ax.get_ylim()[1]:
         ax.axhline(0, color="#667A83", linewidth=1, linestyle=(0, (3, 3)), zorder=1)
-    ax.set_xlim(-.5, 43.5)
+    ax.set_xlim(DISPLAY_QUARTERS[0] - .5, DISPLAY_QUARTERS[-1] + .5)
     ax.margins(y=.15)
     ax.set_title(title, loc="left", fontsize=12, fontweight="bold", color=INK, pad=7)
     ax.set_ylabel(unit, fontsize=9, color=INK)
-    ax.set_xticks(QUARTERS, [f"T{q % 4 + 1}" for q in QUARTERS], fontsize=8, color=INK)
+    ax.set_xticks(DISPLAY_QUARTERS, [f"T{q % 4 + 1}" for q in DISPLAY_QUARTERS], fontsize=8, color=INK)
     for year in range(2026, 2037):
-        ax.text(1.5 + 4 * (year - 2026), -.19, str(year), transform=ax.get_xaxis_transform(),
+        year_quarters = DISPLAY_QUARTERS[2026 + DISPLAY_QUARTERS // 4 == year]
+        ax.text(year_quarters.mean(), -.19, str(year), transform=ax.get_xaxis_transform(),
                 ha="center", va="top", fontsize=9.5, fontweight="bold", color=INK)
     ax.yaxis.set_major_locator(MaxNLocator(nbins=4))
     ax.yaxis.set_major_formatter(FuncFormatter(lambda v, _: f"{v:g}".replace("-", "−").replace(".", ",")))
@@ -175,8 +184,10 @@ def figure(filename, heading, panels, footer, data):
     fig, axes = plt.subplots(len(panels), 1, figsize=(12.7, height))
     fig.subplots_adjust(left=.085, right=.985, top=1-.97/height, bottom=.93/height, hspace=.95)
     fig.text(.035, 1-.28/height, heading, fontsize=19, fontweight="bold", va="center", color=INK)
-    fig.text(.036, 1-.61/height,
-             "○  2026 observado      ◇  T4 2026 estimado o base del índice      ●  COFFEE desde T1 2027",
+    origin_legend = "◇  T4 2026 · cierre estimado o base del índice"
+    if any(key in CALIBRATED_AT_CLOSE for _, _, series in panels for key, *_ in series):
+        origin_legend += "      □  T4 2026 · referencia calibrada"
+    fig.text(.036, 1-.61/height, origin_legend + "      ●  T1 2027 en adelante · COFFEE",
              fontsize=10, color=GRAY)
     for ax, specs in zip(axes, panels):
         panel(ax, *specs, data=data)
@@ -200,15 +211,14 @@ def render(data):
             ("ingresos_pct_pib", "Ingresos", BLUE, "--")]),
         ("Inversión e intereses", pct, [
             ("inversion_publica_coffee_pct_pib", "Inversión COFFEE", TEAL, "-"),
-            ("inversion_presupuestal_gnc_pct_pib", "Inversión presupuestal GNC", GRAY, ":"),
             ("intereses_pct_pib", "Intereses", RUST, "--")]),
         ("Balance primario y balance total", pct, [
             ("balance_primario_pct_pib", "Balance primario", TEAL, "-"),
             ("balance_total_pct_pib", "Balance total", PLUM, "--")]),
         ("Deuda pública al cierre", "% del PIB de 4 trimestres", [
             ("deuda_pct_pib_4t", "Deuda", BLUE, "-")]),
-    ], "En 2026 se muestra el Gobierno Nacional Central. La inversión presupuestal y la formación de capital de COFFEE tienen distinta cobertura.\n"
-       "Los flujos de T4 2026 se infieren del cierre anual del CARF. Un balance positivo indica superávit.", data)
+    ], "Las cuentas del GNC en T4 2026 se enlazan con el sector público de COFFEE. Un balance positivo indica superávit.\n"
+       "Para la inversión pública, el cuadrado representa el valor calibrado al inicio.", data)
     figure("actividad", "Actividad económica y tasa de cambio por trimestre", [
         ("Nivel del PIB real", "Promedio 2026 = 100", [
             ("pib_real_indice", "PIB real", TEAL, "-")]),
@@ -219,7 +229,7 @@ def render(data):
             ("consumo_privado_pct_pib", "Consumo", TEAL, "-")]),
         ("Tasa de cambio real", "T4 2026 = 100", [
             ("cambio_real_indice", "Cambio real", BLUE, "-")]),
-    ], "PIB real ajustado por estacionalidad en 2026. Consumo observado hasta T3 2026.\n"
+    ], "PIB real ajustado por estacionalidad en 2026. Para el consumo privado, el cuadrado representa el valor calibrado al inicio.\n"
        "En el índice de tasa de cambio real, un aumento indica depreciación.", data)
     figure("precios", "Inflación y política monetaria por trimestre", [
         ("Inflación del trimestre", "% trimestre a trimestre", [

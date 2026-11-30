@@ -2,11 +2,13 @@
 
 Corte informativo: 29 de noviembre de 2026. Una trayectoria trimestral de previsión perfecta, sin innovaciones, con las 38 ecuaciones de coffee_dynamics y la calibración steady_state_g26_r31. Ejecutar python scripts/equilibrio_base2026.py desde el repositorio con NumPy y SciPy.
 
-## Trayectorias de T1 2026 a T4 2036
+## Trayectorias desde el cierre de T4 2026 hasta T4 2036
 
-[Finanzas públicas](fiscal.svg) · [PIB, consumo y cambio real](actividad.svg) · [Inflación y política monetaria](precios.svg) · [Datos de los 44 trimestres](panel_trimestral.csv)
+[Finanzas públicas](fiscal.svg) · [PIB, consumo y cambio real](actividad.svg) · [Datos del cierre y de la trayectoria, con los tres trimestres de historia previa](panel_trimestral.csv) · [Inflación y política monetaria](precios.svg)
 
-Cada marca identifica un trimestre. Los círculos vacíos corresponden a datos de 2026 y los rombos al cierre estimado o a la base del índice cambiario. Los puntos llenos representan la solución de COFFEE. Las series de la simulación empiezan en T1 2027. Las celdas vacías indican que falta una cifra para ese concepto y periodo.
+Cada gráfica empieza en T4 2026 y une ese punto con el primer trimestre resuelto por COFFEE, T1 2027. Los 40 trimestres simulados se muestran con puntos llenos. Los datos de T1 a T3 de 2026 se conservan en el CSV como historia para construir el cierre, los rezagos y las tasas interanuales.
+
+En T4 2026 los rombos representan estimaciones de cierre o la base del índice cambiario. Hay dos cuadrados que usan referencias de la calibración, debido a que falta una medición comparable del cierre para esos flujos. El consumo privado arranca en 70,25 % del PIB trimestral y la inversión pública en 2,80 %. Ambos valores se calculan con el vector de [inicialización](inicial.csv). Para el consumo se agrega el de los dos tipos de hogares. Para la inversión se valora la cantidad de inversión al precio final doméstico. Estos dos puntos sirven de referencia gráfica. COFFEE determina ambos flujos en T1 2027. En las cuentas fiscales, el primer tramo enlaza la referencia del GNC con el sector público estilizado de COFFEE.
 
 ### Cómo se obtiene el gasto primario en 2027
 
@@ -21,7 +23,7 @@ En porcentaje del PIB de cada trimestre, las cuentas del modelo son las siguient
 
 La regla fija el balance total, por lo que el gasto primario equivale a los ingresos menos los intereses menos el balance total. De T1 a T4 los intereses caen 3,38 puntos del PIB y los ingresos suben 0,13. El gasto primario aumenta 3,52 puntos. La inversión aporta +4,21 y el consumo público −0,69. Los cambios se calculan antes del redondeo. La cantidad de consumo público por unidad de tendencia es fija, aunque su precio relativo y el PIB del trimestre cambian. Las transferencias son cero en esta calibración. La deuda doméstica de un trimestre transmite la tasa heredada al servicio de la deuda y la inversión pública ajusta para cumplir la regla.
 
-La caída grande del gasto primario se encuentra entre T4 2026 estimado (20,99 % del PIB del trimestre) y T1 2027 (13,50 %). Son dos coberturas y regímenes distintos. En 2026 se muestra el GNC, con estacionalidad y transferencias efectivas. COFFEE resuelve el presupuesto del sector público estilizado desde 2027. Para la inversión que incrementa el capital productivo de COFFEE falta una medición equivalente en T4 2026. La curva presupuestal del GNC se muestra por separado hasta septiembre. El valor negativo de T1 2027 limita la interpretación económica de toda esta rama.
+La caída grande del gasto primario se encuentra entre T4 2026 estimado (20,99 % del PIB del trimestre) y T1 2027 (13,50 %). Son dos coberturas y regímenes distintos. En 2026 se muestra el GNC, con estacionalidad y transferencias efectivas. COFFEE resuelve el presupuesto del sector público estilizado desde 2027. La inversión presupuestal observada del GNC hasta septiembre figura en una columna separada del CSV. El valor negativo de la inversión bruta de COFFEE en T1 2027 limita la interpretación económica de toda esta rama.
 
 ### Referencias de 2026
 
