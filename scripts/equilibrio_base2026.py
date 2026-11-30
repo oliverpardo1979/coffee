@@ -1,7 +1,7 @@
 """Historical experiment with fixed total balance and adjusting public investment.
 
-For the published general fiscal rule and the 2026Q4 conditioning data, see
-preparar_cierre_coffee_original.py.
+For the primary-balance transition, use resolver_balance_primario.py.
+preparar_cierre_coffee_original.py records the 2026Q4 conditioning data.
 """
 import csv
 import sys

@@ -1,7 +1,7 @@
 """COFFEE no-default dynamics around a saved completed BGP.
 F(lag,current,lead,innovation)=0. Future terms are linearized under conditional
 expectations; nonlinear path evaluations are deterministic-path diagnostics.
-All taxes, preference levels and structural parameters are fixed after calibration.
+The historical closure keeps taxes fixed. Fiscal variants may supply a current VAT.
 """
 from pathlib import Path
 import sys,json
@@ -29,10 +29,10 @@ class Model:
  def unpack(self,x):return dict(zip(self.names,self.base+self.scales*np.asarray(x)))
  def pack(self,values):return np.array([(values[k]-self.ss[k])/self.scales[j] for j,k in enumerate(self.names)])
  def derive(self,d,lag):
-  p=self.p;s=self.s;f=p['f'];G=s['G'];sig=p['sigma'];tc=s['tau_c'];tk=s['tau_k'];tv=s['tau_vat'];ta=s['tau_a']
+  p=self.p;s=self.s;f=p['f'];G=s['G'];sig=p['sigma'];tc=s['tau_c'];tk=s['tau_k'];tv=d.get('tau_vat',s['tau_vat']);ta=s['tau_a']
   no=((1-s['tau_N_o'])*d['v']/((1+tc)*s['zN']))**(1/p['eta_o'])
   nl=((1-s['tau_N_l'])*d['v']/((1+tc)*s['zN']))**(1/p['eta_l'])
-  n=(1-f)*no+f*nl;cl=(d['v']*nl+s['tl']/f+s['rem']/f)/(1+tc)
+  n=(1-f)*no+f*nl;cl=((1-s['tau_N_l'])*d['v']*nl+s['tl']/f+s['rem']/f)/(1+tc)
   c=(1-f)*d['co']+f*cl
   H=d['co']-s['zN']*no**(1+p['eta_o'])/(1+p['eta_o']);Hl=cl-s['zN']*nl**(1+p['eta_l'])/(1+p['eta_l'])
   lam=H**(-sig)/(1+tc)
@@ -54,14 +54,18 @@ class Model:
   dda=(1-tk)*ddb;dw=(d['w']-d['v'])*n-cw
   dk=((1-tk)*d['rk']+tk*p['delta']*d['q'])*klag-pI*d['I']
   df=d['pf']*yf-(1+ta)*mcf*yf-acf;div=dda+dw+dk+df
-  tax=tc*c+(1-f)*s['tau_N_o']*d['v']*no+tk*(ddb+d['rk']*klag-p['delta']*d['q']*klag)+ta*mcf*yf+tv*(d['pd']*d['yd']+d['pf']*yf)+s['tau_D']*div
+  vat_base=d['pd']*d['yd']+d['pf']*yf
+  vat_revenue=tv*vat_base
+  tax=tc*c+(1-f)*s['tau_N_o']*d['v']*no+f*s['tau_N_l']*d['v']*nl+tk*(ddb+d['rk']*klag-p['delta']*d['q']*klag)+ta*mcf*yf+vat_revenue+s['tau_D']*div
   oil=d['Z']*s['oil'];recoil=p['omega_oil']*p['psi_oil']*d['oil4'];privateoil=(1-p['psi_oil'])*p['omega_oil']*d['oil4']
   rec=tax+recoil+s['to'];gp=pdF*(s['cg']+d['ig'])+s['tl']
   gb=(lag['R']-1)*lag['b']/(d['Pi']*G)+(lag['Rf']-1)*d['Z']*lag['bgf']/(s['Pistar']*G)
   dp=gp-rec;dt=dp+gb;x=(pdF/d['Z'])**(-p['theta_x'])*s['Ystar'];exports=pdF*x+oil;imports=mcf*yf+pm*d['md']
   yexp=c+pI*d['I']+pdF*(s['cg']+d['ig'])+exports-imports
-  return dict(No=no,Nl=nl,N=n,cl=cl,c=c,H=H,Hl=Hl,lam=lam,pdF=pdF,pfF=pfF,pI=pI,cd=cd,cf=cf,Id=Id,If=If,yf=yf,aw=aw,ad=ad,af=af,hn=hn,hm=hm,hi=hi,pm=pm,mcf=mcf,cn=cn,cm=cm,acd=acd,acf=acf,cw=cw,ddb=ddb,dda=dda,dw=dw,dk=dk,df=df,D=div,tax=tax,oil=oil,recoil=recoil,privateoil=privateoil,rec=rec,gp=gp,gb=gb,dp=dp,dt=dt,x=x,exports=exports,imports=imports,tb=exports-imports,yexp=yexp,remutil=oil-p['omega_oil']*d['oil4'])
- def residual(self,xlag,x,xlead,innovation=0.,details=False):
+  return dict(No=no,Nl=nl,N=n,cl=cl,c=c,H=H,Hl=Hl,lam=lam,pdF=pdF,pfF=pfF,pI=pI,cd=cd,cf=cf,Id=Id,If=If,yf=yf,aw=aw,ad=ad,af=af,hn=hn,hm=hm,hi=hi,pm=pm,mcf=mcf,cn=cn,cm=cm,acd=acd,acf=acf,cw=cw,ddb=ddb,dda=dda,dw=dw,dk=dk,df=df,D=div,tax=tax,vat_base=vat_base,vat_revenue=vat_revenue,oil=oil,recoil=recoil,privateoil=privateoil,rec=rec,gp=gp,gb=gb,dp=dp,dt=dt,x=x,exports=exports,imports=imports,tb=exports-imports,yexp=yexp,remutil=oil-p['omega_oil']*d['oil4'])
+ def fiscal_conditions(self,add,lag,d,v,program):
+  add('fiscal_total_deficit_rule',v['dt']/d['y']-self.s['fiscal_target'],.03,'48_specialization')
+ def residual(self,xlag,x,xlead,innovation=0.,details=False,*,program=None):
   lag=self.unpack(xlag);d=self.unpack(x);lead=self.unpack(xlead);p=self.p;s=self.s;G=s['G'];f=p['f']
   v=self.derive(d,lag);vn=self.derive(lead,d)
   M=s['beta']*vn['lam']/(v['lam']*lead['Pi']*G**p['sigma'])
@@ -93,7 +97,7 @@ class Model:
   add('investment_FOC',v['pI']-d['q']*(1-p['zeta_I']/2*(v['hi']-1)**2-p['zeta_I']*v['hi']*(v['hi']-1))-M*lead['Pi']*lead['q']*p['zeta_I']*G*vn['hi']**2*(vn['hi']-1),s['pI'],'28')
   add('public_capital',d['kg']-(1-p['delta_g'])*lag['kg']/G-p['phi']*d['ig'],s['kg'],'38')
   add('domestic_goods',d['yd']-v['cd']-v['Id']-s['cg']-d['ig']-v['x']-(v['cn']+v['cm']+v['acd']+v['cw'])/v['pdF'],s['yd'],'58')
-  add('fiscal_total_deficit_rule',v['dt']/d['y']-s['fiscal_target'],.03,'48_specialization')
+  self.fiscal_conditions(add,lag,d,v,program)
   add('domestic_debt_flow',d['b']-p['phi_B']*v['dt']-lag['b']/(d['Pi']*G),s['b'],'50_minimal_repair')
   add('foreign_public_debt_flow',d['Z']*d['bgf']-(1-p['phi_B'])*v['dt']-d['Z']*lag['bgf']/(s['Pistar']*G),s['bgf'],'51')
   add('foreign_financing_cost',d['Rf']-s['Rstar']*d['pg'],1.,'52')

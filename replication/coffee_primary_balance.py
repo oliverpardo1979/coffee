@@ -1,0 +1,258 @@
+"""Perfect-foresight COFFEE with Colombia's quarterly primary-balance rule."""
+from dataclasses import dataclass, fields
+
+import numpy as np
+from numpy.typing import ArrayLike
+
+from coffee_long_debt import BatchCore
+from long_debt_path import PathFailure
+from news_path import solve
+from regla_fiscal_48 import PresupuestoPrimarioTrimestral, aplicar_ajuste_colombia, deficit_objetivo_colombia
+
+
+@dataclass(frozen=True)
+class ProgramaFiscal:
+    """Scalars apply to every quarter. Arrays have one value per quarter."""
+    inversion_programada: ArrayLike       # maximum public investment / current nominal GDP
+    deficit_tendencial: ArrayLike         # primary deficit / nominal GDP, positive for a deficit
+    pib_referencia: ArrayLike             # reference nominal GDP / (reference CPI * trend productivity)
+    deuda_pib_referencia_previa: ArrayLike  # gross public debt / quarterly GDP at t-1
+    factor_petroleo_previo: ArrayLike     # foreign real oil price / reference real COP oil price at t-1
+    inflacion_referencia_bruta: ArrayLike  # reference CPI(t) / reference CPI(t-1)
+
+    def por_trimestre(self, horizonte):
+        valores = {}
+        for campo in fields(self):
+            dato = np.asarray(getattr(self, campo.name), dtype=float)
+            if dato.ndim == 0:
+                dato = np.full(horizonte, dato)
+            if dato.shape != (horizonte,) or not np.all(np.isfinite(dato)):
+                raise ValueError(f"{campo.name}: se requiere un valor finito por trimestre")
+            if campo.name == "inversion_programada":
+                if np.any(dato < 0):
+                    raise ValueError("La inversión programada debe ser no negativa")
+            elif campo.name != "deficit_tendencial" and np.any(dato <= 0):
+                raise ValueError(f"{campo.name}: la referencia debe ser positiva")
+            valores[campo.name] = dato
+        return ProgramaFiscal(**valores)
+
+    def hasta(self, fin):
+        """Take a prefix of a program already expanded by por_trimestre."""
+        return ProgramaFiscal(**{f.name: getattr(self, f.name)[:fin] for f in fields(self)})
+
+
+class PrimaryBalanceModel(BatchCore):
+    # Zero public investment and either sign of the primary deficit are attainable.
+    level_coordinates = ("bf", "u", "ig", "tau_vat", "deficit_primario")
+    estados_heredados = (
+        "k", "kg", "I", "md", "v", "w", "pd", "pf", "pid", "pif", "piw",
+        "b", "bgf", "bf", "R", "Rf", "Z", "y", "y1", "y2", "y3", "oil1",
+        "oil2", "oil3", "u", "tau_vat", "deficit_primario", "ipc_relativo",
+    )
+
+    def __init__(self, *, rho_PIB, rho_B, rho_oil, solution=None):
+        super().__init__(solution=solution)
+        self.coeficientes = dict(rho_PIB=rho_PIB, rho_B=rho_B, rho_oil=rho_oil)
+        if not np.all(np.isfinite(list(self.coeficientes.values()))):
+            raise ValueError("Se requieren los tres coeficientes de brecha de la regla fiscal")
+        nuevos = dict(tau_vat=self.s["tau_vat"], deficit_primario=self.s["dp"]/self.s["GDP"],
+                      ipc_relativo=1.)
+        self.ss.update(nuevos)
+        self.names = [*self.names, *nuevos]
+        self.n = len(self.names)
+        self.index = {name: j for j, name in enumerate(self.names)}
+        self.base = np.r_[self.base, list(nuevos.values())]
+        self.scales = np.r_[self.scales, np.ones(len(nuevos))]
+
+    def estado_inicial(self, valores):
+        faltan = set(self.estados_heredados) - valores.keys()
+        sobran = valores.keys() - set(self.names)
+        if faltan or sobran:
+            raise ValueError(f"Estados iniciales faltantes {sorted(faltan)}, desconocidos {sorted(sobran)}")
+        heredados = {key: valores[key] for key in self.estados_heredados}
+        if not all(isinstance(v, (float, int, np.number)) and np.isreal(v) and np.isfinite(v)
+                   for v in heredados.values()):
+            raise ValueError("Los estados heredados deben ser escalares finitos")
+        no_negativos = {"tau_vat", "b", "bgf", "oil1", "oil2", "oil3"}
+        firmados = {"bf", "u", "deficit_primario"}
+        for key, val in heredados.items():
+            if key not in firmados and (val < 0 if key in no_negativos else val <= 0):
+                raise ValueError(f"Estado inicial fuera de dominio: {key}")
+        # Only entries actually read as lags are required; the others merely fill the array.
+        return self.pack(self.ss | heredados)
+
+    def meta(self, lag, d, programa):
+        deuda = (lag["b"] + lag["Z"]*lag["bgf"]) / lag["y"]
+        return deficit_objetivo_colombia(
+            deficit_tendencial=programa.deficit_tendencial,
+            deficit_previo=lag["deficit_primario"],
+            pib_relativo=d["ipc_relativo"]*d["y"]/programa.pib_referencia,
+            deuda_pib_previa_relativa=deuda/programa.deuda_pib_referencia_previa,
+            precio_petroleo_cop_previo_relativo=lag["ipc_relativo"]*lag["Z"]*programa.factor_petroleo_previo,
+            **self.coeficientes,
+        )
+
+    def fiscal_conditions(self, add, lag, d, v, program):
+        """The instrument equations use this Newton iterate's prices, quantities and GDP."""
+        if program is None:
+            raise ValueError("Especifique el programa y las referencias trimestrales de la regla primaria")
+        objetivo = self.meta(lag, d, program)
+        inversion = v["pdF"]*d["ig"]/d["y"]
+        base_iva = v["vat_base"]/d["y"]
+        deficit = v["dp"]/d["y"]
+        programada = program.inversion_programada
+        heredada = lag["tau_vat"]
+        # Restore planned investment and value VAT at the inherited rate on the candidate base.
+        brecha = deficit + programada - inversion + (d["tau_vat"]-heredada)*base_iva - objetivo
+        # Active-set derivatives use real parts to preserve the complex-step Jacobian.
+        recorte = np.where(brecha.real > 0, brecha, 0.)
+        agota = recorte.real > programada
+        inversion_regla = np.where(agota, 0., programada - recorte)
+        base_positiva = base_iva.real > 0
+        incremento = np.where(agota & base_positiva, (brecha-programada)/np.where(base_positiva, base_iva, 1.), 0.)
+        add("primary_rule_investment", inversion-inversion_regla, .03, "48_CO")
+        add("primary_rule_vat", d["tau_vat"]-heredada-incremento, .05, "48_CO")
+        add("realized_primary_deficit", d["deficit_primario"]-deficit, .03, "46")
+        add("relative_CPI_level", d["ipc_relativo"]-lag["ipc_relativo"]*d["Pi"]/program.inflacion_referencia_bruta)
+
+    def resolver(self, estado_inicial, programa, horizonte, *, aproximacion=None, tolerancia=1e-10):
+        if not isinstance(horizonte, int) or horizonte < 2:
+            raise ValueError("El horizonte debe ser de al menos dos trimestres")
+        programa = programa.por_trimestre(horizonte)
+        inicial = self.estado_inicial(estado_inicial)
+        guess = np.zeros((horizonte, self.n)) if aproximacion is None else np.asarray(aproximacion)
+        if guess.shape != (horizonte, self.n) or not np.isfinite(guess).all():
+            raise ValueError("La aproximación debe contener un vector finito por trimestre")
+        # Flat continuation in detrended variables lets the final VAT and price level be endogenous.
+        terminal = np.eye(self.n)
+        etapas = []
+        try:
+            senda, pasos = solve(self, terminal, guess, inicial, program=programa, tol=tolerancia)
+        except PathFailure:
+            # Move the numerical problem away from a known stationary solution in smaller steps.
+            ref = ProgramaFiscal(
+                np.maximum(programa.inversion_programada, self.s["ig"]*self.steady_derived["pdF"]/self.s["GDP"]),
+                self.ss["deficit_primario"], self.s["GDP"],
+                (self.s["b"]+self.ss["Z"]*self.s["bgf"])/self.s["GDP"], 1/self.ss["Z"], self.s["Pi"])
+            avance, paso, senda = 0., .25, np.zeros_like(guess)
+            while avance < 1.:
+                siguiente = min(1., avance+paso)
+                intermedio = ProgramaFiscal(**{
+                    f.name: (1-siguiente)*getattr(ref, f.name) + siguiente*getattr(programa, f.name)
+                    for f in fields(programa)})
+                try:
+                    senda, pasos = solve(self, terminal, senda, siguiente*inicial, program=intermedio, tol=tolerancia)
+                except PathFailure as exc:
+                    paso /= 2
+                    if paso < 1/128:
+                        mensaje = f"Sin convergencia al completar la continuación. Fracción alcanzada {avance:.4f}."
+                        raise PathFailure(mensaje, exc.x, exc.logs, exc.residual) from exc
+                    continue
+                avance = siguiente
+                etapas.append(avance)
+                paso *= 1.5
+        series, controles = self.verificar(estado_inicial, programa, senda)
+        controles["iteraciones_newton"] = len(pasos)-1
+        controles["etapas_continuacion"] = etapas
+        return senda, series, controles
+
+    def verificar(self, estado_inicial, programa, senda, *, tolerancia=1e-8):
+        """Audit both sides of the VAT account and the actual instruments in every quarter."""
+        horizonte = len(senda)
+        programa = programa.por_trimestre(horizonte)
+        lags = np.vstack([self.estado_inicial(estado_inicial), senda[:-1]])
+        leads = np.vstack([senda[1:], senda[-1]])
+        residuo, nombres, _, v = self.residual(lags, senda, leads, details=True, program=programa)
+        lag, d = self.unpack(lags), self.unpack(senda)
+        s, p = self.s, self.p
+        objetivo = self.meta(lag, d, programa)
+        iva, pib = d["tau_vat"], d["y"]
+        inversion = v["pdF"]*d["ig"]/pib
+
+        # Rebuild household purchases, independently of the supply-side VAT base in (43).
+        f = p["f"]
+        ingreso_liquido = (1-s["tau_N_l"])*d["v"]*v["Nl"] + (s["tl"]+s["rem"])/f
+        consumo = (1-f)*d["co"] + f*ingreso_liquido/(1+s["tau_c"])
+        cd = p["omega_c"]*((1+iva)*d["pd"])**(-p["theta_c"])*consumo
+        cf = (1-p["omega_c"])*((1+iva)*d["pf"])**(-p["theta_c"])*consumo
+        base_hogares = d["pd"]*cd + d["pf"]*cf
+        ajustes_d = (v["cn"]+v["cm"]+v["acd"]+v["cw"])/v["pdF"]
+        usos_d = cd + v["Id"] + s["cg"] + d["ig"] + v["x"] + ajustes_d
+        usos_f = cf + v["If"] + v["acf"]/v["pfF"]
+        base_usos = d["pd"]*usos_d + d["pf"]*usos_f
+
+        # Independently recover VAT booked by the government from total receipts.
+        renta_laboral = d["v"]*((1-f)*s["tau_N_o"]*v["No"] + f*s["tau_N_l"]*v["Nl"])
+        renta_firmas = s["tau_k"]*(v["ddb"] + (d["rk"]-p["delta"]*d["q"])*lag["k"]/s["G"])
+        otros = (s["tau_c"]*consumo + renta_laboral + renta_firmas + s["tau_a"]*v["mcf"]*v["yf"]
+                 + s["tau_D"]*v["D"] + v["recoil"] + s["to"])
+        iva_en_presupuesto = (v["rec"]-otros)/pib
+
+        sin_iva = (v["pdF"]*s["cg"] + s["tl"]-otros)/pib + programa.inversion_programada
+        regla_inversion, regla_iva = [], []
+        for t in range(horizonte):
+            presupuesto = PresupuestoPrimarioTrimestral.para_colombia(
+                meta_deficit=objetivo[t], deficit_programado_sin_recaudo_iva=sin_iva[t],
+                inversion_programada=programa.inversion_programada[t], base_iva=base_usos[t]/pib[t])
+            instr = aplicar_ajuste_colombia(presupuesto, anio=2027+t//4, trimestre=1+t%4,
+                                         tarifa_iva_heredada=max(0., lag["tau_vat"][t]))
+            regla_inversion.append(instr["inversion_ejecutada_sobre_pib"])
+            regla_iva.append(instr["tarifa_iva_vigente"])
+
+        cuentas = self.accounting(lags, senda)
+        errores = {
+            "consumo_agregado": consumo-v["c"],
+            "base_iva_ventas_y_usos_sobre_pib": (v["vat_base"]-base_usos)/pib,
+            "iva_hogares_sobre_pib": iva*(base_hogares-consumo/(1+iva))/pib,
+            "iva_presupuesto_y_compras_sobre_pib": iva_en_presupuesto-iva*base_usos/pib,
+            "presupuesto_publico_sobre_pib": cuentas["government_budget"]/pib,
+            "balanza_de_pagos_sobre_pib": cuentas["balance_of_payments"]/pib,
+            "inversion_segun_regla_sobre_pib": inversion-regla_inversion,
+            "tarifa_segun_regla": iva-regla_iva,
+            "exceso_deficit_sobre_meta": np.maximum(0., v["dp"]/pib-objetivo),
+        }
+        maximos = {nombre: float(np.max(np.abs(x))) for nombre, x in errores.items()}
+        por_ecuacion = dict(zip(nombres, np.max(np.abs(residuo), axis=1).astype(float)))
+        minimos = {key: float(np.min(x)) for key, x in {
+            "consumo_con_acceso": d["co"], "consumo_sin_acceso": v["cl"],
+            "compuesto_utilidad_con_acceso": v["H"], "compuesto_utilidad_sin_acceso": v["Hl"],
+            "base_iva": base_usos, "pib": pib, "Q": d["q"],
+            "inversion_privada": d["I"], "capital_publico": d["kg"],
+        }.items()}
+        if not np.all(np.isfinite(list(maximos.values())+list(por_ecuacion.values())+list(minimos.values()))):
+            raise ValueError("La verificación de la trayectoria produjo valores no finitos")
+        if max(*maximos.values(), *por_ecuacion.values()) > tolerancia:
+            raise ValueError(f"La trayectoria incumple una ecuación o una identidad: {maximos}")
+        if min(minimos.values()) <= 0 or min(inversion.min(), iva.min(), (iva-lag["tau_vat"]).min()) < -tolerancia:
+            raise ValueError("La trayectoria incumple el dominio de los agentes o el piso de los instrumentos")
+        # On this branch the perspective of the investment technology is locally concave.
+        curvatura = float(np.max(p["zeta_I"]*(2-3*v["hi"])))
+        ultimo = ProgramaFiscal(**{f.name: getattr(programa, f.name)[-1] for f in fields(programa)})
+        residuo_cola = self.residual(senda[-1], senda[-1], senda[-1], program=ultimo)
+        controles = dict(residuos_por_ecuacion=por_ecuacion, identidades=maximos, minimos=minimos,
+                         curvatura_maxima_formacion_capital=curvatura,
+                         formacion_localmente_concava=curvatura <= 0,
+                         cambio_terminal_coordenadas=float(np.max(np.abs(senda[-1]-senda[-2]))),
+                         residuo_estacionario_terminal=float(np.max(np.abs(residuo_cola))))
+        series = dict(consumo=consumo, pib=pib, inversion_publica_sobre_pib=inversion,
+                      inversion_programada_sobre_pib=programa.inversion_programada, tarifa_iva=iva,
+                      base_iva_ventas_sobre_pib=v["vat_base"]/pib, base_iva_compras_sobre_pib=base_usos/pib,
+                      iva_hogares_sobre_pib=iva*base_hogares/pib, recaudo_iva_sobre_pib=iva_en_presupuesto,
+                      balance_primario_sobre_pib=-v["dp"]/pib, meta_balance_primario_sobre_pib=-objetivo,
+                      balance_total_sobre_pib=-v["dt"]/pib)
+        return series, controles
+
+    def comparar_horizontes(self, estado, programa, horizonte, trimestres, tolerancia_horizonte):
+        """Use the same exogenous history in the reported window and extend the continuation."""
+        if not 1 <= trimestres < horizonte or not np.isfinite(tolerancia_horizonte) or tolerancia_horizonte <= 0:
+            raise ValueError("Revise la ventana de comparación y la tolerancia entre horizontes")
+        completo = programa.por_trimestre(2*horizonte)
+        corto, _, control_corto = self.resolver(estado, completo.hasta(horizonte), horizonte)
+        guess = np.vstack([corto, np.repeat(corto[-1:], horizonte, axis=0)])
+        largo, series, control_largo = self.resolver(estado, completo, 2*horizonte, aproximacion=guess)
+        diferencia = float(np.max(np.abs(largo[:trimestres]-corto[:trimestres])))
+        return {key: valor[:trimestres] for key, valor in series.items()}, dict(
+            horizontes=[horizonte, 2*horizonte], trimestres_comparados=trimestres,
+            diferencia_maxima_coordenadas=diferencia, tolerancia_horizonte=tolerancia_horizonte,
+            estable_en_ventana=diferencia <= tolerancia_horizonte,
+            horizonte_corto=control_corto, horizonte_largo=control_largo)
