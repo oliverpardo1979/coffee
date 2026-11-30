@@ -9,6 +9,8 @@ La aplicación usa la ecuación fiscal publicada y añade un orden de instrument
 | Magnitud | 2026 completo | Solo 2026-T4 | Procedencia |
 |---|---:|---:|---|
 | Balance primario del GNC | −3,90 % | −8,26 % | Proyección anual del CARF. T4 estimado con la ejecución hasta septiembre |
+| Balance primario del GNC ajustado por estacionalidad | −3,90 % | −4,66 % | Ventana elegida 2017–2025, con exclusión de 2020 y 2021 |
+| Tarifa efectiva de IVA | 5,71 % de la base antes de IVA | 5,72 % con el trimestre desestacionalizado | La medición anual agrega los cuatro trimestres de 2026. [Método, datos y alternativas](balance_primario_iva.md) |
 | Balance total del GNC | −7,80 % | −11,67 % | Misma construcción |
 | Intereses del GNC | 3,90 % | 3,41 % | Diferencia entre los dos balances |
 | Deuda neta del GNC | 60,20 % del PIB anual al cierre | Mismo saldo de diciembre | Proyección del CARF |
@@ -40,7 +42,7 @@ Como comprobación, el CARF había publicado en septiembre un balance primario a
 
 En la aplicación colombiana elegimos el **balance primario del GNC** para la ecuación 48. La regla lo expresa como déficit primario (DP), positivo cuando hay faltante. La meta del trimestre depende del déficit primario de largo plazo y del déficit primario del trimestre anterior. También responde a las brechas del PIB contemporáneo, de la deuda sobre PIB del trimestre previo y del precio del petróleo en pesos de ese mismo trimestre previo. Para 2027-T1 el PIB se determina junto con las demás variables de equilibrio. Los intereses se descuentan del balance primario para obtener el balance total. [Ecuaciones 46–48, página impresa 17](https://repositorio.banrep.gov.co/server/api/core/bitstreams/55a2ff84-61be-4a3e-ad3d-7421b7dff87c/content#page=18) · [Decisión del 30 de noviembre](registro_decisiones.md#historial-y-uso-de-los-datos)
 
-La sección 3 publica un déficit primario estacionario redondeado de 0,7 % del PIB. Con esa referencia, el déficit primario estimado de 2026-T4 de 8,26 % del PIB trimestral sin ajuste estacional y la persistencia elegida de 0,20, el componente tendencial y rezagado de 2027-T1 es `0,7 + (8,26 − 0,7) × 0,20 ≈ 2,21` puntos del PIB trimestral. Para obtener la meta completa faltan los términos de PIB, deuda y petróleo y la conciliación del saldo del GNC con la cobertura y la estacionalidad del modelo. En el cálculo de la deuda de largo plazo, el artículo reporta crecimiento de 3,3 % y tasa real de 2 %. El estacionario de la réplica anterior usa 2,6 % y 3,1 % respectivamente. [Calibración publicada, página impresa 20](https://repositorio.banrep.gov.co/server/api/core/bitstreams/55a2ff84-61be-4a3e-ad3d-7421b7dff87c/content#page=21) · [Configuración de la réplica anterior](../steady_state_g26_r31/solution.json) · [Implementación de la ecuación](../../replication/regla_fiscal_48.py)
+La sección 3 publica un déficit primario estacionario redondeado de 0,7 % del PIB. Con esa referencia, el déficit heredado de 4,657 % del PIB trimestral y la persistencia elegida de 0,20, el componente tendencial y rezagado de 2027-T1 es `0,7 + (4,657 − 0,7) × 0,20 ≈ 1,49` puntos del PIB trimestral. Usar el saldo sin desestacionalizar daba 2,21 puntos. Para obtener la meta completa faltan las brechas de PIB, deuda y petróleo. En el cálculo de la deuda de largo plazo, el artículo reporta crecimiento de 3,3 % y tasa real de 2 %. El estacionario de la réplica anterior usa 2,6 % y 3,1 % respectivamente. [Estimación del rezago](balance_primario_iva.md) · [Calibración publicada, página impresa 20](https://repositorio.banrep.gov.co/server/api/core/bitstreams/55a2ff84-61be-4a3e-ad3d-7421b7dff87c/content#page=21) · [Configuración de la réplica anterior](../steady_state_g26_r31/solution.json) · [Implementación de la ecuación](../../replication/regla_fiscal_48.py)
 
 ## Primero inversión pública y luego IVA
 
@@ -54,7 +56,7 @@ En el artículo, la base del IVA es la suma del valor antes del impuesto de los 
 
 El algoritmo resuelve de forma simultánea el IVA, la inversión pública, los precios y el consumo de ambos hogares. A cada iteración recalcula la base del IVA y el valor de la inversión al precio de comprador del trimestre. En el trimestre siguiente entran la tarifa y el déficit primario efectivamente realizados, incluso si el balance superó la meta. La rutina fiscal de un trimestre sirve como control independiente de la asignación de instrumentos. [Sistema dinámico](../../replication/coffee_primary_balance.py) · [Regla de un trimestre](../../replication/regla_fiscal_48.py)
 
-**Qué falta para calibrar los instrumentos.** Se necesitan la inversión pública que habría estado programada en cada trimestre antes del ajuste y la tarifa efectiva del IVA al cierre de 2026-T4. La primera determina cuánto gasto puede aplazarse. La segunda determina cuánto se recauda antes de cualquier alza. [Configuración y campos pendientes](estado_2026t4.json)
+Falta la inversión pública programada antes del ajuste en cada trimestre. Para el IVA heredado ya se estimaron 5,71 % con el año completo y 5,72 % con el último trimestre desestacionalizado. La correspondencia entre el recaudo del DANE y las ventas antes de IVA del modelo está documentada. [Estimación y supuestos](balance_primario_iva.md) · [Configuración](estado_2026t4.json)
 
 ## Solución y verificación del recaudo
 

@@ -1,0 +1,220 @@
+{
+  "corte": "2026-11-30",
+  "unidad_monetaria": "miles de millones de COP corrientes",
+  "balance_primario": {
+    "saldo_t4_original": -43257.25567259026,
+    "pib_t4": 523637.71277115494,
+    "pib_anual": 1992851.1169387249,
+    "saldo_anual_carf_sobre_pib": -0.039,
+    "ajustes": {
+      "desde_2017": {
+        "anios": [
+          2017,
+          2018,
+          2019,
+          2022,
+          2023,
+          2024,
+          2025
+        ],
+        "original_sobre_pib_trimestral": [
+          -0.01936734475274216,
+          -0.029943438264705764,
+          -0.02105765400987882,
+          -0.08260912959012742
+        ],
+        "efecto_estacional_sobre_pib_trimestral": [
+          0.0011220184640179267,
+          0.020611949705507508,
+          0.016358212906394203,
+          -0.03603880750771158
+        ],
+        "ajustado_sobre_pib_trimestral": [
+          -0.020489363216760086,
+          -0.05055538797021327,
+          -0.03741586691627302,
+          -0.04657032208241584
+        ],
+        "anual_recompuesto": -0.039
+      },
+      "desde_2012": {
+        "anios": [
+          2012,
+          2013,
+          2014,
+          2015,
+          2016,
+          2017,
+          2018,
+          2019,
+          2022,
+          2023,
+          2024,
+          2025
+        ],
+        "original_sobre_pib_trimestral": [
+          -0.01936734475274216,
+          -0.029943438264705764,
+          -0.02105765400987882,
+          -0.08260912959012742
+        ],
+        "efecto_estacional_sobre_pib_trimestral": [
+          0.009303762602623585,
+          0.03385450358096614,
+          0.011523313681839651,
+          -0.051092649900402354
+        ],
+        "ajustado_sobre_pib_trimestral": [
+          -0.028671107355365745,
+          -0.0637979418456719,
+          -0.03258096769171847,
+          -0.03151647968972507
+        ],
+        "anual_recompuesto": -0.039
+      },
+      "desde_2022": {
+        "anios": [
+          2022,
+          2023,
+          2024,
+          2025
+        ],
+        "original_sobre_pib_trimestral": [
+          -0.01936734475274216,
+          -0.029943438264705764,
+          -0.02105765400987882,
+          -0.08260912959012742
+        ],
+        "efecto_estacional_sobre_pib_trimestral": [
+          0.00785023532983677,
+          0.01745950560714326,
+          0.017448200391112008,
+          -0.04026319006278759
+        ],
+        "ajustado_sobre_pib_trimestral": [
+          -0.027217580082578928,
+          -0.047402943871849026,
+          -0.03850585440099083,
+          -0.04234593952733983
+        ],
+        "anual_recompuesto": -0.039
+      },
+      "desde_2017_con_pandemia": {
+        "anios": [
+          2017,
+          2018,
+          2019,
+          2020,
+          2021,
+          2022,
+          2023,
+          2024,
+          2025
+        ],
+        "original_sobre_pib_trimestral": [
+          -0.01936734475274216,
+          -0.029943438264705764,
+          -0.02105765400987882,
+          -0.08260912959012742
+        ],
+        "efecto_estacional_sobre_pib_trimestral": [
+          0.008722495577491279,
+          0.013032377335989671,
+          0.015031908121694273,
+          -0.03459501094893502
+        ],
+        "ajustado_sobre_pib_trimestral": [
+          -0.028089840330233436,
+          -0.04297581560069544,
+          -0.03608956213157309,
+          -0.0480141186411924
+        ],
+        "anual_recompuesto": -0.039
+      }
+    },
+    "balance_ajustado_sobre_pib_t4": -0.04657032208241584,
+    "deficit_heredado_ec48": 0.04657032208241584
+  },
+  "iva": {
+    "d211_por_trimestre": [
+      35558.0,
+      26162.0,
+      37261.00279768285,
+      26365.756777796287
+    ],
+    "observacion_d211": [
+      "DANE",
+      "DANE",
+      "estimado con DIAN",
+      "proyectado"
+    ],
+    "iva_interno_bruto_enero_septiembre": 67088.2662039,
+    "iva_externo_bruto_enero_septiembre": 30324.456739,
+    "importaciones_por_trimestre": [
+      88016.39056523,
+      98347.81808097,
+      99615.7627127,
+      101925.21908386782
+    ],
+    "exportaciones_petroleo_y_derivados_por_trimestre": [
+      12787.346435784792,
+      15515.58227575938,
+      12090.033422262084,
+      14396.32816022538
+    ],
+    "impuesto_selectivo_consumo_aproximado_por_trimestre": [
+      1465.83836182,
+      881.13867525,
+      1889.63518402,
+      1035.044588191385
+    ],
+    "ventas_con_iva_por_trimestre": [
+      548583.8559255652,
+      569059.9411775105,
+      592920.0040684979,
+      610131.559106606
+    ],
+    "d211_anual": 125346.75957547914,
+    "d211_anual_sobre_pib_dane": 0.06289820574656267,
+    "base_anual_antes_de_iva": 2195348.6007027007,
+    "base_anual_sobre_pib_dane": 1.1016119478483861,
+    "tarifa_equivalente_cuatro_trimestres": 0.05709651739835641,
+    "recaudo_t4_ajustado_sobre_pib": 0.0630465213089153,
+    "base_sobre_pib_estacionario": 1.0725664755309017,
+    "sensibilidad_tarifa": {
+      "t4_con_recaudo_original": 0.0451649560022456,
+      "t4_con_recaudo_ajustado": 0.05720413313561986,
+      "cuatro_trimestres_con_base_sobre_pib_del_estacionario": 0.05879824895733971,
+      "cuatro_trimestres_con_costos_de_ajuste_de_un_punto_del_pib": 0.05658288026528249,
+      "cuatro_trimestres_con_pib_de_mercado_sin_descontar_impoconsumo": 0.05695974084924402,
+      "si_d211_incluyera_el_iva_por_alivios_reportado_y_se_excluyera": 0.0564777743023513
+    },
+    "ejercicios_retrospectivos": {
+      "2018": {
+        "error_en_iva_anual_sobre_pib": -0.00036173748436893455,
+        "error_relativo_recaudo_t4": -0.004388261725252307
+      },
+      "2019": {
+        "error_en_iva_anual_sobre_pib": -0.000944488805897379,
+        "error_relativo_recaudo_t4": -0.08023405849039156
+      },
+      "2022": {
+        "error_en_iva_anual_sobre_pib": 0.0020091321773725076,
+        "error_relativo_recaudo_t4": 0.1380626484528853
+      },
+      "2023": {
+        "error_en_iva_anual_sobre_pib": 0.0010946517867237969,
+        "error_relativo_recaudo_t4": 0.08739977225053464
+      },
+      "2024": {
+        "error_en_iva_anual_sobre_pib": -0.0014851080338032375,
+        "error_relativo_recaudo_t4": -0.10256430302881725
+      },
+      "2025": {
+        "error_en_iva_anual_sobre_pib": 0.001012126226193589,
+        "error_relativo_recaudo_t4": 0.0774120079370808
+      }
+    },
+    "error_absoluto_medio_recaudo_anual_sobre_pib": 0.0011512074190599074
+  }
+}

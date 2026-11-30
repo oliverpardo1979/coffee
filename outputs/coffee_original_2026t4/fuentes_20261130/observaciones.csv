@@ -2,6 +2,7 @@ punto,serie,periodo,desde,hasta,valor,unidad,fuente,observaciones_base
 9,balance_primario_gnc_acumulado,2026-01/09,2026-01-01,2026-09-30,-1.8,% PIB anual,CARF_SEG,1
 9,gasto_gnc_acumulado_solo_pagos_estimacion_carf,2026-01/10,2026-01-01,2026-10-31,18.5,% PIB anual,CARF_SEG,1
 9,gasto_primario_gnc_acumulado_solo_pagos_estimacion_carf,2026-01/10,2026-01-01,2026-10-31,15.9,% PIB anual,CARF_SEG,1
+9,pagos_iva_alivios_decreto_1419,2026-09-17/2026-11-19,2026-09-17,2026-11-19,1285741,millones de COP,DIAN_ALIVIOS_NOV26,1
 10,trm_fin_mes,2026-01,2026-01-31,2026-01-31,3670.47,COP/USD,SFC_TRM,1
 10,trm_fin_mes,2026-02,2026-02-28,2026-02-28,3766.3,COP/USD,SFC_TRM,1
 10,trm_fin_mes,2026-03,2026-03-31,2026-03-31,3669.96,COP/USD,SFC_TRM,1

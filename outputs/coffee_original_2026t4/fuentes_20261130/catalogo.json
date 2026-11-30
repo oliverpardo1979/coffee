@@ -15,7 +15,7 @@
       "organismo": "DANE, PIB por enfoque del gasto a precios corrientes",
       "url": "https://www.dane.gov.co/files/operaciones/PIB/anex-GastoCorriente-IIItrim2026.xlsx",
       "sha256_descarga": "92cf99bb3338b76824c1d0fbab8ccf7788ef6f42ae018437509c20a0eef48518",
-      "extraccion": "Cuadro 1, fila 21, PIB nominal original, miles de millones de COP del trimestre. Denominador para los balances."
+      "extraccion": "Cuadro 1, fila 21, PIB nominal original para los balances, y fila 20 (P.7), importaciones de bienes y servicios para reconstruir las ventas de COFFEE. Miles de millones de COP corrientes del trimestre."
     },
     {
       "id": "DANE_PIB_REAL",
@@ -47,7 +47,24 @@
       "organismo": "DANE, Cuentas Nacionales Trimestrales por Sector Institucional",
       "url": "https://www.dane.gov.co/files/operaciones/CNTSI/anex-CNTSI-Serie-IItrim2026.xlsx",
       "sha256_descarga": "b76d7200d7e120dbeef533c905a71dbce542fb9206feed034e569bb9819d55f9",
-      "extraccion": "Anexo de junio de 2026, S1 y S13, fila P51g, miles de millones de COP corrientes. Los trimestres 2020-T1 a 2026-T2 se extraen de la misma edición. El resto de la economía se obtiene restando S13 de S1."
+      "extraccion": "Anexo de 2026-T2, publicado el 28 de septiembre. S1 y S13, fila P51g, miles de millones de COP corrientes, desde 2020-T1. Para el IVA se lee D211 de S131, fila 42, entre 2016-T1 y 2026-T2. D211 de S13 coincide con S131 en todos esos trimestres."
+    },
+    {
+      "id": "DIAN_RECAUDO_MENSUAL_202609",
+      "archivo": "iva_dian_20261130.zip",
+      "organismo": "DIAN, Subdirección de Estudios Económicos",
+      "url": "https://www.dian.gov.co/dian/cifras/EstadisticasRecaudo/Recaudo-mensual-por-tipo-de-impuesto-2000-2026.zip",
+      "pagina": "https://www.dian.gov.co/dian/cifras/Paginas/EstadisticasRecaudo.aspx",
+      "sha256_descarga": "e418db4c4ff20a16628747799b884807c550846cc74cf1736f36c3b5f037719f",
+      "extraccion": "Hoja Rec mensual a septiembre 2026. Corte interno 23 de octubre. G es IVA interno (H declaraciones + I retenciones); AD es IVA externo; O es impuesto al consumo. Se excluye AC (arancel). Los importes son recaudo bruto en millones de pesos. Se suman los tres meses del trimestre y se divide entre mil. El archivo por seccionales, publicado el 30 de octubre, cubre igualmente hasta septiembre."
+    },
+    {
+      "id": "DANE_EXPO_PET_202609",
+      "archivo": "iva_exportaciones.xlsx",
+      "organismo": "DANE y DIAN, exportaciones de petróleo y sus derivados",
+      "url": "https://www.dane.gov.co/files/operaciones/EXPORTACIONES/anex-EXPORTACIONES-SerieCafeCarbonPetroleoNotradicionales-sep2026.xlsx",
+      "sha256_descarga": "8df58cca93282e9b766f516b56e80ca1d495202e7e27bf9e24e056350b171ce9",
+      "extraccion": "Hoja Tra y Notra, columna I, filas 490 a 498. Miles de USD FOB por mes de enero a septiembre de 2026. Cada mes se convierte a COP con el promedio de la TRM vigente de sus días calendario (SFC_TRM)."
     },
     {
       "id": "DANE_EMMET",
@@ -107,6 +124,22 @@
     }
   ],
   "boletines_transcritos": [
+    {
+      "id": "DIAN_ALIVIOS_NOV26",
+      "url": "https://www.dian.gov.co/Prensa/Paginas/NG-Comunicado-de-Prensa-144-2026.aspx",
+      "ubicacion": "Comunicado 144 del 24 de noviembre, tabla con corte del 20 de noviembre. Período de pago del 17 de septiembre al 19 de noviembre.",
+      "observaciones": [
+        {
+          "punto": 9,
+          "serie": "pagos_iva_alivios_decreto_1419",
+          "periodo": "2026-09-17/2026-11-19",
+          "desde": "2026-09-17",
+          "hasta": "2026-11-19",
+          "valor": 1285741,
+          "unidad": "millones de COP"
+        }
+      ]
+    },
     {
       "id": "CARF_SEG",
       "url": "https://www.carf.gov.co/documents/d/guest/seguimiento-fiscal-noviembre",

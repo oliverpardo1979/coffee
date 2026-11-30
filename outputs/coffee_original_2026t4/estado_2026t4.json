@@ -57,6 +57,15 @@
       "pesos_de_mejora_en_meta_primaria_por_peso_de_recaudo_ciclico": 1.0,
       "serie_balance_historico_pct_pib_trimestral": "balance_primario_pct_pib_trimestral",
       "deficit_previo_referencia_gnc_sin_desestacionalizar_sobre_pib_t4": 0.08260912959012218,
+      "deficit_primario_heredado_ec48_sobre_pib_t4": 0.04657032208241584,
+      "medicion_balance_heredado": {
+        "cobertura": "GNC, balance primario antes de intereses",
+        "estado": "Estimación con ventana adoptada por el usuario",
+        "muestra_estacional": [2017, 2018, 2019, 2022, 2023, 2024, 2025],
+        "balance_ajustado_sobre_pib_t4": -0.04657032208241584,
+        "cierre_anual_carf_sin_ley_sobre_pib_anual": -0.039,
+        "archivo": "estimacion_balance_iva.json"
+      },
       "instrumentos_de_ajuste": {
         "orden": [
           "inversion_publica_aplazable",
@@ -70,7 +79,14 @@
         "iva_sin_tope": true,
         "tarifa_iva_efectiva_maxima": null,
         "rezago_iva_trimestres": 0,
-        "tarifa_iva_efectiva_heredada_de_2026t4": null
+        "tarifa_iva_efectiva_heredada_de_2026t4": 0.05709651739835641,
+        "estimaciones_tarifa_inicial": {
+          "estado": "Se adopta el cociente de los cuatro trimestres para reducir el efecto del calendario de pagos. El usuario consideró equivalentes las dos mediciones.",
+          "cuatro_trimestres_2026": 0.05709651739835641,
+          "solo_t4_desestacionalizado": 0.05720413313561986,
+          "unidad": "fracción de las ventas antes de IVA de la ecuación 43",
+          "archivo": "estimacion_balance_iva.json"
+        }
       }
     },
     "deficit_t4_sobre_pib_t4_positivo_si_faltante_referencia_gnc": {
