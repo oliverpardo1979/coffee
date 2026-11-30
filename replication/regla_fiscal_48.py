@@ -1,12 +1,12 @@
 """COFFEE equation (48) and the investment-then-VAT policy for Colombia."""
 from dataclasses import dataclass
-from functools import partial
 from math import isclose, isfinite
 from numbers import Integral
 
 
 COEFICIENTES_ADOPTADOS_COLOMBIA = {"rho_D": 0.20}  # Persistencia trimestral.
 ELASTICIDAD_RECAUDO_NO_PETROLERO_PIB_COLOMBIA = 1.0
+TRASLADO_RECAUDO_CICLICO_A_META_PRIMARIA_COLOMBIA = 1.0  # Pesos de mejora por peso de recaudo.
 PISO_INVERSION_PUBLICA_COLOMBIA = 0.0  # Fracción del PIB nominal del trimestre.
 PRIMER_TRIMESTRE_IVA_COLOMBIA = (2027, 1)
 REZAGO_IVA_COLOMBIA = 0
@@ -36,7 +36,36 @@ def deficit_objetivo(*, deficit_tendencial, deficit_previo, pib_relativo,
             - rho_oil * (precio_petroleo_cop_previo_relativo - 1))
 
 
-deficit_objetivo_colombia = partial(deficit_objetivo, **COEFICIENTES_ADOPTADOS_COLOMBIA)
+def meta_balance_primario_con_recaudo_ciclico(balance_sin_ciclo, *, recaudo_ciclico):
+    """Meta en pesos, positiva para superávit. El recaudo cíclico es adicional al de referencia."""
+    if not all(isfinite(v) for v in (balance_sin_ciclo, recaudo_ciclico)):
+        raise ValueError("Se requieren un balance y un cambio de recaudo finitos.")
+    return balance_sin_ciclo + TRASLADO_RECAUDO_CICLICO_A_META_PRIMARIA_COLOMBIA * recaudo_ciclico
+
+
+def rho_pib_por_traslado_en_pesos(*, deficit_referencia_sobre_pib, recaudo_contemporaneo_sobre_pib):
+    """Pendiente local de la ecuación 48 alrededor de una brecha de PIB cero.
+
+    Las participaciones usan el PIB nominal de referencia. Se mantienen fijos los
+    precios, el gasto y otros ingresos en pesos, y la base de las cuotas rezagadas.
+    Dividir el déficit en pesos por el PIB corriente aporta el término de déficit de referencia.
+    """
+    if not all(isfinite(v) for v in (deficit_referencia_sobre_pib, recaudo_contemporaneo_sobre_pib)):
+        raise ValueError("Se requieren participaciones finitas del déficit y del recaudo.")
+    respuesta_recaudo = ELASTICIDAD_RECAUDO_NO_PETROLERO_PIB_COLOMBIA * recaudo_contemporaneo_sobre_pib
+    return deficit_referencia_sobre_pib + TRASLADO_RECAUDO_CICLICO_A_META_PRIMARIA_COLOMBIA * respuesta_recaudo
+
+
+def deficit_objetivo_colombia(*, deficit_tendencial, rho_PIB=None, recaudo_contemporaneo_sobre_pib=None,
+                              **parametros):
+    """Usa un coeficiente de PIB explícito o lo deriva del recaudo de referencia."""
+    if (rho_PIB is None) == (recaudo_contemporaneo_sobre_pib is None):
+        raise ValueError("Indique el coeficiente de PIB o el peso del recaudo contemporáneo, uno de los dos.")
+    if rho_PIB is None:
+        rho_PIB = rho_pib_por_traslado_en_pesos(deficit_referencia_sobre_pib=deficit_tendencial,
+                                                recaudo_contemporaneo_sobre_pib=recaudo_contemporaneo_sobre_pib)
+    return deficit_objetivo(deficit_tendencial=deficit_tendencial, rho_PIB=rho_PIB,
+                            **(COEFICIENTES_ADOPTADOS_COLOMBIA | parametros))
 
 
 def recaudo_no_petrolero_con_brecha(recaudo_de_referencia, *, pib_relativo):

@@ -11,13 +11,29 @@
     "rho_D": 0.2
   },
   "elasticidad_recaudo_tributario_no_petrolero_al_pib": 1.0,
+  "pesos_de_mejora_en_meta_primaria_por_peso_de_recaudo_ciclico": 1.0,
   "coeficientes_pendientes_de_estimacion": [
-    "rho_PIB",
     "rho_oil"
   ],
   "condiciones": [
     "Piso vinculante, mismo margen de escape y mismos ajustes del balance estructural.",
     "Un punto adicional de deuda neta anual representa un punto de deuda total anualizada de COFFEE.",
     "Se mantiene la referencia de deuda de COFFEE y se compara con el mismo déficit rezagado."
-  ]
+  ],
+  "referencia_anual_para_la_respuesta_trimestral_al_pib": {
+    "recaudo_no_petrolero_sobre_pib_anual_2027_carf_junio": 0.14,
+    "fraccion_no_cuotas_en_recaudo_no_petrolero_promedio_1986_2025": 0.87,
+    "recaudo_contemporaneo_sobre_pib_referencia": 0.1218,
+    "recaudo_cuotas_sobre_pib_referencia": 0.0182,
+    "deficit_primario_estacionario_sobre_pib_del_articulo": 0.007,
+    "rho_PIB_contemporaneo_local_condicional": 0.1288,
+    "mejora_exacta_balance_pp_del_pib_corriente_con_brecha_de_uno_pct": 0.12752475247524725,
+    "supuesto": "Las ponderaciones anuales aproximan un trimestre representativo. Se mantienen fijos los precios, las tarifas, los demás flujos en pesos y la actividad del año anterior que determina las cuotas.",
+    "alcance": "Referencia para la calibración colombiana. La composición efectiva del recaudo puede variar según el trimestre.",
+    "fuentes": {
+      "recaudo_no_petrolero_2027_cuadro_5": "https://www.carf.gov.co/documents/279032/1189251/Documento%2Bt%C3%A9cnico%2BCARF%2BMFMP%2B2026.pdf/e497a1b3-ed46-6e77-5381-62ad8c1a5c0d?download=true&t=1782477299092&version=2.0",
+      "peso_no_cuotas_nota_16": "https://www.carf.gov.co/documents/d/guest/documento-tecnico-elasticidades-2026?download=true#page=16",
+      "deficit_seccion_3": "https://repositorio.banrep.gov.co/server/api/core/bitstreams/55a2ff84-61be-4a3e-ad3d-7421b7dff87c/content#page=21"
+    }
+  }
 }

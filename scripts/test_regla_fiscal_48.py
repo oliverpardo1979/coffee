@@ -8,9 +8,9 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "replication"))
 from regla_fiscal_48 import (PresupuestoPrimarioTrimestral, aplicar_ajuste_colombia,
                               aplicar_inversion_luego_iva, deficit_objetivo, deficit_objetivo_colombia,
-                              recaudo_no_petrolero_con_brecha)
+                              meta_balance_primario_con_recaudo_ciclico, recaudo_no_petrolero_con_brecha)
 from preparar_cierre_coffee_original import preparar_cierre
-from repartir_ajuste_2027 import equivalencia_deuda
+from repartir_ajuste_2027 import equivalencia_deuda, referencia_respuesta_pib_2027
 
 
 class ReglaFiscalTest(unittest.TestCase):
@@ -80,6 +80,35 @@ class ReglaFiscalTest(unittest.TestCase):
                 recaudo = recaudo_no_petrolero_con_brecha(15., pib_relativo=pib / 100.)
                 self.assertAlmostEqual(recaudo, recaudo_esperado)
                 self.assertAlmostEqual(recaudo / pib, .15)
+
+    def test_traslado_de_recaudo_ciclico_a_la_meta_en_pesos(self):
+        clave = "pesos_de_mejora_en_meta_primaria_por_peso_de_recaudo_ciclico"
+        colombia = preparar_cierre()["insumos_regla_48"]["aplicacion_colombia"]
+        self.assertEqual(colombia[clave], 1.)
+        self.assertEqual(equivalencia_deuda(Decimal("60.2"), Decimal(".575"))[clave], colombia[clave])
+        for cambio in (-2., 0., 2.):
+            with self.subTest(cambio=cambio):
+                meta = meta_balance_primario_con_recaudo_ciclico(-1., recaudo_ciclico=cambio)
+                self.assertEqual(meta, -1. + cambio)
+
+    def test_respuesta_al_pib_en_pesos_y_en_puntos_del_pib_corriente(self):
+        ref = referencia_respuesta_pib_2027(Decimal(".007"))
+        peso = ref["recaudo_contemporaneo_sobre_pib_referencia"]
+        cuotas = ref["recaudo_cuotas_sobre_pib_referencia"]
+        self.assertAlmostEqual(peso, .1218)
+        self.assertAlmostEqual(peso + cuotas, .14)
+        self.assertAlmostEqual(ref["rho_PIB_contemporaneo_local_condicional"], .1288)
+        mejora_exacta = .7 - 100 * (.7 - .1218) / 101
+        self.assertAlmostEqual(ref["mejora_exacta_balance_pp_del_pib_corriente_con_brecha_de_uno_pct"], mejora_exacta)
+        estado = dict(deficit_tendencial=.007, deficit_previo=.007, deuda_pib_previa_relativa=1.,
+                      precio_petroleo_cop_previo_relativo=1., rho_B=0., rho_oil=0.)
+        for brecha in (-.01, 0., .01):
+            with self.subTest(brecha=brecha):
+                deficit = deficit_objetivo_colombia(**estado, pib_relativo=1 + brecha, recaudo_contemporaneo_sobre_pib=peso)
+                self.assertAlmostEqual(deficit, .007 - .1288 * brecha)
+                self.assertAlmostEqual(deficit, deficit_objetivo_colombia(**estado, pib_relativo=1 + brecha, rho_PIB=.1288))
+        with self.assertRaises(ValueError):
+            deficit_objetivo_colombia(**estado, pib_relativo=1., recaudo_contemporaneo_sobre_pib=peso, rho_PIB=.1288)
 
     def test_conversion_de_la_pendiente_legal_al_regresor_de_coffee(self):
         c = equivalencia_deuda(Decimal("60.2"), Decimal("0.575"))

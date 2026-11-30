@@ -48,6 +48,7 @@
         "rho_D": 0.2
       },
       "elasticidad_recaudo_tributario_no_petrolero_al_pib": 1.0,
+      "pesos_de_mejora_en_meta_primaria_por_peso_de_recaudo_ciclico": 1.0,
       "serie_balance_historico_pct_pib_trimestral": "balance_primario_pct_pib_trimestral",
       "deficit_previo_referencia_gnc_sin_desestacionalizar_sobre_pib_t4": 0.08260912959012218,
       "instrumentos_de_ajuste": {

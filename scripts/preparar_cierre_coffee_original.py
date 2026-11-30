@@ -11,7 +11,8 @@ from base2026_history import GDP_GROWTH_2026, POLICY_PCT_2026Q4, load_history
 from regla_fiscal_48 import (COEFICIENTES_ADOPTADOS_COLOMBIA, ELASTICIDAD_RECAUDO_NO_PETROLERO_PIB_COLOMBIA,
                               PISO_INVERSION_PUBLICA_COLOMBIA,
                               PRIMER_TRIMESTRE_IVA_COLOMBIA, REZAGO_IVA_COLOMBIA,
-                              TOPE_IVA_COLOMBIA, terminos_heredados)
+                              TOPE_IVA_COLOMBIA, TRASLADO_RECAUDO_CICLICO_A_META_PRIMARIA_COLOMBIA,
+                              terminos_heredados)
 
 
 def preparar_cierre():
@@ -95,6 +96,8 @@ def preparar_cierre():
                 "agregado": agregado_colombia,
                 "coeficientes_adoptados": COEFICIENTES_ADOPTADOS_COLOMBIA.copy(),
                 "elasticidad_recaudo_tributario_no_petrolero_al_pib": ELASTICIDAD_RECAUDO_NO_PETROLERO_PIB_COLOMBIA,
+                "pesos_de_mejora_en_meta_primaria_por_peso_de_recaudo_ciclico":
+                    TRASLADO_RECAUDO_CICLICO_A_META_PRIMARIA_COLOMBIA,
                 "serie_balance_historico_pct_pib_trimestral": "balance_primario_pct_pib_trimestral",
                 "deficit_previo_referencia_gnc_sin_desestacionalizar_sobre_pib_t4": deficits_t4[agregado_colombia],
                 "instrumentos_de_ajuste": {
