@@ -1,0 +1,138 @@
+{
+  "cierre": "2026-T4",
+  "corte_informacion": "2026-11-30",
+  "pib_anual_billones_cop": 1992.8511169387148,
+  "pib_trimestral_dane_billones_cop": 523.637712771155,
+  "septiembre_dgpm_billones_cop": {
+    "bruta": 1191.506511064465,
+    "interna": 934.3167261439636,
+    "externa": 257.1897849205013,
+    "interna_financiera": 820.5594810192363,
+    "pagares": 75.65940553991054,
+    "cuentas_por_pagar": 38.097839584816796,
+    "cuenta_unica_nacional": 32.08048090225116,
+    "activos": 48.69103516476856,
+    "activos_internos": 44.19000703723586,
+    "activos_externos": 4.501028127532696,
+    "neta": 1142.8154758996964
+  },
+  "diferencia_interna_dgpm_menos_irc_septiembre_billones_cop": 6.0173586825656,
+  "factores_t4_sobre_t3": {
+    "2017": {
+      "activos_internos": 0.7078927529139275,
+      "activos_externos": 0.882944792250372,
+      "interna": 1.0166704173858718
+    },
+    "2018": {
+      "activos_internos": 0.6253864385061739,
+      "activos_externos": 1.7682160444302815,
+      "interna": 0.9949292580250404
+    },
+    "2019": {
+      "activos_internos": 0.3880318166397489,
+      "activos_externos": 1.0913589571999138,
+      "interna": 0.9723510161592832
+    },
+    "2022": {
+      "activos_internos": 0.8480361355463167,
+      "activos_externos": 2.282897566198607,
+      "interna": 1.0244970763954193
+    },
+    "2023": {
+      "activos_internos": 0.45629131241816867,
+      "activos_externos": 2.088052751448247,
+      "interna": 1.0084624031301495
+    },
+    "2024": {
+      "activos_internos": 0.608599999383879,
+      "activos_externos": 2.666656798272701,
+      "interna": 1.0322870527332026
+    },
+    "2025": {
+      "activos_internos": 0.7705247166843258,
+      "activos_externos": 0.8916527043536144,
+      "interna": 1.0352158251392876
+    }
+  },
+  "medianas_factores_t4_sobre_t3": {
+    "activos_internos": 0.6253864385061739,
+    "activos_externos": 1.7682160444302815,
+    "interna": 1.0166704173858718
+  },
+  "saldos_diciembre_estimados_billones_cop": {
+    "interna_bruta": 952.9071281715168,
+    "externa_bruta": 282.3838654957045,
+    "bruta_total": 1235.2909936672213,
+    "activos_internos": 27.635831118579695,
+    "activos_externos": 7.9587901515353,
+    "activos_totales": 35.594621270115,
+    "neta": 1199.6963723971064
+  },
+  "porcentajes_pib_anual": {
+    "interna_bruta": 47.816272880199364,
+    "externa_bruta": 14.169842548473156,
+    "bruta_total": 61.98611542867252,
+    "activos_internos": 1.3867484070276168,
+    "activos_externos": 0.3993670216449016,
+    "activos_totales": 1.7861154286725185,
+    "neta": 60.20000000000001
+  },
+  "puente_externo_billones_cop": {
+    "octubre": 261.45934506607716,
+    "principal_octubre_millones_moneda_original": {
+      "USD": 50263.01540446003,
+      "EUR": 11218.257219357716,
+      "CHF": 13759.654674397032,
+      "COP": 5471757.92746138
+    },
+    "cambio_cop_por_moneda_al_30_noviembre": {
+      "USD": 3498.46,
+      "EUR": 3811.222324,
+      "CHF": 4163.905084671692,
+      "COP": 1.0
+    },
+    "octubre_revalorado_por_moneda": {
+      "USD": 175.84314887188722,
+      "EUR": 42.75527235079029,
+      "CHF": 57.29389606204841,
+      "COP": 5.47175792746138
+    },
+    "efecto_valoracion": 19.904730146110126,
+    "amortizaciones_proyectadas": 0.8743872115107395,
+    "desembolsos_proyectados_kfw": 1.894177495028,
+    "diciembre": 282.3838654957045
+  },
+  "sensibilidad": {
+    "activos_diciembre_con_pares_historicos_billones": {
+      "2017": 35.25594507785216,
+      "2018": 35.594621270115,
+      "2019": 22.059366071573482,
+      "2022": 47.7501089553579,
+      "2023": 29.56190047282906,
+      "2024": 38.89673551113706,
+      "2025": 38.062846554930736
+    },
+    "activos_cuartiles_25_75_billones": [
+      32.40892277534061,
+      38.4797910330339
+    ],
+    "bruta_cuartiles_activos_pct_pib_anual": [
+      61.82625910685818,
+      62.130891410099125
+    ],
+    "bruta_con_activos_fijos_en_septiembre_pct_pib_anual": 62.64328513810729,
+    "externa_sin_nuevos_giros_kfw_billones": 280.48968800067655,
+    "variacion_externa_por_depreciacion_1pct_con_cruces_fijos_billones": 2.769121075682431,
+    "interna_segun_mediana_historica_sin_anclar_neta_billones": 949.8921759393847
+  },
+  "razones_para_coffee": {
+    "pib_trimestral_antes_de_impuesto_selectivo_billones_cop": 522.6026681829636,
+    "sobre_pib_trimestral_del_modelo": {
+      "interna": 1.8233874149259093,
+      "externa_valorada_en_pesos": 0.540341415549072,
+      "total": 2.3637288304749813
+    },
+    "bruta_sobre_pib_trimestral_dane": 2.3590565834723973,
+    "cobertura": "Deuda bruta fiscal del GNC como aproximación a los dos bonos agregados. La clasificación de Hacienda no identifica la residencia de cada tenedor ni la tasa contractual de cada pasivo."
+  }
+}

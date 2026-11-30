@@ -57,15 +57,6 @@
       "pesos_de_mejora_en_meta_primaria_por_peso_de_recaudo_ciclico": 1.0,
       "serie_balance_historico_pct_pib_trimestral": "balance_primario_pct_pib_trimestral",
       "deficit_previo_referencia_gnc_sin_desestacionalizar_sobre_pib_t4": 0.08260912959012218,
-      "deficit_primario_heredado_ec48_sobre_pib_t4": 0.04657032208241584,
-      "medicion_balance_heredado": {
-        "cobertura": "GNC, balance primario antes de intereses",
-        "estado": "Estimación con ventana adoptada por el usuario",
-        "muestra_estacional": [2017, 2018, 2019, 2022, 2023, 2024, 2025],
-        "balance_ajustado_sobre_pib_t4": -0.04657032208241584,
-        "cierre_anual_carf_sin_ley_sobre_pib_anual": -0.039,
-        "archivo": "estimacion_balance_iva.json"
-      },
       "instrumentos_de_ajuste": {
         "orden": [
           "inversion_publica_aplazable",
@@ -79,14 +70,32 @@
         "iva_sin_tope": true,
         "tarifa_iva_efectiva_maxima": null,
         "rezago_iva_trimestres": 0,
-        "tarifa_iva_efectiva_heredada_de_2026t4": 0.05709651739835641,
+        "tarifa_iva_efectiva_heredada_de_2026t4": 0.0571,
         "estimaciones_tarifa_inicial": {
-          "estado": "Se adopta el cociente de los cuatro trimestres para reducir el efecto del calendario de pagos. El usuario consideró equivalentes las dos mediciones.",
+          "estado": "El usuario fijó 5,71 % sobre la base anual de la ecuación 43. Se deducen únicamente pagos extraordinarios identificados en el ingreso utilizado.",
           "cuatro_trimestres_2026": 0.05709651739835641,
           "solo_t4_desestacionalizado": 0.05720413313561986,
+          "deduccion_conciliada_miles_de_millones_cop": 0,
           "unidad": "fracción de las ventas antes de IVA de la ecuación 43",
           "archivo": "estimacion_balance_iva.json"
         }
+      },
+      "deficit_primario_heredado_ec48_sobre_pib_t4": 0.04657032208241584,
+      "medicion_balance_heredado": {
+        "cobertura": "GNC, balance primario antes de intereses",
+        "estado": "Estimación con ventana adoptada por el usuario",
+        "muestra_estacional": [
+          2017,
+          2018,
+          2019,
+          2022,
+          2023,
+          2024,
+          2025
+        ],
+        "balance_ajustado_sobre_pib_t4": -0.04657032208241584,
+        "cierre_anual_carf_sin_ley_sobre_pib_anual": -0.039,
+        "archivo": "estimacion_balance_iva.json"
       }
     },
     "deficit_t4_sobre_pib_t4_positivo_si_faltante_referencia_gnc": {
@@ -116,8 +125,8 @@
       "rho_B": null,
       "rho_oil": null
     },
-    "deuda_interna_mas_externa_t4_sobre_pib_en_unidades_del_modelo": null,
-    "precio_petroleo_en_pesos_t4_relativo_a_su_referencia_del_modelo": null
+    "precio_petroleo_en_pesos_t4_relativo_a_su_referencia_del_modelo": null,
+    "deuda_interna_mas_externa_t4_sobre_pib_en_unidades_del_modelo": 2.3637288304749813
   },
   "otros_estados_pendientes_de_medicion_en_unidades_del_modelo": [
     "Capital privado y público de cierre",
@@ -125,5 +134,37 @@
     "Inversión privada, trabajo e insumos importados rezagados",
     "Salarios, precios relativos e inflaciones sectoriales rezagados",
     "Registros petroleros para utilidades y rentas diferidas"
-  ]
+  ],
+  "deuda_y_activos_gnc_estimados_2026t4": {
+    "condicion": "Deuda neta del escenario CARF sin ley. Activos proyectados por componente, deuda externa por moneda y deuda interna por diferencia.",
+    "saldos_billones_cop": {
+      "interna_bruta": 952.9071281715168,
+      "externa_bruta": 282.3838654957045,
+      "bruta_total": 1235.2909936672213,
+      "activos_internos": 27.635831118579695,
+      "activos_externos": 7.9587901515353,
+      "activos_totales": 35.594621270115,
+      "neta": 1199.6963723971064
+    },
+    "porcentajes_pib_anual": {
+      "interna_bruta": 47.816272880199364,
+      "externa_bruta": 14.169842548473156,
+      "bruta_total": 61.98611542867252,
+      "activos_internos": 1.3867484070276168,
+      "activos_externos": 0.3993670216449016,
+      "activos_totales": 1.7861154286725185,
+      "neta": 60.20000000000001
+    },
+    "razones_para_coffee": {
+      "pib_trimestral_antes_de_impuesto_selectivo_billones_cop": 522.6026681829636,
+      "sobre_pib_trimestral_del_modelo": {
+        "interna": 1.8233874149259093,
+        "externa_valorada_en_pesos": 0.540341415549072,
+        "total": 2.3637288304749813
+      },
+      "bruta_sobre_pib_trimestral_dane": 2.3590565834723973,
+      "cobertura": "Deuda bruta fiscal del GNC como aproximación a los dos bonos agregados. La clasificación de Hacienda no identifica la residencia de cada tenedor ni la tasa contractual de cada pasivo."
+    },
+    "archivo": "estimacion_deuda_gnc.json"
+  }
 }

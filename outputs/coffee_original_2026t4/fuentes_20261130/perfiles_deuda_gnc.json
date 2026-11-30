@@ -1,0 +1,32 @@
+{
+  "2026-09-30": {
+    "interna_billones_cop": 928.299367461398,
+    "externa_billones_cop": 257.1897849205014,
+    "total_billones_cop": 1185.4891523818994,
+    "externa_millones_usd_equivalentes": {
+      "USD": 45903.03400332002,
+      "EUR": 13258.372456019999,
+      "CHF": 16173.129441159997,
+      "COP": 1640.04678798
+    },
+    "cop_por_usd": 3341.2300000554897,
+    "eur_por_usd": 0.8802816901739825,
+    "chf_por_usd": 0.8348011921158563,
+    "amortizacion_externa_resto_2026_millones_usd": 371.33362636880963
+  },
+  "2026-10-31": {
+    "interna_billones_cop": 938.7796532575729,
+    "externa_billones_cop": 261.45934506607716,
+    "total_billones_cop": 1200.23899832365,
+    "externa_millones_usd_equivalentes": {
+      "USD": 50263.01540446003,
+      "EUR": 13021.03115449,
+      "CHF": 17139.576248610007,
+      "COP": 1719.06224271
+    },
+    "cop_por_usd": 3182.9899997311772,
+    "eur_por_usd": 0.8615490652204885,
+    "chf_por_usd": 0.8028001669827116,
+    "amortizacion_externa_resto_2026_millones_usd": 249.93488892562428
+  }
+}

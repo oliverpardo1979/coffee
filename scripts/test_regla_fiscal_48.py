@@ -49,7 +49,14 @@ class ReglaFiscalTest(unittest.TestCase):
         self.assertEqual(instrumentos["primer_trimestre_respuesta_iva"], cierre["primer_trimestre_a_resolver"])
         self.assertTrue(instrumentos["iva_sin_tope"])
         self.assertIsNone(instrumentos["tarifa_iva_efectiva_maxima"])
-        self.assertIsNone(instrumentos["tarifa_iva_efectiva_heredada_de_2026t4"])
+        self.assertEqual(instrumentos["tarifa_iva_efectiva_heredada_de_2026t4"], .0571)
+        self.assertAlmostEqual(colombia["deficit_primario_heredado_ec48_sobre_pib_t4"], .04657032)
+        deuda = cierre["deuda_y_activos_gnc_estimados_2026t4"]
+        saldos = deuda["saldos_billones_cop"]
+        self.assertAlmostEqual(saldos["interna_bruta"] + saldos["externa_bruta"] - saldos["activos_totales"], saldos["neta"])
+        self.assertAlmostEqual(deuda["porcentajes_pib_anual"]["neta"], 60.2)
+        self.assertAlmostEqual(cierre["insumos_regla_48"]["deuda_interna_mas_externa_t4_sobre_pib_en_unidades_del_modelo"],
+                               saldos["bruta_total"] / deuda["razones_para_coffee"]["pib_trimestral_antes_de_impuesto_selectivo_billones_cop"])
 
     def test_persistencia_trimestral_adoptada_en_colombia(self):
         insumos = preparar_cierre()["insumos_regla_48"]

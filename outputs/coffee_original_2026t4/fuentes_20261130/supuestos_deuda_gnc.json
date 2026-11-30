@@ -1,0 +1,17 @@
+{
+  "bce_2026_11_30": {
+    "usd_por_eur": 1.0894,
+    "chf_por_eur": 0.9153,
+    "fuente_usd": "https://data-api.ecb.europa.eu/service/data/EXR/D.USD.EUR.SP00.A?startPeriod=2026-11-30&endPeriod=2026-11-30&format=csvdata",
+    "fuente_chf": "https://data-api.ecb.europa.eu/service/data/EXR/D.CHF.EUR.SP00.A?startPeriod=2026-11-30&endPeriod=2026-11-30&format=csvdata",
+    "supuesto": "Las tres cotizaciones del 30 de noviembre, incluida la TRM colombiana, se mantienen a diciembre."
+  },
+  "kfw_proyectado_millones_eur": 497,
+  "fuente_kfw": "https://www.presidencia.gov.co/prensa/Paginas/Comision-Interparlamentaria-de-Credito-Publico-avala-a-la-Nacion-para-contratar-261008.aspx",
+  "supuesto_desembolsos": "Los tres créditos de KfW anunciados para fin de año se incorporan después de octubre, sin otros desembolsos externos nuevos. Los EUR 200 millones firmados en octubre están incluidos en los EUR 497 millones. La recepción y las fechas de giro están por verificar.",
+  "supuesto_amortizaciones": "Se valora el total contractual remanente de 2026 en su equivalente en USD del perfil de octubre, con la TRM de cierre supuesta. El cuadro de vencimientos desagrega acreedores, sin separar las monedas de estos pagos.",
+  "dgpm_3t": "https://www.pte.gov.co/documents/d/portal/deuda-trimestral-gnc-pib-anual-3t2026?download=true",
+  "irc_septiembre": "https://www.taxonomiaverde.gov.co/documents/d/guest/perfil-deuda-bruta-gnc-septiembre-2026?download=true",
+  "irc_octubre": "https://www.taxonomiaverde.gov.co/documents/d/guest/perfil-deuda-bruta-gnc-octubre-2026?download=true",
+  "carf_sin_ley": "https://www.carf.gov.co/documents/d/guest/pronunciamiento-ley-de-rescate-economico#page=22"
+}

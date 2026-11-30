@@ -68,8 +68,9 @@ def tasa_equivalente(iva, ventas_con_iva):
     return tasa
 
 
-def estimar():
-    estado = json.loads((CARPETA / "estado_2026t4.json").read_text(encoding="utf-8"))
+def estimar(estado=None):
+    if estado is None:
+        estado = json.loads((CARPETA / "estado_2026t4.json").read_text(encoding="utf-8"))
     cierre = estado["gnc_trimestre_estimado_sin_desestacionalizar"]
     pib, balance = {}, {}
     for f in leer_csv("panel_fiscal_pib.csv"):
@@ -119,7 +120,6 @@ def estimar():
     excisa = [consumo[2026, t] for t in (1, 2, 3)] + [proyectar_tributo(consumo, 2026)]
     # COFFEE usa PIB de gasto antes de su impuesto separado sobre el consumo.
     ventas = [y - e + imp - pet for y, e, imp, pet in zip(prod, excisa, m, x_oil)]
-    tasa = tasa_equivalente(sum(iva), sum(ventas))
     iva_sa = ajustar_estacionalidad(d211 | {(2026, 3): iva[2], (2026, 4): iva[3]}, pib, CENTRAL, 2026)
     iva_sa_t4 = iva_sa["ajustado_sobre_pib_trimestral"][-1] * prod[3]
     ss = json.loads((ROOT / "outputs/steady_state_g26_r31/solution.json").read_text(encoding="utf-8"))["state"]
@@ -127,6 +127,14 @@ def estimar():
     ventas_ss = (ss["GDP"] + ss["imports"] - ss["real_exchange_rate"] * ss["oil"]) / ss["GDP"]
     assert isclose((1 + ss["tau_vat"]) * base_ss, ventas_ss, abs_tol=1e-9)
     catalogo = json.loads((FUENTES / "catalogo.json").read_text(encoding="utf-8"))
+    conciliados = catalogo["pagos_extraordinarios_iva_conciliados_con_d211_2026_mm_cop"]
+    # Cada registro requiere importe, trimestre de reconocimiento y fuente de la conciliación.
+    if any(f["monto"] <= 0 or not f["fuente"] or f["periodo"] not in {f"2026-T{t}" for t in range(1, 5)}
+           for f in conciliados):
+        raise ValueError("Pago extraordinario sin identificación completa en el IVA de 2026.")
+    deduccion = sum(f["monto"] for f in conciliados)
+    base_anual = sum(ventas) - sum(iva)
+    tasa = (sum(iva) - deduccion) / base_anual
     boletin = next(b for b in catalogo["boletines_transcritos"] if b["id"] == "DIAN_ALIVIOS_NOV26")
     alivios_iva = boletin["observaciones"][0]["valor"] / 1000
     sensibilidad = {
@@ -137,7 +145,7 @@ def estimar():
         "cuatro_trimestres_con_pib_de_mercado_sin_descontar_impoconsumo": tasa_equivalente(sum(iva), sum(ventas) + sum(excisa)),
         # DIAN informó 1,29 billones de IVA por alivios (17-sep. a 19-nov.). La inclusión
         # en D211 es desconocida. Esta resta ilustra sólo el supuesto de inclusión íntegra.
-        "si_d211_incluyera_el_iva_por_alivios_reportado_y_se_excluyera": tasa_equivalente(sum(iva) - alivios_iva, sum(ventas)),
+        "si_d211_incluyera_el_iva_por_alivios_reportado_y_se_excluyera": (sum(iva) - alivios_iva) / base_anual,
     }
     return {"corte": "2026-11-30", "unidad_monetaria": "miles de millones de COP corrientes",
             "balance_primario": {"saldo_t4_original": balance[2026, 4], "pib_t4": prod[3], "pib_anual": pib_anual,
@@ -149,7 +157,9 @@ def estimar():
                 "importaciones_por_trimestre": m, "exportaciones_petroleo_y_derivados_por_trimestre": x_oil,
                 "impuesto_selectivo_consumo_aproximado_por_trimestre": excisa, "ventas_con_iva_por_trimestre": ventas,
                 "d211_anual": sum(iva), "d211_anual_sobre_pib_dane": sum(iva) / pib_anual,
-                "base_anual_antes_de_iva": sum(ventas) - sum(iva), "base_anual_sobre_pib_dane": (sum(ventas) - sum(iva)) / pib_anual,
+                "pagos_extraordinarios_conciliados_deducidos": deduccion,
+                "tarifa_inicial_acordada_2027t1": 0.0571,
+                "base_anual_antes_de_iva": base_anual, "base_anual_sobre_pib_dane": base_anual / pib_anual,
                 "tarifa_equivalente_cuatro_trimestres": tasa, "recaudo_t4_ajustado_sobre_pib": iva_sa_t4 / prod[3],
                 "base_sobre_pib_estacionario": base_ss, "sensibilidad_tarifa": sensibilidad,
                 "ejercicios_retrospectivos": retrospectiva,

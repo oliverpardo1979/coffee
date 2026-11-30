@@ -5,6 +5,9 @@ from pathlib import Path
 
 import numpy as np
 
+from estimar_cierre_fiscal_2026t4 import CENTRAL, estimar as estimar_balance_iva
+from estimar_deuda_gnc_2026t4 import estimar as estimar_deuda, guardar_json
+
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "replication"))
 from base2026_history import GDP_GROWTH_2026, POLICY_PCT_2026Q4, load_history
@@ -15,7 +18,7 @@ from regla_fiscal_48 import (COEFICIENTES_ADOPTADOS_COLOMBIA, ELASTICIDAD_RECAUD
                               terminos_heredados)
 
 
-def preparar_cierre():
+def preparar_cierre(*, guardar_estimaciones=False):
     data = ROOT / "outputs"
     historial, pib_real, pib_nom_sa = load_history(data / "equilibrio_base2026")
     carf = json.loads((data / "financiamiento2027" / "insumos.json").read_text(encoding="utf-8"))
@@ -24,7 +27,7 @@ def preparar_cierre():
 
     # Close the fiscal year in pesos before forming ratios to quarterly GDP.
     pib_anual = float(pib_nom_sa.sum())
-    pib_t4 = pib_anual - observados["gdp_nom_original"].sum()
+    pib_t4 = float(pib_anual - observados["gdp_nom_original"].sum())
     primario_anual = -carf["deficit_primario_pct_2026"] / 100
     total_anual = -carf["deficit_total_pct_2026"] / 100
     total_hasta_t3 = observados["balance_gnc"].sum()
@@ -58,7 +61,7 @@ def preparar_cierre():
         constante, peso = terminos_heredados(deficits_tendenciales[agregado], deficits_t4[agregado])
         terminos[agregado] = {"constante": constante, "coeficiente_de_rho_D": peso}
 
-    return {
+    cierre = {
         "cierre": "2026-T4",
         "corte_de_revision": "2026-11-30",
         "primer_trimestre_a_resolver": "2027-T1",
@@ -116,7 +119,6 @@ def preparar_cierre():
                     "iva_sin_tope": TOPE_IVA_COLOMBIA is None,
                     "tarifa_iva_efectiva_maxima": TOPE_IVA_COLOMBIA,
                     "rezago_iva_trimestres": REZAGO_IVA_COLOMBIA,
-                    "tarifa_iva_efectiva_heredada_de_2026t4": None,
                 },
             },
             "deficit_t4_sobre_pib_t4_positivo_si_faltante_referencia_gnc": deficits_t4,
@@ -127,7 +129,6 @@ def preparar_cierre():
             "agregado_en_la_configuracion_general_de_los_autores": None,
             "instrumento_en_la_configuracion_general_de_los_autores": None,
             "coeficientes_de_los_autores": dict.fromkeys(["rho_D", "rho_PIB", "rho_B", "rho_oil"]),
-            "deuda_interna_mas_externa_t4_sobre_pib_en_unidades_del_modelo": None,
             "precio_petroleo_en_pesos_t4_relativo_a_su_referencia_del_modelo": None,
         },
         "otros_estados_pendientes_de_medicion_en_unidades_del_modelo": [
@@ -138,13 +139,48 @@ def preparar_cierre():
             "Registros petroleros para utilidades y rentas diferidas",
         ],
     }
+    fiscal = estimar_balance_iva(cierre)
+    deuda = estimar_deuda(cierre, fiscal)
+    primario, iva = fiscal["balance_primario"], fiscal["iva"]
+    regla = cierre["insumos_regla_48"]
+    aplicacion = regla["aplicacion_colombia"]
+    aplicacion["deficit_primario_heredado_ec48_sobre_pib_t4"] = primario["deficit_heredado_ec48"]
+    aplicacion["medicion_balance_heredado"] = {
+        "cobertura": "GNC, balance primario antes de intereses",
+        "estado": "Estimación con ventana adoptada por el usuario",
+        "muestra_estacional": CENTRAL,
+        "balance_ajustado_sobre_pib_t4": primario["balance_ajustado_sobre_pib_t4"],
+        "cierre_anual_carf_sin_ley_sobre_pib_anual": primario["saldo_anual_carf_sobre_pib"],
+        "archivo": "estimacion_balance_iva.json",
+    }
+    instrumentos = aplicacion["instrumentos_de_ajuste"]
+    instrumentos["tarifa_iva_efectiva_heredada_de_2026t4"] = iva["tarifa_inicial_acordada_2027t1"]
+    instrumentos["estimaciones_tarifa_inicial"] = {
+        "estado": "El usuario fijó 5,71 % sobre la base anual de la ecuación 43. Se deducen únicamente pagos extraordinarios identificados en el ingreso utilizado.",
+        "cuatro_trimestres_2026": iva["tarifa_equivalente_cuatro_trimestres"],
+        "solo_t4_desestacionalizado": iva["sensibilidad_tarifa"]["t4_con_recaudo_ajustado"],
+        "deduccion_conciliada_miles_de_millones_cop": iva["pagos_extraordinarios_conciliados_deducidos"],
+        "unidad": "fracción de las ventas antes de IVA de la ecuación 43",
+        "archivo": "estimacion_balance_iva.json",
+    }
+    regla["deuda_interna_mas_externa_t4_sobre_pib_en_unidades_del_modelo"] = deuda["razones_para_coffee"]["sobre_pib_trimestral_del_modelo"]["total"]
+    cierre["deuda_y_activos_gnc_estimados_2026t4"] = {
+        "condicion": "Deuda neta del escenario CARF sin ley. Activos proyectados por componente, deuda externa por moneda y deuda interna por diferencia.",
+        "saldos_billones_cop": deuda["saldos_diciembre_estimados_billones_cop"],
+        "porcentajes_pib_anual": deuda["porcentajes_pib_anual"], "razones_para_coffee": deuda["razones_para_coffee"],
+        "archivo": "estimacion_deuda_gnc.json",
+    }
+    if guardar_estimaciones:
+        carpeta = data / "coffee_original_2026t4"
+        guardar_json(carpeta / "estimacion_balance_iva.json", fiscal)
+        guardar_json(carpeta / "estimacion_deuda_gnc.json", deuda)
+    return cierre
 
 
 if __name__ == "__main__":
-    cierre = preparar_cierre()
+    cierre = preparar_cierre(guardar_estimaciones=True)
     deuda = cierre["deuda_bruta_gnc_octubre_observada_billones_cop"]
     np.testing.assert_allclose(deuda["interna"] + deuda["externa_convertida_a_cop"], deuda["total"])
     carpeta = ROOT / "outputs" / "coffee_original_2026t4"
     carpeta.mkdir(exist_ok=True)
-    (carpeta / "estado_2026t4.json").write_text(
-        json.dumps(cierre, indent=2, ensure_ascii=False, allow_nan=False) + "\n", encoding="utf-8")
+    guardar_json(carpeta / "estado_2026t4.json", cierre)

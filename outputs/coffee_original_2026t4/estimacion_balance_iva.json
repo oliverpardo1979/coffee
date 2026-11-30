@@ -176,6 +176,8 @@
     ],
     "d211_anual": 125346.75957547914,
     "d211_anual_sobre_pib_dane": 0.06289820574656267,
+    "pagos_extraordinarios_conciliados_deducidos": 0,
+    "tarifa_inicial_acordada_2027t1": 0.0571,
     "base_anual_antes_de_iva": 2195348.6007027007,
     "base_anual_sobre_pib_dane": 1.1016119478483861,
     "tarifa_equivalente_cuatro_trimestres": 0.05709651739835641,
@@ -187,7 +189,7 @@
       "cuatro_trimestres_con_base_sobre_pib_del_estacionario": 0.05879824895733971,
       "cuatro_trimestres_con_costos_de_ajuste_de_un_punto_del_pib": 0.05658288026528249,
       "cuatro_trimestres_con_pib_de_mercado_sin_descontar_impoconsumo": 0.05695974084924402,
-      "si_d211_incluyera_el_iva_por_alivios_reportado_y_se_excluyera": 0.0564777743023513
+      "si_d211_incluyera_el_iva_por_alivios_reportado_y_se_excluyera": 0.056510851413651995
     },
     "ejercicios_retrospectivos": {
       "2018": {
