@@ -6,7 +6,7 @@ Al 30 de noviembre de 2026 se pueden reconstruir las referencias colombianas de 
 
 ## Qué se conoce del cierre
 
-| Magnitud | 2026 completo | 2026-T4 | Procedencia |
+| Magnitud | 2026 completo | Solo 2026-T4 | Procedencia |
 |---|---:|---:|---|
 | Balance primario del GNC | −3,90 % | −8,26 % | Proyección anual del CARF. T4 estimado con la ejecución hasta septiembre |
 | Balance total del GNC | −7,80 % | −11,67 % | Misma construcción |
@@ -18,9 +18,23 @@ Al 30 de noviembre de 2026 se pueden reconstruir las referencias colombianas de 
 
 El cierre central del CARF ya contempla un recorte adicional de gasto antes de terminar 2026. Esto forma parte de la proyección de partida. La política fiscal de 2027 queda por determinar en el modelo. [CARF, primera página](https://www.carf.gov.co/documents/d/guest/pronunciamiento-ley-de-rescate-economico#page=1)
 
-Los balances son porcentajes del PIB nominal del período. Para calcular un flujo de T4 se toma la proyección anual en pesos, se resta la ejecución hasta septiembre y se divide por el PIB nominal original estimado de T4. Se conserva el deflactor de T3 en la proyección del PIB ajustado y se cierra la suma anual de los cuatro trimestres. La estacionalidad de los flujos y la cobertura del GNC importan al pasarlos al sector público estilizado del modelo. El JSON conserva los montos para verificar las cuentas. [CARF, pronunciamiento 20](https://www.carf.gov.co/documents/d/guest/pronunciamiento-ley-de-rescate-economico) · [Ministerio de Hacienda, ejecución trimestral](https://www.minhacienda.gov.co/documents/20119/421881/Balance+Fiscal+GNC+2004-2026+%28mensual+y+trimestral%29+P%C3%A1gina+web+%28sin+links%29+-+Septiembre+2026.xlsx) · [Historia trimestral utilizada](../equilibrio_base2026/historia.csv)
+El ejercicio convierte los porcentajes anuales del CARF a pesos con su propia proyección de PIB nominal. Para el PIB de T4 mantiene el deflactor de T3 en la serie ajustada y obtiene el valor de T4 en la serie original restando al PIB anual los tres trimestres publicados por el DANE. [PIB nominal del DANE](https://www.dane.gov.co/files/operaciones/PIB/anex-GastoCorriente-IIItrim2026.xlsx) · [Historia trimestral utilizada](../equilibrio_base2026/historia.csv)
 
 El archivo conserva los niveles del PIB real ajustado desde 2025-T1 para construir las tasas de crecimiento con la tendencia que utilice la versión original. La inflación general sirve de referencia para medir el cierre. La indexación salarial y los precios sectoriales requieren sus propias series o estimaciones. [PIB del DANE](https://www.dane.gov.co/files/operaciones/PIB/anex-GastoConstantes-IIItrim2026.xlsx) · [IPC de septiembre](https://www.dane.gov.co/files/operaciones/IPC/sep2026/bol-IPC-sep2026.pdf) · [Informe de Política Monetaria de octubre](https://www.banrep.gov.co/es/publicaciones-investigaciones/informe-politica-monetaria/octubre-2026) · [Decisión de tasa de octubre](https://www.banrep.gov.co/es/noticias/junta-directiva/minutas-banrep-octubre-2026)
+
+## Cómo se obtiene el balance primario de 2026-T4
+
+El CARF proyecta un balance primario de −3,9 % del PIB para todo 2026. Para aislar octubre a diciembre, se resta del saldo anual proyectado la ejecución acumulada a septiembre. En la tabla los montos están en billones de pesos y los tres porcentajes usan el mismo PIB anual estimado de 1.992,85 billones. [CARF, pronunciamiento 20](https://www.carf.gov.co/documents/d/guest/pronunciamiento-ley-de-rescate-economico) · [Ejecución del GNC, Ministerio de Hacienda](https://www.minhacienda.gov.co/documents/20119/421881/Balance+Fiscal+GNC+2004-2026+%28mensual+y+trimestral%29+P%C3%A1gina+web+%28sin+links%29+-+Septiembre+2026.xlsx)
+
+| Período del balance primario | Billones de COP | % del PIB anual estimado |
+|---|---:|---:|
+| Enero a diciembre, proyección | −77,72 | −3,90 % |
+| Enero a septiembre, ejecución | −34,46 | −1,73 % |
+| Octubre a diciembre, saldo implícito | −43,26 | −2,17 % |
+
+El PIB estimado **del cuarto trimestre** es de 523,64 billones de pesos. Al dividir −43,26 por 523,64, el balance primario resulta **−8,26 % del PIB trimestral**. Al expresar ese mismo faltante como déficit, su magnitud es 8,26 %. Para comparar con el mismo trimestre de otros años, los balances primarios de 2023-T4, 2024-T4 y 2025-T4 fueron −7,39 %, −5,36 % y −6,85 % de sus respectivos PIB trimestrales. El saldo estimado de 2026-T4 conserva la estacionalidad de la ejecución. [Cierre reconstruido](estado_2026t4.json) · [Serie trimestral](fuentes_20261130/panel_fiscal_pib.csv)
+
+Como comprobación, el CARF había publicado en septiembre un balance primario anual de **−77,764 billones**. Con ese monto y la misma ejecución, el saldo implícito de T4 es −43,30 billones. Con nuestro PIB trimestral da −8,27 %. Si se toma también el PIB anual de 2.012 billones usado en aquel informe y se le resta el PIB observado hasta septiembre, se obtiene un PIB de T4 de unos 542,79 billones y un balance de alrededor de −8,0 % del PIB trimestral. La diferencia muestra cuánto depende el porcentaje del PIB que se proyecte. Al corte del 30 de noviembre, tanto el saldo de T4 como su PIB seguían siendo estimaciones. [CARF, cuadro 8, montos en pesos](https://www.carf.gov.co/documents/d/guest/informe-al-congreso-2s-2026#page=30) · [CARF, cuadro 4, PIB nominal de referencia](https://www.carf.gov.co/documents/d/guest/informe-al-congreso-2s-2026#page=26)
 
 ## Qué se puede aplicar de la ecuación 48
 
