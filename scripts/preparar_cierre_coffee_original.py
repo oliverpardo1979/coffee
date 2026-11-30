@@ -8,8 +8,9 @@ import numpy as np
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "replication"))
 from base2026_history import GDP_GROWTH_2026, POLICY_PCT_2026Q4, load_history
-from regla_fiscal_48 import (PISO_INVERSION_PUBLICA_COLOMBIA, PRIMER_TRIMESTRE_IVA_COLOMBIA,
-                              REZAGO_IVA_COLOMBIA, TOPE_IVA_COLOMBIA, terminos_heredados)
+from regla_fiscal_48 import (COEFICIENTES_ADOPTADOS_COLOMBIA, PISO_INVERSION_PUBLICA_COLOMBIA,
+                              PRIMER_TRIMESTRE_IVA_COLOMBIA, REZAGO_IVA_COLOMBIA,
+                              TOPE_IVA_COLOMBIA, terminos_heredados)
 
 
 def preparar_cierre():
@@ -91,6 +92,7 @@ def preparar_cierre():
         "insumos_regla_48": {
             "aplicacion_colombia": {
                 "agregado": agregado_colombia,
+                "coeficientes_adoptados": COEFICIENTES_ADOPTADOS_COLOMBIA.copy(),
                 "serie_balance_historico_pct_pib_trimestral": "balance_primario_pct_pib_trimestral",
                 "deficit_previo_referencia_gnc_sin_desestacionalizar_sobre_pib_t4": deficits_t4[agregado_colombia],
                 "instrumentos_de_ajuste": {

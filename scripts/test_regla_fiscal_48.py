@@ -7,7 +7,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "replication"))
 from regla_fiscal_48 import (PresupuestoPrimarioTrimestral, aplicar_ajuste_colombia,
-                              aplicar_inversion_luego_iva, deficit_objetivo)
+                              aplicar_inversion_luego_iva, deficit_objetivo, deficit_objetivo_colombia)
 from preparar_cierre_coffee_original import preparar_cierre
 from repartir_ajuste_2027 import equivalencia_deuda
 
@@ -49,6 +49,22 @@ class ReglaFiscalTest(unittest.TestCase):
         self.assertTrue(instrumentos["iva_sin_tope"])
         self.assertIsNone(instrumentos["tarifa_iva_efectiva_maxima"])
         self.assertIsNone(instrumentos["tarifa_iva_efectiva_heredada_de_2026t4"])
+
+    def test_persistencia_trimestral_adoptada_en_colombia(self):
+        insumos = preparar_cierre()["insumos_regla_48"]
+        adoptados = insumos["aplicacion_colombia"]["coeficientes_adoptados"]
+        self.assertEqual(adoptados["rho_D"], .20)
+        self.assertIsNone(insumos["coeficientes_de_los_autores"]["rho_D"])
+        calibracion = equivalencia_deuda(Decimal("60.2"), Decimal("0.575"))
+        self.assertEqual(calibracion["coeficientes_adoptados_colombia"], adoptados)
+        self.assertNotIn("rho_D", calibracion["coeficientes_pendientes_de_estimacion"])
+        # Con las demás brechas fijas, un punto adicional de déficit previo aporta 0,20 puntos a la meta.
+        estado = dict(deficit_tendencial=.007, pib_relativo=1.02, deuda_pib_previa_relativa=1.04,
+                      precio_petroleo_cop_previo_relativo=.99, rho_PIB=.1, rho_B=.05, rho_oil=.02)
+        base = deficit_objetivo_colombia(deficit_previo=.03, **estado)
+        self.assertAlmostEqual(base, deficit_objetivo(deficit_previo=.03, **(adoptados | estado)))
+        con_mas_deficit = deficit_objetivo_colombia(deficit_previo=.04, **estado)
+        self.assertAlmostEqual(100 * (con_mas_deficit - base), .20)
 
     def test_conversion_de_la_pendiente_legal_al_regresor_de_coffee(self):
         c = equivalencia_deuda(Decimal("60.2"), Decimal("0.575"))

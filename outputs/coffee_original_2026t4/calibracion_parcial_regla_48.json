@@ -7,8 +7,10 @@
   "cambio_deficit_primario_pp_pib_del_trimestre": -0.1,
   "deuda_referencia_coffee_fraccion_pib_anual": 0.575,
   "rho_B_equivalente_directo_condicional": 0.0575,
+  "coeficientes_adoptados_colombia": {
+    "rho_D": 0.2
+  },
   "coeficientes_pendientes_de_estimacion": [
-    "rho_D",
     "rho_PIB",
     "rho_oil"
   ],

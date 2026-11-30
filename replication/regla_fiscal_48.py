@@ -1,9 +1,11 @@
 """COFFEE equation (48) and the investment-then-VAT policy for Colombia."""
 from dataclasses import dataclass
+from functools import partial
 from math import isclose, isfinite
 from numbers import Integral
 
 
+COEFICIENTES_ADOPTADOS_COLOMBIA = {"rho_D": 0.20}  # Persistencia trimestral.
 PISO_INVERSION_PUBLICA_COLOMBIA = 0.0  # Fracción del PIB nominal del trimestre.
 PRIMER_TRIMESTRE_IVA_COLOMBIA = (2027, 1)
 REZAGO_IVA_COLOMBIA = 0
@@ -31,6 +33,9 @@ def deficit_objetivo(*, deficit_tendencial, deficit_previo, pib_relativo,
             - rho_PIB * (pib_relativo - 1)
             - rho_B * (deuda_pib_previa_relativa - 1)
             - rho_oil * (precio_petroleo_cop_previo_relativo - 1))
+
+
+deficit_objetivo_colombia = partial(deficit_objetivo, **COEFICIENTES_ADOPTADOS_COLOMBIA)
 
 
 @dataclass(frozen=True)

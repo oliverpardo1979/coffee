@@ -44,6 +44,9 @@
   "insumos_regla_48": {
     "aplicacion_colombia": {
       "agregado": "DP",
+      "coeficientes_adoptados": {
+        "rho_D": 0.2
+      },
       "serie_balance_historico_pct_pib_trimestral": "balance_primario_pct_pib_trimestral",
       "deficit_previo_referencia_gnc_sin_desestacionalizar_sobre_pib_t4": 0.08260912959012218,
       "instrumentos_de_ajuste": {
