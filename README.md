@@ -2,6 +2,8 @@
 
 El objetivo es reconstruir el modelo de Herrera-Rojas, López-Valenzuela, Ospina-Tejeiro y Bejarano (2025), verificar su calibración e intentar reproducir la Figura 5. La aplicación posterior compara ajuste fiscal ordenado y ajuste impuesto por financiamiento, sin imponer de antemano cuál tiene menor costo de consumo.
 
+Para el ejercicio desde 2026-T4, el punto de partida es la [inicialización del COFFEE original](outputs/coffee_original_2026t4/README.md). Contiene el cierre reconstruido, la ecuación fiscal publicada y las condiciones que todavía faltan para obtener una trayectoria con la calibración de los autores. Las gráficas del ejercicio con balance total constante se conservan como antecedente.
+
 Estado al 28 de noviembre de 2026: [entrega vigente](ENTREGA.md), [comparación de las dos historias](outputs/news2027/history_comparison.png) y [diagnóstico de historia común y noticia de 2027](review/news2027/quantitative-model-diagnostics-REPORT.md). Se corrigió la inversión y se verificaron dos historias estilizadas, sus continuaciones sin default y un juego de default para B. No se eligió una historia. La reconstrucción con déficits observados y la comparación completa de default no están logradas. Los [scripts, logs y códigos de salida](outputs/news2027/run_receipt.json) documentan también las fallas.
 
 ## Criterio de salida de esta corrida

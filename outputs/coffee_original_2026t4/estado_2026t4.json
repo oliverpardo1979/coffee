@@ -1,0 +1,82 @@
+{
+  "cierre": "2026-T4",
+  "corte_de_revision": "2026-11-30",
+  "primer_trimestre_a_resolver": "2027-T1",
+  "gnc_anual_proyeccion_carf_sin_ley": {
+    "balance_total_pct_pib_anual": -7.8,
+    "balance_primario_pct_pib_anual": -3.9,
+    "deuda_neta_cierre_pct_pib_anual": 60.2,
+    "supuesto_del_carf": "El cierre central de 2026 incorpora un recorte adicional antes de diciembre."
+  },
+  "gnc_trimestre_estimado_sin_desestacionalizar": {
+    "pib_nominal_t4_miles_de_millones_cop": 523637.71277115494,
+    "pib_nominal_2026_miles_de_millones_cop": 1992851.1169387149,
+    "balance_total_t4_miles_de_millones_cop": -61129.581490726094,
+    "balance_primario_t4_miles_de_millones_cop": -43257.25567258751,
+    "intereses_t4_miles_de_millones_cop": 17872.325818138583,
+    "balance_total_pct_pib_t4": -11.674021942999648,
+    "balance_primario_pct_pib_t4": -8.260912959012217,
+    "intereses_pct_pib_t4": 3.41310898398743
+  },
+  "actividad_precios_politica": {
+    "pib_real_sa_calendario_miles_de_millones_cop_de_2015": {
+      "2025-T1": 252551.314,
+      "2025-T2": 253029.412,
+      "2025-T3": 258279.906,
+      "2025-T4": 257212.291,
+      "2026-T1": 258421.725,
+      "2026-T2": 261591.235,
+      "2026-T3": 259546.211,
+      "2026-T4": 261935.21045999997
+    },
+    "pib_real_t4_variacion_trimestral_pct": 0.9204524507583578,
+    "pib_real_2026_crecimiento_anual_proyectado_pct": 2.0,
+    "ipc_general_diciembre_variacion_anual_proyectada_pct": 7.1,
+    "ipc_general_t4_factor_trimestral_estimado": 1.0128617363344052,
+    "tasa_politica_cierre_ea_pct_supuesto_octubre": 12.25,
+    "tasa_politica_cierre_factor_trimestral": 1.0293109369966174
+  },
+  "deuda_bruta_gnc_octubre_observada_billones_cop": {
+    "interna": 938.78,
+    "externa_convertida_a_cop": 261.459,
+    "total": 1200.239
+  },
+  "insumos_regla_48": {
+    "deficit_t4_sobre_pib_t4_positivo_si_faltante_referencia_gnc": {
+      "DT": 0.11674021942999648,
+      "DP": 0.08260912959012218
+    },
+    "referencias_estacionarias_del_articulo_redondeadas": {
+      "DT": 0.035,
+      "DP": 0.007,
+      "deuda_sobre_PIB_anual": 0.575
+    },
+    "terminos_afines_si_se_utilizan_referencias_GNC_sin_ajuste_estacional": {
+      "DT": {
+        "constante": 0.035,
+        "coeficiente_de_rho_D": 0.08174021942999647
+      },
+      "DP": {
+        "constante": 0.007,
+        "coeficiente_de_rho_D": 0.07560912959012217
+      }
+    },
+    "agregado_en_la_configuracion_general_de_los_autores": null,
+    "instrumento_en_la_configuracion_general_de_los_autores": null,
+    "coeficientes_de_los_autores": {
+      "rho_D": null,
+      "rho_PIB": null,
+      "rho_B": null,
+      "rho_oil": null
+    },
+    "deuda_interna_mas_externa_t4_sobre_pib_en_unidades_del_modelo": null,
+    "precio_petroleo_en_pesos_t4_relativo_a_su_referencia_del_modelo": null
+  },
+  "otros_estados_pendientes_de_medicion_en_unidades_del_modelo": [
+    "Capital privado y público de cierre",
+    "Posición externa privada y costo externo heredado",
+    "Inversión privada, trabajo e insumos importados rezagados",
+    "Salarios, precios relativos e inflaciones sectoriales rezagados",
+    "Registros petroleros para utilidades y rentas diferidas"
+  ]
+}

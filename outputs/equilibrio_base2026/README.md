@@ -1,4 +1,6 @@
-# COFFEE desde el cierre estimado de 2026
+# Ejercicio previo con balance total constante desde 2027-T1
+
+Estas gráficas corresponden a la especialización con inversión pública como instrumento y meta de balance fijada en −3,15 % del PIB cada trimestre. El ejercicio con la regla fiscal general publicada se documenta en [COFFEE original desde 2026-T4](../coffee_original_2026t4/README.md).
 
 Corte informativo del 29 de noviembre de 2026. Las gráficas muestran una trayectoria trimestral de previsión perfecta, sin innovaciones, con las 38 ecuaciones de coffee_dynamics y la calibración steady_state_g26_r31. El mismo cierre de 2026 admite al menos dos soluciones de las ecuaciones. Ambas dan inversión pública bruta negativa en el primer trimestre. La [prueba de factibilidad y sensibilidad](#resultado-y-prueba-de-factibilidad) precisa el alcance económico de las gráficas.
 

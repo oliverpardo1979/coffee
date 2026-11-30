@@ -1,4 +1,8 @@
-"""Baseline perfect foresight conditional on the estimated 2026Q4 history."""
+"""Historical experiment with fixed total balance and adjusting public investment.
+
+For the published general fiscal rule and the 2026Q4 conditioning data, see
+preparar_cierre_coffee_original.py.
+"""
 import csv
 import sys
 from pathlib import Path
