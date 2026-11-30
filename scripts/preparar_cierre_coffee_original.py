@@ -8,7 +8,7 @@ import numpy as np
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "replication"))
 from base2026_history import GDP_GROWTH_2026, POLICY_PCT_2026Q4, load_history
-from regla_fiscal_48 import terminos_heredados
+from regla_fiscal_48 import PISO_INVERSION_PUBLICA_COLOMBIA, terminos_heredados
 
 
 def preparar_cierre():
@@ -96,7 +96,8 @@ def preparar_cierre():
                     "orden": ["inversion_publica_aplazable", "tarifa_efectiva_iva"],
                     "faltante_que_persiste": "desvio_del_balance_primario_respecto_de_la_meta",
                     "criterio_para_proponer_el_alza": "mínima alza que cubriría el faltante previsto al entrar en vigor, hasta el tope",
-                    "inversion_programada_y_no_aplazable_sobre_pib_por_trimestre": None,
+                    "inversion_programada_sobre_pib_por_trimestre": None,
+                    "piso_inversion_publica_sobre_pib_trimestral": PISO_INVERSION_PUBLICA_COLOMBIA,
                     "tarifa_iva_efectiva_maxima": None,
                     "rezago_iva_trimestres": None,
                     "tarifas_iva_vigentes_o_ya_aprobadas_al_cierre": None,

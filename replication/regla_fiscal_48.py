@@ -4,6 +4,9 @@ from math import isclose, isfinite
 from numbers import Integral
 
 
+PISO_INVERSION_PUBLICA_COLOMBIA = 0.0  # Fracción del PIB nominal del trimestre.
+
+
 def terminos_heredados(deficit_tendencial, deficit_previo):
     """Intercept and loading on rho_D, in GDP shares, before the three gap terms."""
     return deficit_tendencial, deficit_previo - deficit_tendencial
@@ -39,6 +42,13 @@ class PresupuestoPrimarioTrimestral:
     inversion_programada: float
     inversion_no_aplazable: float
     base_iva: float
+
+    @classmethod
+    def para_colombia(cls, *, meta_deficit, deficit_programado_sin_recaudo_iva, inversion_programada, base_iva):
+        """Presupuesto del escenario colombiano, con piso cero para la inversión bruta."""
+        return cls(meta_deficit=meta_deficit, deficit_programado_sin_recaudo_iva=deficit_programado_sin_recaudo_iva,
+                   inversion_programada=inversion_programada, inversion_no_aplazable=PISO_INVERSION_PUBLICA_COLOMBIA,
+                   base_iva=base_iva)
 
     def __post_init__(self):
         if not all(isfinite(v) for v in (self.meta_deficit, self.deficit_programado_sin_recaudo_iva,

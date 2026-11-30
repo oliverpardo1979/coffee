@@ -40,6 +40,8 @@ class ReglaFiscalTest(unittest.TestCase):
                                -trimestre["balance_primario_pct_pib_t4"] / 100)
         instrumentos = colombia["instrumentos_de_ajuste"]
         self.assertEqual(instrumentos["orden"], ["inversion_publica_aplazable", "tarifa_efectiva_iva"])
+        self.assertEqual(instrumentos["piso_inversion_publica_sobre_pib_trimestral"], 0)
+        self.assertIsNone(instrumentos["inversion_programada_sobre_pib_por_trimestre"])
         self.assertIsNone(instrumentos["rezago_iva_trimestres"])
         self.assertIsNone(instrumentos["tarifa_iva_efectiva_maxima"])
 
@@ -108,12 +110,27 @@ class InstrumentosColombiaTest(unittest.TestCase):
             self.assertEqual(r["tarifa_iva_programada_para_t_mas_L"], .10)
 
     def test_piso_cero_y_recaudo_sobre_la_base_realizada(self):
-        actual = PresupuestoPrimarioTrimestral(.02, .084, .01, 0, .4)
+        actual = PresupuestoPrimarioTrimestral.para_colombia(
+            meta_deficit=.02, deficit_programado_sin_recaudo_iva=.084, inversion_programada=.01, base_iva=.4)
         r = aplicar_inversion_luego_iva(actual, self.con_faltante, tarifas_iva_ya_aprobadas=(.12,),
                                        rezago_iva_trimestres=1, tarifa_iva_maxima=.14)
         self.assertEqual(r["inversion_ejecutada_sobre_pib"], 0)
         self.assertAlmostEqual(r["recaudo_iva_sobre_pib"], .12 * .4)
         self.assertAlmostEqual(r["faltante_frente_a_meta"], .006)
+
+    def test_colombia_agota_la_inversion_programada_antes_de_subir_el_iva(self):
+        for programado, inversion_final, faltante, tarifa_futura in (
+                (.07, .03, 0, .10), (.085, .015, 0, .10), (.10, 0, 0, .10), (.106, 0, .006, .112)):
+            with self.subTest(deficit_sin_iva=programado):
+                presupuesto = PresupuestoPrimarioTrimestral.para_colombia(
+                    meta_deficit=.02, deficit_programado_sin_recaudo_iva=programado,
+                    inversion_programada=.03, base_iva=.5)
+                r = aplicar_inversion_luego_iva(presupuesto, presupuesto, tarifas_iva_ya_aprobadas=(.10,),
+                                                rezago_iva_trimestres=1, tarifa_iva_maxima=.14)
+                self.assertAlmostEqual(r["inversion_ejecutada_sobre_pib"], inversion_final)
+                self.assertAlmostEqual(r["faltante_frente_a_meta"], faltante)
+                self.assertAlmostEqual(r["tarifa_iva_vigente"], .10)
+                self.assertAlmostEqual(r["tarifa_iva_programada_para_t_mas_L"], tarifa_futura)
 
     def test_limites_y_calendario_consistentes(self):
         with self.assertRaises(ValueError):
