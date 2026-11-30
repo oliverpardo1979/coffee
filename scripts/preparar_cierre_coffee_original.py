@@ -92,6 +92,15 @@ def preparar_cierre():
                 "agregado": agregado_colombia,
                 "serie_balance_historico_pct_pib_trimestral": "balance_primario_pct_pib_trimestral",
                 "deficit_previo_referencia_gnc_sin_desestacionalizar_sobre_pib_t4": deficits_t4[agregado_colombia],
+                "instrumentos_de_ajuste": {
+                    "orden": ["inversion_publica_aplazable", "tarifa_efectiva_iva"],
+                    "faltante_que_persiste": "desvio_del_balance_primario_respecto_de_la_meta",
+                    "criterio_para_proponer_el_alza": "mínima alza que cubriría el faltante previsto al entrar en vigor, hasta el tope",
+                    "inversion_programada_y_no_aplazable_sobre_pib_por_trimestre": None,
+                    "tarifa_iva_efectiva_maxima": None,
+                    "rezago_iva_trimestres": None,
+                    "tarifas_iva_vigentes_o_ya_aprobadas_al_cierre": None,
+                },
             },
             "deficit_t4_sobre_pib_t4_positivo_si_faltante_referencia_gnc": deficits_t4,
             "referencias_estacionarias_del_articulo_redondeadas": {

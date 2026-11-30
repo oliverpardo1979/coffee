@@ -6,7 +6,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "replication"))
-from regla_fiscal_48 import deficit_objetivo
+from regla_fiscal_48 import PresupuestoPrimarioTrimestral, aplicar_inversion_luego_iva, deficit_objetivo
 from preparar_cierre_coffee_original import preparar_cierre
 from repartir_ajuste_2027 import equivalencia_deuda
 
@@ -38,6 +38,10 @@ class ReglaFiscalTest(unittest.TestCase):
         self.assertEqual(colombia["serie_balance_historico_pct_pib_trimestral"], "balance_primario_pct_pib_trimestral")
         self.assertAlmostEqual(colombia["deficit_previo_referencia_gnc_sin_desestacionalizar_sobre_pib_t4"],
                                -trimestre["balance_primario_pct_pib_t4"] / 100)
+        instrumentos = colombia["instrumentos_de_ajuste"]
+        self.assertEqual(instrumentos["orden"], ["inversion_publica_aplazable", "tarifa_efectiva_iva"])
+        self.assertIsNone(instrumentos["rezago_iva_trimestres"])
+        self.assertIsNone(instrumentos["tarifa_iva_efectiva_maxima"])
 
     def test_conversion_de_la_pendiente_legal_al_regresor_de_coffee(self):
         c = equivalencia_deuda(Decimal("60.2"), Decimal("0.575"))
@@ -52,6 +56,73 @@ class ReglaFiscalTest(unittest.TestCase):
         diferencia_pp = 100 * (con_mas_deuda - base)
         self.assertAlmostEqual(diferencia_pp, -0.10)
         self.assertAlmostEqual(diferencia_pp * c["peso_pib_de_cada_trimestre"], -0.025)
+
+
+class InstrumentosColombiaTest(unittest.TestCase):
+    # Presupuestos artificiales para comprobar el orden, el rezago y el tope.
+    def setUp(self):
+        self.con_faltante = PresupuestoPrimarioTrimestral(
+            meta_deficit=.02, deficit_programado_sin_recaudo_iva=.092,
+            inversion_programada=.03, inversion_no_aplazable=.02, base_iva=.5)
+
+    def test_sin_faltante_con_recorte_parcial_y_en_el_piso(self):
+        for programado, recorte in ((.06, 0), (.075, .005), (.08, .01)):
+            with self.subTest(deficit_sin_iva=programado):
+                actual = PresupuestoPrimarioTrimestral(.02, programado, .03, .02, .5)
+                r = aplicar_inversion_luego_iva(actual, self.con_faltante, tarifas_iva_ya_aprobadas=(.10,),
+                                               rezago_iva_trimestres=1, tarifa_iva_maxima=.14)
+                self.assertAlmostEqual(r["recorte_inversion_sobre_pib"], recorte)
+                self.assertEqual(r["faltante_frente_a_meta"], 0)
+                self.assertEqual(r["tarifa_iva_programada_para_t_mas_L"], .10)
+
+    def test_iva_con_dos_trimestres_de_rezago_sin_duplicar_la_subida(self):
+        calendario = (.10, .10)
+        for tarifa, faltante in ((.10, .012), (.10, .012), (.124, 0)):
+            r = aplicar_inversion_luego_iva(self.con_faltante, self.con_faltante,
+                                           tarifas_iva_ya_aprobadas=calendario, rezago_iva_trimestres=2,
+                                           tarifa_iva_maxima=.14)
+            self.assertAlmostEqual(r["tarifa_iva_vigente"], tarifa)
+            self.assertAlmostEqual(r["recaudo_iva_sobre_pib"], tarifa * .5)
+            self.assertAlmostEqual(r["inversion_ejecutada_sobre_pib"], .02)
+            self.assertAlmostEqual(r["deficit_primario_efectivo"], .02 + faltante)
+            self.assertAlmostEqual(r["faltante_frente_a_meta"], faltante)
+            self.assertAlmostEqual(r["tarifa_iva_programada_para_t_mas_L"], .124)
+            calendario = r["tarifas_iva_para_siguiente_trimestre"]
+
+    def test_tope_de_iva_y_desvio_efectivo(self):
+        calendario = (.10,)
+        for faltante in (.012, .007):
+            r = aplicar_inversion_luego_iva(self.con_faltante, self.con_faltante,
+                                           tarifas_iva_ya_aprobadas=calendario, rezago_iva_trimestres=1,
+                                           tarifa_iva_maxima=.11)
+            self.assertAlmostEqual(r["faltante_frente_a_meta"], faltante)
+            self.assertEqual(r["tarifa_iva_programada_para_t_mas_L"], .11)
+            calendario = r["tarifas_iva_para_siguiente_trimestre"]
+
+    def test_faltante_transitorio_o_sin_base_gravable_prevista(self):
+        for previsto in (PresupuestoPrimarioTrimestral(.02, .06, .03, .02, .5),
+                         PresupuestoPrimarioTrimestral(.02, .09, .03, .02, 0)):
+            r = aplicar_inversion_luego_iva(self.con_faltante, previsto, tarifas_iva_ya_aprobadas=(.10,),
+                                           rezago_iva_trimestres=1, tarifa_iva_maxima=.14)
+            self.assertAlmostEqual(r["faltante_frente_a_meta"], .012)
+            self.assertEqual(r["tarifa_iva_programada_para_t_mas_L"], .10)
+
+    def test_piso_cero_y_recaudo_sobre_la_base_realizada(self):
+        actual = PresupuestoPrimarioTrimestral(.02, .084, .01, 0, .4)
+        r = aplicar_inversion_luego_iva(actual, self.con_faltante, tarifas_iva_ya_aprobadas=(.12,),
+                                       rezago_iva_trimestres=1, tarifa_iva_maxima=.14)
+        self.assertEqual(r["inversion_ejecutada_sobre_pib"], 0)
+        self.assertAlmostEqual(r["recaudo_iva_sobre_pib"], .12 * .4)
+        self.assertAlmostEqual(r["faltante_frente_a_meta"], .006)
+
+    def test_limites_y_calendario_consistentes(self):
+        with self.assertRaises(ValueError):
+            PresupuestoPrimarioTrimestral(.02, .09, .03, .04, .5)
+        for tarifas, rezago in (((), 0), ((.10,), 2), ((.16,), 1)):
+            with self.subTest(tarifas=tarifas, rezago=rezago), self.assertRaises(ValueError):
+                aplicar_inversion_luego_iva(self.con_faltante, self.con_faltante,
+                                            tarifas_iva_ya_aprobadas=tarifas, rezago_iva_trimestres=rezago,
+                                            tarifa_iva_maxima=.14)
 
 
 if __name__ == "__main__":
