@@ -47,6 +47,7 @@ def preparar_cierre():
     periodos = [f"{int(r['year'])}-T{int(r['quarter'])}" for r in historial] + ["2026-T4"]
     historia_real = {p: float(y) for p, y in zip(periodos, pib_real, strict=True)}
     deficits_t4 = {"DT": -total_t4 / pib_t4, "DP": -primario_t4 / pib_t4}
+    agregado_colombia = "DP"
     deficits_tendenciales = {"DT": .035, "DP": .007}  # Rounded paper values, section 3.
     terminos = {}
     for agregado in deficits_t4:
@@ -87,6 +88,11 @@ def preparar_cierre():
             "total": carf["deuda_bruta_octubre"],
         },
         "insumos_regla_48": {
+            "aplicacion_colombia": {
+                "agregado": agregado_colombia,
+                "serie_balance_historico_pct_pib_trimestral": "balance_primario_pct_pib_trimestral",
+                "deficit_previo_referencia_gnc_sin_desestacionalizar_sobre_pib_t4": deficits_t4[agregado_colombia],
+            },
             "deficit_t4_sobre_pib_t4_positivo_si_faltante_referencia_gnc": deficits_t4,
             "referencias_estacionarias_del_articulo_redondeadas": {
                 **deficits_tendenciales, "deuda_sobre_PIB_anual": .575,

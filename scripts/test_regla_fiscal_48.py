@@ -30,6 +30,15 @@ class ReglaFiscalTest(unittest.TestCase):
                 termino = terminos[agregado]
                 self.assertAlmostEqual(termino["constante"] + termino["coeficiente_de_rho_D"], deficit_trimestral)
 
+    def test_agregado_elegido_para_colombia(self):
+        cierre = preparar_cierre()
+        colombia = cierre["insumos_regla_48"]["aplicacion_colombia"]
+        trimestre = cierre["gnc_trimestre_estimado_sin_desestacionalizar"]
+        self.assertEqual(colombia["agregado"], "DP")
+        self.assertEqual(colombia["serie_balance_historico_pct_pib_trimestral"], "balance_primario_pct_pib_trimestral")
+        self.assertAlmostEqual(colombia["deficit_previo_referencia_gnc_sin_desestacionalizar_sobre_pib_t4"],
+                               -trimestre["balance_primario_pct_pib_t4"] / 100)
+
     def test_conversion_de_la_pendiente_legal_al_regresor_de_coffee(self):
         c = equivalencia_deuda(Decimal("60.2"), Decimal("0.575"))
         self.assertAlmostEqual(c["aporte_trimestral_pp_pib_anual"] * 4, 0.10)

@@ -42,6 +42,11 @@
     "total": 1200.239
   },
   "insumos_regla_48": {
+    "aplicacion_colombia": {
+      "agregado": "DP",
+      "serie_balance_historico_pct_pib_trimestral": "balance_primario_pct_pib_trimestral",
+      "deficit_previo_referencia_gnc_sin_desestacionalizar_sobre_pib_t4": 0.08260912959012218
+    },
     "deficit_t4_sobre_pib_t4_positivo_si_faltante_referencia_gnc": {
       "DT": 0.11674021942999648,
       "DP": 0.08260912959012218
