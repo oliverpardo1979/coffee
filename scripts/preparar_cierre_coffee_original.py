@@ -62,6 +62,12 @@ def preparar_cierre():
         "cierre": "2026-T4",
         "corte_de_revision": "2026-11-30",
         "primer_trimestre_a_resolver": "2027-T1",
+        "escenario_base_desde_2027t1": {
+            "pago_integro_de_la_deuda": True,
+            "innovaciones_exogenas_nuevas": 0.0,
+            "prima_de_riesgo_ecuacion": 53,
+            "prima_de_riesgo_incluye_deuda_publica_interna": True,
+        },
         "gnc_anual_proyeccion_carf_sin_ley": {
             "balance_total_pct_pib_anual": total_anual * 100,
             "balance_primario_pct_pib_anual": primario_anual * 100,

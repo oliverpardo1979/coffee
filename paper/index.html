@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="es-CO">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Una aplicación trimestral de COFFEE al ajuste fiscal colombiano a partir del cierre estimado de 2026.">
+  <title>Ajuste fiscal en Colombia con el modelo COFFEE</title>
+  <style>
+    :root { color-scheme: light; color: #252120; background: #fcfbf8; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font: 1.125rem/1.65 Georgia, "Times New Roman", serif; }
+    main { width: min(100% - 2.5rem, 44rem); margin: 2.3rem auto 5rem; }
+    header { margin: 2.4rem 0 2.1rem; padding-bottom: 1.5rem; border-bottom: 1px solid #cdc6be; }
+    h1, h2 { line-height: 1.16; font-weight: 500; text-wrap: balance; }
+    h1 { font-size: clamp(2rem, 5vw, 3rem); margin: 0 0 .7rem; }
+    h2 { font-size: 1.65rem; margin: 2.3rem 0 .75rem; }
+    p { margin: .65rem 0; }
+    a { color: #752737; text-underline-offset: .16em; }
+    a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+    .meta, .back, .sources, table { font: .94rem/1.5 Arial, Helvetica, sans-serif; }
+    .meta, .sources { color: #57514d; }
+    .sources a + a { margin-left: .8em; }
+    .eq { margin: 1rem 0; padding: .5rem 1rem; border-left: 2px solid #b0a69b; font-size: 1.05rem; }
+    table { width: 100%; border-collapse: collapse; margin: 1rem 0 .4rem; }
+    caption { text-align: left; font-weight: 600; padding-bottom: .45rem; }
+    th, td { text-align: left; padding: .45rem .25rem; border-bottom: 1px solid #dad4cb; vertical-align: top; }
+    th:last-child, td:last-child { text-align: right; font-variant-numeric: tabular-nums; }
+    th { font-weight: 600; }
+    sub, sup { line-height: 0; }
+    @media (max-width: 32rem) { body { font-size: 1.05rem; } main { margin-top: 1.25rem; } }
+    @media print {
+      :root { color: black; background: white; } main { width: auto; margin: 0; }
+      body { font-size: 11pt; } .back { display: none; } a { color: inherit; }
+      h1, h2, caption { break-after: avoid; } tr, .eq { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+<main>
+  <a class="back" href="https://oliverpardoeconomia.com/investigacion">Volver a Investigación</a>
+  <article>
+    <header>
+      <h1>Ajuste fiscal en Colombia con el modelo COFFEE</h1>
+      <p class="meta">Documento de trabajo en preparación · <time datetime="2026-11-30">30 de noviembre de 2026</time></p>
+    </header>
+    <section id="introduccion">
+      <h2>Introducción</h2>
+      <p>¿Cómo se ajustan la actividad económica y las finanzas públicas cuando Colombia inicia 2027 con deuda y déficit elevados? Estudiamos esta pregunta con una aplicación trimestral de COFFEE al Gobierno Nacional Central (GNC). La economía parte del cierre estimado de 2026-T4. A partir de 2027-T1 el Gobierno atiende íntegramente su deuda y las variables externas siguen sus sendas de referencia sin nuevas perturbaciones. La trayectoria recoge así la respuesta a los desequilibrios heredados.</p>
+    </section>
+    <section id="literatura">
+      <h2>Revisión de literatura</h2>
+      <p>González, Mahadeva, Prada y Rodríguez (2011) desarrollan PATACON para estudiar la transmisión monetaria en Colombia. Rincón, Rodríguez, Toro y Téllez (2014) incorporan en FISCO hogares con distinto acceso financiero, impuestos distorsionantes, inversión pública y renta petrolera. Herrera-Rojas, López-Valenzuela, Ospina-Tejeiro y Bejarano (2025) comparten estos rasgos en COFFEE y citan expresamente a FISCO al formular el costo cuadrático de ajustar los precios de los productores domésticos.</p>
+      <p>La comparación importa para el financiamiento del Gobierno. En FISCO, la prima de riesgo responde a la deuda externa pública y privada, valorada en moneda nacional y medida frente al producto (ecuaciones 4.45 y 4.46). La especificación principal de COFFEE añade la deuda pública interna. Los autores de COFFEE estudian cómo responde la actividad a un encarecimiento del financiamiento externo. Aquí interesa la transición desde la posición fiscal colombiana estimada al cierre de 2026.</p>
+      <p class="sources"><a href="https://investiga.banrep.gov.co/es/content/policy-analysis-tool-applied-colombian-needs-patacon-model-description">González et al. (2011)</a> <a href="https://www.banrep.gov.co/sites/default/files/publicaciones/archivos/be_855.pdf">Rincón et al. (2014)</a> <a href="https://repositorio.banrep.gov.co/server/api/core/bitstreams/55a2ff84-61be-4a3e-ad3d-7421b7dff87c/content#page=12">Herrera-Rojas et al. (2025, p. 11)</a></p>
+    </section>
+    <section id="modelo">
+      <h2>El modelo</h2>
+      <p>COFFEE describe una economía pequeña y abierta, con tipo de cambio flexible. Los hogares con acceso al crédito eligen consumo, trabajo y tenencias de bonos internos y externos para maximizar su utilidad intertemporal. Los hogares sin acceso al mercado financiero eligen consumo y trabajo sujetos a su ingreso corriente, incluidas transferencias y remesas. Las agencias laborales ofrecen variedades diferenciadas de trabajo. Las firmas domésticas combinan capital privado, trabajo e insumos importados. El capital público heredado eleva su productividad.</p>
+      <p>Los productores de variedades domésticas eligen insumos y precios para maximizar el valor descontado de sus beneficios después de impuestos. Bajo competencia monopolística, el precio óptimo incorpora un margen. En el equilibrio simétrico, cuando los costos de ajuste de precios y sus efectos marginales se anulan, el precio del productor satisface <i>P</i><sup>d</sup> = [<i>θ</i><sub>d</sub> / (<i>θ</i><sub>d</sub> − 1)] <i>CM</i>, donde <i>θ</i><sub>d</sub> &gt; 1 es la elasticidad de sustitución entre variedades y <i>CM</i> el costo marginal nominal. Durante la transición, cambiar el precio hoy altera también el costo de ajustarlo mañana. La ecuación 23 recoge ambos efectos. Los importadores de bienes diferenciados enfrentan una condición análoga.</p>
+      <p>El Banco de la República fija la tasa de política según la tasa anterior, la inflación esperada y el crecimiento del producto. El Gobierno recauda impuestos, recibe ingresos petroleros y financia el gasto y el servicio de deuda con ingresos y emisiones. Para Colombia se eligió el balance primario como objetivo. La ecuación 48 del artículo puede escribirse en términos de la meta de déficit primario, positiva cuando hay faltante, como</p>
+      <p class="eq"><i>d</i><sup>meta</sup><sub>t</sub> = (1 − ρ<sub>D</sub>) <i>d̄</i> + ρ<sub>D</sub> <i>d</i><sub>t−1</sub> − ρ<sub>PIB</sub> <i>x</i><sub>t</sub> − ρ<sub>B</sub> <i>b̃</i><sub>t−1</sub> − ρ<sub>oil</sub> <i>p̃</i><sub>t−1</sub>.</p>
+      <p>Los déficits se expresan como fracción del PIB del trimestre. <i>d̄</i> es el déficit de referencia y <i>d</i><sub>t−1</sub> el déficit efectivo heredado. Las tres brechas son desviaciones relativas del PIB corriente, de la razón deuda pública total/PIB y del precio del petróleo en pesos respecto de sus referencias. En la aplicación colombiana se ajusta primero la inversión pública programada, hasta un piso de cero. Si persiste un faltante, la tarifa efectiva del IVA puede subir ese mismo trimestre, sin tope. Este orden de instrumentos es una elección de la aplicación.</p>
+      <p>La deuda pública se valora en pesos como <i>B</i><sup>T</sup><sub>t</sub> = <i>B</i><sup>d</sup><sub>t</sub> + <i>S</i><sub>t</sub><i>B</i><sup>g,f</sup><sub>t</sub>, donde <i>S</i><sub>t</sub> es la tasa de cambio en pesos por unidad de moneda extranjera. El costo del financiamiento externo incorpora la tasa internacional y una prima de riesgo. Para esta aplicación se adopta la ecuación 53 principal. La prima responde a la deuda pública interna y a la posición deudora externa neta del Gobierno y del sector privado, ambas en relación con el PIB y respecto de sus referencias.</p>
+      <p><strong>Definición de equilibrio.</strong> Dados los estados al cierre de 2026-T4, los parámetros, los procesos exógenos y la información de los agentes, un equilibrio es una secuencia de asignaciones, precios, impuestos, tasas de interés y posiciones financieras desde 2027-T1 tal que, en cada trimestre, los hogares, las empresas y las agencias laborales resuelven sus problemas de optimización a los precios de equilibrio. Se cumplen simultáneamente las restricciones presupuestarias, las leyes de acumulación de capital y deuda y las reglas fiscal y monetaria. La oferta iguala a la demanda en los mercados de bienes, trabajo, capital y bonos internos, y las transacciones con el exterior satisfacen la balanza de pagos. Las expectativas son coherentes con la trayectoria. Para seleccionar la solución se exigen las condiciones de solvencia y transversalidad correspondientes.</p>
+      <p class="sources"><a href="https://repositorio.banrep.gov.co/server/api/core/bitstreams/55a2ff84-61be-4a3e-ad3d-7421b7dff87c/content#page=7">COFFEE, sección 2 y apéndice 6.1</a></p>
+    </section>
+    <section id="calibracion">
+      <h2>Calibración</h2>
+      <p>El cierre combina la proyección anual del Comité Autónomo de la Regla Fiscal (CARF) en ausencia de la ley de rescate con la ejecución fiscal conocida al 30 de noviembre. El escenario del CARF ya incorpora un recorte adicional de gasto antes del cierre de 2026.</p>
+      <table>
+        <caption>Referencias fiscales para 2026</caption>
+        <thead><tr><th scope="col">Variable del GNC</th><th scope="col">Período y denominador</th><th scope="col">Proyección</th></tr></thead>
+        <tbody>
+          <tr><td>Balance primario</td><td>Flujo anual / PIB anual</td><td>−3,9 %</td></tr>
+          <tr><td>Balance total</td><td>Flujo anual / PIB anual</td><td>−7,8 %</td></tr>
+          <tr><td>Deuda neta</td><td>Saldo de diciembre / PIB anual</td><td>60,2 %</td></tr>
+        </tbody>
+      </table>
+      <p class="sources"><a href="https://www.carf.gov.co/documents/d/guest/pronunciamiento-ley-de-rescate-economico#page=22">CARF, noviembre de 2026</a></p>
+      <p>La persistencia trimestral del déficit se fijó en 0,20 y la elasticidad del recaudo tributario no petrolero a su base de PIB en 1. La respuesta de la meta al PIB tiene una referencia local de 0,1288 con los giros del SGP y los demás gastos fijos. La respuesta directa a deuda, 0,0575, supone que el piso de la regla es vinculante y que se concilian la deuda neta del GNC y la deuda del modelo. La respuesta de la meta al precio del petróleo sigue por estimar.</p>
+      <p>En el estacionario publicado se usaron crecimiento de 3,3 % y tasa real de 2 % en el cálculo de deuda. La calibración colombiana previa documentó 2,6 % y 3,1 % anuales, respectivamente. Su uso en la transición requiere unificar el descuento trimestral, las convenciones de tendencia y las referencias de PIB y petróleo. También deben completarse la inversión pública programada, el IVA efectivo inicial y los stocks y rezagos de 2026-T4.</p>
+      <p class="sources"><a href="https://github.com/oliverpardo1979/coffee/blob/main/outputs/coffee_original_2026t4/registro_decisiones.md">Registro de decisiones, datos y fuentes</a></p>
+    </section>
+    <section id="resultados">
+      <h2>Resultados</h2>
+      <p>Al restar la ejecución a septiembre del balance primario anual proyectado se obtiene un saldo de −43,26 billones de pesos para octubre–diciembre de 2026. Con un PIB nominal estimado de 523,64 billones en esos mismos tres meses, el balance primario es −8,26 % del PIB trimestral y el total, −11,67 %. Son estimaciones de cierre que conservan la estacionalidad de la ejecución.</p>
+      <p>La trayectoria de equilibrio desde 2027-T1 sigue pendiente. Su cálculo requiere introducir los estados iniciales en unidades del modelo, resolver simultáneamente las condiciones anteriores y verificar sus residuos, la factibilidad de los instrumentos fiscales y la estabilidad de la solución al extender el horizonte.</p>
+      <p class="sources"><a href="https://github.com/oliverpardo1979/coffee/blob/main/outputs/coffee_original_2026t4/README.md">Cálculo del cierre trimestral</a></p>
+    </section>
+    <section id="conclusiones">
+      <h2>Conclusiones</h2>
+      <p>El cierre proyectado concentra una parte importante del déficit anual en el cuarto trimestre. Distinguir la estacionalidad habitual del deterioro fiscal persistente es decisivo para evaluar el esfuerzo que hereda 2027. Una vez resuelto el equilibrio podrá medirse cuánto de ese esfuerzo absorbe la inversión pública y en qué momento el recurso al IVA afecta el consumo privado.</p>
+    </section>
+  </article>
+</main>
+</body>
+</html>

@@ -2,6 +2,12 @@
   "cierre": "2026-T4",
   "corte_de_revision": "2026-11-30",
   "primer_trimestre_a_resolver": "2027-T1",
+  "escenario_base_desde_2027t1": {
+    "pago_integro_de_la_deuda": true,
+    "innovaciones_exogenas_nuevas": 0.0,
+    "prima_de_riesgo_ecuacion": 53,
+    "prima_de_riesgo_incluye_deuda_publica_interna": true
+  },
   "gnc_anual_proyeccion_carf_sin_ley": {
     "balance_total_pct_pib_anual": -7.8,
     "balance_primario_pct_pib_anual": -3.9,
