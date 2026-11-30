@@ -134,7 +134,8 @@ def preparar_cierre(*, guardar_estimaciones=False):
         },
         "otros_estados_pendientes_de_medicion_en_unidades_del_modelo": [
             "Capital privado y público de cierre",
-            "Escalas reales de las posiciones externas y referencias de largo plazo de la prima",
+            "PIB de los cuatro trimestres de 2026, IPC relativo, tipo de cambio real y posiciones de bonos en las unidades del modelo",
+            "Componente de la prima de riesgo heredado, deducible con las referencias de la ecuación 53",
             "Inversión privada, trabajo e insumos importados rezagados",
             "Salarios, precios relativos e inflaciones sectoriales rezagados",
             "Registros petroleros para utilidades y rentas diferidas",
@@ -175,13 +176,20 @@ def preparar_cierre(*, guardar_estimaciones=False):
     cierre["posicion_y_costo_externos_estimados_2026t4"] = {
         "cobertura_bf": externa["cobertura"],
         "decisiones": externa["decisiones"],
-        "lectura": "Calibración provisional de las condiciones iniciales, con información hasta el 30 de noviembre.",
+        "lectura": "Saldos estimados con información al 30 de noviembre. La cobertura y la tasa de pago se adoptaron para la primera corrida.",
         "neto_privado_aproximado_millones_usd": externa["diciembre_estimado"]["neto"],
         "unidades_modelo": externa["unidades_modelo"],
         "tasa_externa_pct_anual_simple": externa["costo_externo"]["tasa_externa_pct_anual_simple"],
+        "interes_adoptado_pago_2027t1_pct": externa["costo_externo"]["interes_pct_2027t1"],
         "rf_bruto_trimestral_heredado_para_pagos_2027t1": externa["costo_externo"]["factor_rf_heredado"],
         "r_estrella_bruto_trimestral_cierre": externa["costo_externo"]["factor_r_estrella_trimestral"],
         "archivo": "estimacion_posicion_externa.json",
+    }
+    cierre["estado_inicial_parcial"] = {
+        "deficit_primario": aplicacion["deficit_primario_heredado_ec48_sobre_pib_t4"],
+        "tau_vat": instrumentos["tarifa_iva_efectiva_heredada_de_2026t4"],
+        "R": tasa_t4,
+        "Rf": externa["costo_externo"]["factor_rf_heredado"],
     }
     if guardar_estimaciones:
         carpeta = data / "coffee_original_2026t4"

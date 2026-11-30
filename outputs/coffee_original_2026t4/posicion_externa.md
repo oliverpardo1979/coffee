@@ -4,7 +4,7 @@ Con información disponible el 30 de noviembre de 2026, estimamos para diciembre
 
 ## Posición externa
 
-Para representar el bono, se acordó incluir títulos de deuda, préstamos a terceros y moneda y depósitos. El tratamiento por propiedad se documenta más abajo. [Registro de decisiones](registro_decisiones.md)
+La primera corrida incluye a las sociedades públicas financieras y no financieras en los activos y pasivos de los sectores S122 y S1Z. Los instrumentos acordados son títulos de deuda, préstamos a terceros, moneda y depósitos. El gobierno general y el banco central quedan fuera de este agregado. [Registro de decisiones](registro_decisiones.md)
 
 En el artículo, el bono agregado de los hogares es $B^f_t=(1-f)B^{o,f}_t$. Una posición positiva representa un activo frente al exterior. La ecuación 53 incorpora la razón $S_t(B^{g,f}_t-B^f_t)/(\mathrm{PIB}_t)$ y la deuda pública interna respecto de sus referencias. La estimación ya agrega el sector residente. La deuda pública y las reservas del banco central se identifican por separado desde la selección de sectores. [COFFEE, mercado externo](https://repositorio.banrep.gov.co/server/api/core/bitstreams/55a2ff84-61be-4a3e-ad3d-7421b7dff87c/content#page=19) · [Agregación de hogares](https://repositorio.banrep.gov.co/server/api/core/bitstreams/55a2ff84-61be-4a3e-ad3d-7421b7dff87c/content#page=29)
 
@@ -29,13 +29,13 @@ Con la TRM de cierre supuesta de 3.498,46 pesos por dólar, el saldo central equ
 
 ## Costo del financiamiento
 
-Proponemos interpretar el bono como un contrato a un trimestre. Por cada USD 100 que se reciben el 31 de diciembre de 2026, se devuelven aproximadamente USD 101,54 el 31 de marzo de 2027. Esta convención está pendiente de confirmación. Estimar el pago de intereses de la cartera que Colombia contrató en años anteriores requiere sus cupones, saldos y fechas de pago.
+Para el pago de 2027-T1 se adoptó **1,54 % trimestral**, con factor bruto **1,0154**. Por cada USD 100 de principal del bono del modelo al 31 de diciembre se pagan USD 101,54 el 31 de marzo. La tasa de los contratos nuevos se determina dentro del equilibrio de 2027-T1.
 
 COFFEE tiene un bono externo de un trimestre. Hogares y Gobierno afrontan la misma tasa nominal. El contrato de 2026-T4 remunera el saldo heredado en 2027-T1. El nuevo contrato emitido en 2027-T1 se valora dentro del equilibrio de ese trimestre. [COFFEE, ecuaciones 45, 52 y 53](https://repositorio.banrep.gov.co/server/api/core/bitstreams/55a2ff84-61be-4a3e-ad3d-7421b7dff87c/content#page=19)
 
 El 27 de noviembre los bonos soberanos colombianos en USD con vencimiento el 15 de febrero y el 25 de abril rendían 6,40 % y 5,42 %. Sus márgenes eran 209 y 104 puntos básicos y sus plazos residuales, 80 y 149 días. Para un contrato a 90 días, una interpolación lineal da 193,78 puntos básicos. Al sumar ese margen al rendimiento de inversión de la letra estadounidense a trece semanas del 30 de noviembre (4,31 %), se obtiene 6,2478 % anual simple. Mantenemos la curva a plazo constante hasta el 31 de diciembre. Se trata de una aproximación al costo marginal común en USD. El bono de febrero tenía solo USD 74 millones vigentes frente a USD 910 millones del bono de abril, de modo que la interpolación es sensible a su cotización. [Hacienda, bonos globales del 27 de noviembre](https://www.irc.gov.co/documents/d/guest/informe-diario-27-de-noviembre-2026?download=true) · [Tesoro de Estados Unidos](https://home.treasury.gov/resource-center/data-chart-center/interest-rates/pages/xml?data=daily_treasury_bill_rates&field_tdr_date_value=2026)
 
-Con 90 días entre el 31 de diciembre y el 31 de marzo y una base de 365 días, $R^f=1+0,06247826(90/365)=1,01540560$. El factor libre de riesgo es $R^*=1,01062740$. La prima multiplicativa neta compatible con la ecuación 52 es $R^f/R^*-1=0,4728\%$ por trimestre. [Convención de la letra](https://treasurydirect.fiscal.treasury.gov/forms/sec009.pdf#page=6) · [Cotizaciones transcritas](fuentes_20261130/cotizaciones_externas.json)
+Con 90 días entre el 31 de diciembre y el 31 de marzo y una base de 365 días, las cotizaciones implican un interés de 1,54055986 % en el trimestre. El estado inicial usa la cifra acordada a dos decimales. Con el factor libre de riesgo $R^*=1,01062740$, la prima multiplicativa neta implícita en el pago adoptado es $1,0154/R^*-1=0,47224\%$ por trimestre. [Convención de la letra](https://treasurydirect.fiscal.treasury.gov/forms/sec009.pdf#page=6) · [Cotizaciones transcritas](fuentes_20261130/cotizaciones_externas.json)
 
 | Referencia de contraste | Tasa anual | Qué mide |
 |---|---:|---|

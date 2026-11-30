@@ -9,6 +9,7 @@ from estimar_deuda_gnc_2026t4 import CARPETA, FUENTES, cuadrar, leer_json
 INSTRUMENTOS = ("titulos", "prestamos", "depositos")
 SECTORES = ("S122", "S1Z")
 CELDAS = tuple(f"{i}_{s}" for i in INSTRUMENTOS for s in SECTORES)
+INTERES_PAGO_2027T1_PCT = 1.54
 
 
 def leer_panel(nombre):
@@ -80,7 +81,8 @@ def costo_externo():
     libre = obs["letra_13_semanas"]["rendimiento_inversion_pct"]
     tasa = libre + margen / 100
     r_estrella = 1 + libre / 100 * dias / 365
-    rf = 1 + tasa / 100 * dias / 365
+    interes_de_mercado_pct = tasa * dias / 365
+    rf = 1 + INTERES_PAGO_2027T1_PCT / 100
     prima = rf / r_estrella - 1
     cuadrar(r_estrella * (1 + prima), rf)
     bancos = obs["bancos"]
@@ -91,7 +93,9 @@ def costo_externo():
     saldo_medio = mean((a + b) / 2 for a, b in zip(saldos, saldos[1:]))
     return {"dias_2027t1": dias, "plazos_observados_dias": plazos, "peso_bono_abril": peso,
             "tasa_libre_pct_anual_simple": libre, "margen_soberano_90d_pb_anuales": margen,
-            "tasa_externa_pct_anual_simple": tasa, "interes_pct_2027t1": 100 * (rf - 1),
+            "tasa_externa_pct_anual_simple": tasa,
+            "interes_trimestral_de_mercado_sin_redondear_pct": interes_de_mercado_pct,
+            "interes_pct_2027t1": INTERES_PAGO_2027T1_PCT,
             "factor_r_estrella_trimestral": r_estrella, "factor_rf_heredado": rf,
             "prima_neta_multiplicativa_trimestral": prima,
             "alternativas": {"rendimiento_directo_interpolado_pct_cotizacion": corto["rendimiento_pct"] * (1 - peso) + largo["rendimiento_pct"] * peso,
@@ -129,8 +133,9 @@ def estimar(gnc):
             "unidad_saldos": "millones de USD equivalentes", "convencion": "Activos menos pasivos, positivo si acreedor",
             "cobertura": "Títulos, préstamos ajenos a inversión directa y depósitos de S122 + S1Z (incluidas empresas públicas).",
             "decisiones": {"instrumentos_acordados": ["titulos_de_deuda", "prestamos_a_terceros", "moneda_y_depositos"],
-                "propiedad": "Aproximación institucional. El control privado de los activos queda por identificar.",
-                "tasa": "Se propone el costo de contratar el bono por un trimestre. Pendiente de confirmación."},
+                "incluir_empresas_publicas_primera_corrida": True,
+                "propiedad": "La primera corrida incluye las sociedades públicas financieras y no financieras de S122 y S1Z en ambos lados del balance. El gobierno general y el banco central se contabilizan fuera de este agregado.",
+                "tasa": "El pago del bono heredado usa la tasa trimestral acordada para 2027-T1. La tasa de los contratos nuevos se determina por las ecuaciones 52 y 53."},
             "pii_junio": saldo(nivel(junio, "a"), nivel(junio, "p")),
             "diciembre_estimado": base, "diciembre_por_instrumento": desglose,
             "comparacion_historica": validar_puente(pii, deuda),

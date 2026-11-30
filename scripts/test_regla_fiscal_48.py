@@ -59,13 +59,19 @@ class ReglaFiscalTest(unittest.TestCase):
                                saldos["bruta_total"] / deuda["razones_para_coffee"]["pib_trimestral_antes_de_impuesto_selectivo_billones_cop"])
 
     def test_posicion_externa_y_tasa_heredada_tienen_signo_y_plazo_del_modelo(self):
-        cierre = preparar_cierre()["posicion_y_costo_externos_estimados_2026t4"]
-        unidades = cierre["unidades_modelo"]
-        self.assertAlmostEqual(cierre["neto_privado_aproximado_millones_usd"], -8674.000526, places=5)
+        cierre = preparar_cierre()
+        externa = cierre["posicion_y_costo_externos_estimados_2026t4"]
+        unidades = externa["unidades_modelo"]
+        self.assertTrue(externa["decisiones"]["incluir_empresas_publicas_primera_corrida"])
+        self.assertAlmostEqual(externa["neto_privado_aproximado_millones_usd"], -8674.000526, places=5)
         self.assertAlmostEqual(unidades["z_bgf_menos_bf_sobre_y"],
                                unidades["z_bgf_sobre_y"] - unidades["z_bf_sobre_y"])
-        self.assertAlmostEqual(cierre["rf_bruto_trimestral_heredado_para_pagos_2027t1"],
-                               1 + cierre["tasa_externa_pct_anual_simple"] / 100 * 90 / 365)
+        self.assertEqual(externa["interes_adoptado_pago_2027t1_pct"], 1.54)
+        self.assertEqual(externa["rf_bruto_trimestral_heredado_para_pagos_2027t1"], 1.0154)
+        self.assertEqual(cierre["estado_inicial_parcial"]["Rf"], 1.0154)
+        self.assertEqual(cierre["estado_inicial_parcial"]["tau_vat"], .0571)
+        self.assertAlmostEqual(cierre["estado_inicial_parcial"]["deficit_primario"], .04657032)
+        self.assertAlmostEqual(cierre["estado_inicial_parcial"]["R"]**4, 1.1225)
 
     def test_persistencia_trimestral_adoptada_en_colombia(self):
         insumos = preparar_cierre()["insumos_regla_48"]
