@@ -19,6 +19,32 @@ def piso_ordinario_bpne(deuda_neta_previa):
     return Decimal("0.2") + Decimal("0.1") * (deuda_neta_previa - 55)
 
 
+def equivalencia_deuda(deuda_neta_previa, referencia_deuda_coffee):
+    """Traduce un punto adicional de deuda anual al efecto directo de la ecuación 48."""
+    aumento_piso = piso_ordinario_bpne(deuda_neta_previa + 1) - piso_ordinario_bpne(deuda_neta_previa)
+    aporte = aumento_piso / 4
+    peso_pib_trimestre = Decimal("0.25")
+    cambio_deficit = -aporte / peso_pib_trimestre
+    # El regresor relativo sube 0,01 / referencia cuando la deuda aumenta un punto del PIB.
+    rho_B_directo = -cambio_deficit * referencia_deuda_coffee
+    return {
+        "deuda_neta_inicial_pct_pib_anual": float(deuda_neta_previa),
+        "aumento_deuda_neta_pp_pib_anual": 1,
+        "aumento_piso_bpne_pp_pib_anual": float(aumento_piso),
+        "aporte_trimestral_pp_pib_anual": float(aporte),
+        "peso_pib_de_cada_trimestre": float(peso_pib_trimestre),
+        "cambio_deficit_primario_pp_pib_del_trimestre": float(cambio_deficit),
+        "deuda_referencia_coffee_fraccion_pib_anual": float(referencia_deuda_coffee),
+        "rho_B_equivalente_directo_condicional": float(rho_B_directo),
+        "coeficientes_pendientes_de_estimacion": ["rho_D", "rho_PIB", "rho_oil"],
+        "condiciones": [
+            "Piso vinculante, mismo margen de escape y mismos ajustes del balance estructural.",
+            "Un punto adicional de deuda neta anual representa un punto de deuda total anualizada de COFFEE.",
+            "Se mantiene la referencia de deuda de COFFEE y se compara con el mismo déficit rezagado.",
+        ],
+    }
+
+
 def escribir_reparto():
     cierre = json.loads((CARPETA / "estado_2026t4.json").read_text(encoding="utf-8"),
                         parse_float=Decimal)
@@ -33,6 +59,11 @@ def escribir_reparto():
                         "aporte_total_pp_pib_anual_2027", "aporte_total_acumulado_pp_pib_anual_2027"))
         for trimestre in range(1, 5):
             tabla.writerow((f"2027-T{trimestre}", por_margen, por_deuda, por_trimestre, trimestre * por_trimestre))
+
+    referencias = cierre["insumos_regla_48"]["referencias_estacionarias_del_articulo_redondeadas"]
+    calibracion = equivalencia_deuda(deuda_2026, referencias["deuda_sobre_PIB_anual"])
+    (CARPETA / "calibracion_parcial_regla_48.json").write_text(
+        json.dumps(calibracion, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 
 
 if __name__ == "__main__":

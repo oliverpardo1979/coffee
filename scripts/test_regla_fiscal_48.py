@@ -1,12 +1,14 @@
 """Regression checks for the fiscal target and the period of the inherited balance."""
 import unittest
 import sys
+from decimal import Decimal
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "replication"))
 from regla_fiscal_48 import deficit_objetivo
 from preparar_cierre_coffee_original import preparar_cierre
+from repartir_ajuste_2027 import equivalencia_deuda
 
 
 class ReglaFiscalTest(unittest.TestCase):
@@ -27,6 +29,20 @@ class ReglaFiscalTest(unittest.TestCase):
             with self.subTest(agregado=agregado):
                 termino = terminos[agregado]
                 self.assertAlmostEqual(termino["constante"] + termino["coeficiente_de_rho_D"], deficit_trimestral)
+
+    def test_conversion_de_la_pendiente_legal_al_regresor_de_coffee(self):
+        c = equivalencia_deuda(Decimal("60.2"), Decimal("0.575"))
+        self.assertAlmostEqual(c["aporte_trimestral_pp_pib_anual"] * 4, 0.10)
+        self.assertAlmostEqual(c["rho_B_equivalente_directo_condicional"], 0.0575)
+        # El mismo déficit previo en ambas evaluaciones aísla el efecto directo de la deuda.
+        estado = dict(deficit_tendencial=.007, deficit_previo=.03, pib_relativo=1.,
+                      precio_petroleo_cop_previo_relativo=1., rho_D=.6, rho_PIB=0.,
+                      rho_B=c["rho_B_equivalente_directo_condicional"], rho_oil=0.)
+        base = deficit_objetivo(**estado, deuda_pib_previa_relativa=1.)
+        con_mas_deuda = deficit_objetivo(**estado, deuda_pib_previa_relativa=1. + .01 / .575)
+        diferencia_pp = 100 * (con_mas_deuda - base)
+        self.assertAlmostEqual(diferencia_pp, -0.10)
+        self.assertAlmostEqual(diferencia_pp * c["peso_pib_de_cada_trimestre"], -0.025)
 
 
 if __name__ == "__main__":

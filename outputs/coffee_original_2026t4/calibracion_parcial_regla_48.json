@@ -1,0 +1,20 @@
+{
+  "deuda_neta_inicial_pct_pib_anual": 60.2,
+  "aumento_deuda_neta_pp_pib_anual": 1,
+  "aumento_piso_bpne_pp_pib_anual": 0.1,
+  "aporte_trimestral_pp_pib_anual": 0.025,
+  "peso_pib_de_cada_trimestre": 0.25,
+  "cambio_deficit_primario_pp_pib_del_trimestre": -0.1,
+  "deuda_referencia_coffee_fraccion_pib_anual": 0.575,
+  "rho_B_equivalente_directo_condicional": 0.0575,
+  "coeficientes_pendientes_de_estimacion": [
+    "rho_D",
+    "rho_PIB",
+    "rho_oil"
+  ],
+  "condiciones": [
+    "Piso vinculante, mismo margen de escape y mismos ajustes del balance estructural.",
+    "Un punto adicional de deuda neta anual representa un punto de deuda total anualizada de COFFEE.",
+    "Se mantiene la referencia de deuda de COFFEE y se compara con el mismo déficit rezagado."
+  ]
+}
