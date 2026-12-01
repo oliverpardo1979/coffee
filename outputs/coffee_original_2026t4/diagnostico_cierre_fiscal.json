@@ -1,0 +1,66 @@
+{
+  "tasa_crecimiento_real_anual": 0.0259999999999998,
+  "fraccion_financiamiento_interno": 0.7,
+  "prueba_deuda_estacionaria": [
+    {
+      "iva_pct": 5.314355921089739,
+      "deuda_sobre_pib_anual_representativo_pct": 57.5,
+      "balance_primario_pct_pib": 0.2797037880668651,
+      "inversion_necesaria_pct_pib": 2.800000000000032,
+      "inversion_programada_pct_pib": 2.8000000000000003,
+      "inversion_necesaria_menos_programada_pp": 3.191891195797325e-14,
+      "residuo_maximo_original_excepto_regla_inversion": 2.649049840427439e-16
+    },
+    {
+      "iva_pct": 5.71,
+      "deuda_sobre_pib_anual_representativo_pct": 57.500000000000576,
+      "balance_primario_pct_pib": 0.27970378806695095,
+      "inversion_necesaria_pct_pib": 3.2176902243884578,
+      "inversion_programada_pct_pib": 2.8000000000000003,
+      "inversion_necesaria_menos_programada_pp": 0.4176902243884579,
+      "residuo_maximo_original_excepto_regla_inversion": 2.3536728122052596e-14
+    }
+  ],
+  "sensibilidad_salarial_trimestre_adicional": [
+    {
+      "horizonte": 128,
+      "balance_primario_si_se_repite_pct_pib": 0.6750867475164436,
+      "balance_primario_para_deuda_constante_pct_pib": 0.25494722162175065,
+      "excedente_para_amortizar_deuda_pp": 0.420139525894693,
+      "inversion_ejecutada_pct_pib": 2.8,
+      "inversion_programada_pct_pib": 2.8000000000000003,
+      "iva_pct": 5.71
+    },
+    {
+      "horizonte": 256,
+      "balance_primario_si_se_repite_pct_pib": 0.7116079900706327,
+      "balance_primario_para_deuda_constante_pct_pib": 0.182794947328117,
+      "excedente_para_amortizar_deuda_pp": 0.5288130427425157,
+      "inversion_ejecutada_pct_pib": 2.8000000000000003,
+      "inversion_programada_pct_pib": 2.8000000000000003,
+      "iva_pct": 5.71
+    }
+  ],
+  "intento_directo_cierre_central": {
+    "horizonte": 128,
+    "converge": false,
+    "mayores_residuos": [
+      {
+        "ecuacion": "realized_primary_deficit",
+        "trimestre": "2027-T1",
+        "residuo_escalado_absoluto": 0.16098675236777799
+      },
+      {
+        "ecuacion": "Phillips_domestic",
+        "trimestre": "2027-T1",
+        "residuo_escalado_absoluto": 0.15010572156428992
+      },
+      {
+        "ecuacion": "primary_rule_investment",
+        "trimestre": "2028-T1",
+        "residuo_escalado_absoluto": 0.07500805047762002
+      }
+    ],
+    "diferencia_absoluta_deficit_realizado_2027t1_pp": 0.4829602571033339
+  }
+}
