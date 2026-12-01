@@ -4,6 +4,27 @@ El [registro de decisiones e insumos](registro_decisiones.md) conserva el histor
 
 La aplicación usa la ecuación fiscal publicada y añade un orden de instrumentos para Colombia. El archivo de cierre registra las observaciones y estimaciones hasta 2026-T4 y las decisiones para 2027-T1 en adelante. El algoritmo parte de los 28 estados heredados y resuelve una trayectoria con continuación estacionaria. [Estado de los 18 valores incorporados](estados_heredados.md) [Datos de partida](estado_2026t4.json)
 
+## Balance primario con ajuste gradual
+
+Ambos calendarios parten de los mismos 28 estados de 2026-T4, con pago íntegro, sin choques nuevos y con inversión programada de 2,316 % del PIB trimestral en 2027. El suplemento a la meta es la mejora en el balance que exige la ecuación 48 para un mismo balance heredado y las mismas brechas. Con persistencia de 0,20, para subir la meta en un punto hay que bajar el déficit de referencia en 1/0,80 puntos. En el calendario anterior el suplemento es 5 puntos desde T1. En el gradual es 1,25, 2,50, 3,75 y 5,00 puntos. En los dos calendarios pasa a 3,75, 2,50, 1,25 y cero durante 2028.
+
+| Período | Anterior | Gradual A | Gradual B |
+|---|---:|---:|---:|
+| 2026-T4 | −4,66 | −4,66 | −4,66 |
+| 2027-T1 | +1,12 | −1,48 | −1,17 |
+| 2027-T2 | +3,67 | +0,17 | +0,33 |
+| 2027-T3 | +4,16 | +1,95 | +2,03 |
+| 2027-T4 | +4,19 | +3,96 | +4,09 |
+| Año 2027 | +3,33 | +1,21 | +1,35 |
+
+El cuadro presenta el balance realizado como porcentaje del PIB nominal del período. El cociente anual usa los flujos nominales de los cuatro trimestres de cada equilibrio. A y B corresponden al mismo calendario. En T1 los agentes anticipan trayectorias diferentes, compatibles con las asignaciones posteriores. La inflación trimestral es 2,79 % en A y 7,01 % en B. En ambas trayectorias el Gobierno ejecuta todo el programa de inversión en T1 y reduce el IVA al máximo permitido por la regla, de 5,71 % a 5,57 %. Con esos instrumentos el balance supera el mínimo exigido.
+
+Desde la raíz se reproduce la comparación con `python scripts/comparar_balance_gradual.py`. El programa resuelve otra vez la trayectoria anterior y la coteja con sus 41 series publicadas. En el calendario gradual, dos aproximaciones iniciales del algoritmo seleccionan dos soluciones con idénticos parámetros y estados. Ambas pasan de 1.536 a 2.048 trimestres con diferencias inferiores a 2 × 10⁻¹¹ en todo el tramo común. El residuo al enlazar cada una con su propia continuación estacionaria es inferior a 3 × 10⁻¹³. La deuda bruta final es 50,25 % de cuatro veces el PIB trimestral en A y 46,65 % en B.
+
+La prueba de optimalidad local usa los beneficios descontados del productor que cambia la secuencia de sus precios. Si se perturba el logaritmo del precio propio en cada fecha en una cantidad hₜ, la segunda derivada es la suma ponderada de bₜ hₜ² − cₜ (hₜ − hₜ₋₁)². Aquí bₜ es la curvatura de las ventas netas del costo marginal y cₜ es la curvatura del costo de ajuste de precios. Los pesos son las ventas del sector multiplicadas por el descuento del hogar. En las dos soluciones graduales, bₜ es positivo en 2027-T4 para los bienes domésticos. El mayor autovalor del bloque de los primeros 20 trimestres es −4,042 en A y −4,035 en B. La cota de curvatura para la cola es inferior a −3,99 en ambos casos, aun omitiendo el costo que enlaza los dos tramos. También se comprueban el presupuesto, la balanza de pagos, el IVA por ventas y usos, las demás condiciones locales de los agentes y la transversalidad. [Problema de la firma doméstica en COFFEE, pp. 12–13](https://repositorio.banrep.gov.co/server/api/core/bitstreams/55a2ff84-61be-4a3e-ad3d-7421b7dff87c/content#page=13)
+
+[Balances realizados y metas del cierre a 2036 y de largo plazo](ajuste_gradual/comparacion.csv) · [Gráfica](ajuste_gradual/balance_primario.png) · [Agregación anual y verificación](ajuste_gradual/verificacion.json) · [41 series completas y puntos fijos de A y B](ajuste_gradual/soluciones.npz)
+
 ## Equilibrio de largo plazo
 
 El ejercicio conserva los 28 estados estimados de 2026-T4, el pago íntegro y las sendas externas sin choques nuevos. Durante 2027 la meta de balance primario aumenta en cinco puntos del PIB trimestral dadas las mismas brechas y el mismo déficit rezagado. Ese suplemento se retira en cuatro pasos durante 2028. El programa de inversión pasa de 2,316 % del PIB en 2027 a 2,60 % en 2028-T4. La tarifa heredada es 5,71 % de las ventas gravadas antes del IVA.

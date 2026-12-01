@@ -6,10 +6,52 @@ import numpy as np
 
 from programa_fiscal_2027 import preparar
 from coffee_primary_balance import ProgramaFiscal, comprobar_extension
+from coffee_long_run_equilibrium import curvatura_precios
 from news_path import solve
+from regla_fiscal_48 import COEFICIENTES_ADOPTADOS_COLOMBIA
+from resolver_equilibrio_largo_plazo import insumos
 
 
 class VerificacionEquilibrio(unittest.TestCase):
+    def test_suplemento_de_la_meta_a_brechas_constantes(self):
+        m, estado, base, _, _ = insumos(mejora_balance_2027=0.)
+        perfiles = ((.05, [5., 5., 5., 5.]), ((.0125, .025, .0375, .05), [1.25, 2.5, 3.75, 5.]))
+        for perfil, esperado in perfiles:
+            _, otro_estado, p, _, _ = insumos(mejora_balance_2027=perfil)
+            self.assertEqual(otro_estado, estado)
+            self.assertEqual(COEFICIENTES_ADOPTADOS_COLOMBIA["rho_D"], .2)
+            lag = m.unpack(m.estado_inicial(estado))
+            incremento = 100*(m.meta(lag, lag, base)-m.meta(lag, lag, p))
+            np.testing.assert_allclose(incremento[:8], [*esperado, 3.75, 2.5, 1.25, 0.], atol=1e-12)
+            np.testing.assert_array_equal(incremento[8:], 0.)
+
+    def test_curvatura_intertemporal_con_beneficios_evaluados_directamente(self):
+        theta, zeta = 5., 20.
+        indice = np.linspace(.96, 1.04, 26)
+        costo_precio = np.full(len(indice), .80)
+        costo_precio[3] = .47
+        razon_pesos = np.linspace(.94, 1.02, len(indice)-1)
+        ingreso = (1-theta)**2-theta**2*costo_precio
+        costo_ajuste = zeta*indice*(2*indice-1)
+        prueba = curvatura_precios(ingreso, costo_ajuste, razon_pesos)
+        n = prueba["trimestres_en_bloque"]
+        pesos = np.r_[1., np.cumprod(razon_pesos[:n-1])]
+        def beneficio(coordenadas):
+            log_precio = coordenadas / np.sqrt(pesos)
+            inflacion = indice[:n] * np.exp(np.diff(log_precio, prepend=0.))
+            ventas_netas = np.exp((1-theta)*log_precio)-costo_precio[:n]*np.exp(-theta*log_precio)
+            return pesos @ (ventas_netas - zeta/2*(inflacion-1)**2)
+
+        paso = 5e-5
+        base = paso*np.eye(n)
+        hessiano = np.array([[(beneficio(i+j)-beneficio(i-j)-beneficio(-i+j)+beneficio(-i-j))/(4*paso**2)
+                              for j in base] for i in base])
+        self.assertAlmostEqual(np.linalg.eigvalsh(hessiano)[-1], prueba["mayor_autovalor_bloque"], places=5)
+        self.assertGreater(ingreso.max(), 0.)
+        self.assertLess(prueba["cota_superior"], 0.)
+        ingreso[3] = 150.
+        self.assertGreater(curvatura_precios(ingreso, costo_ajuste, razon_pesos)["cota_superior"], 0.)
+
     def test_ultimo_paso_de_newton_se_evalua(self):
         class Lineal:
             names = level_coordinates = ("x",)

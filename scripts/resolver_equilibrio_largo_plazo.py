@@ -19,13 +19,14 @@ def trimestre(t):
     return f"{2027+t//4}-T{1+t%4}"
 
 
-def insumos():
+def insumos(*, mejora_balance_2027=.05):
     modelo, _, prog, detalle = preparar(12)
     final = ProgramaFiscal(**{f.name: float(getattr(prog, f.name)[-1]) for f in fields(prog)})
     guess = modelo.pack(modelo.ss | {"ipc_relativo": final.pib_referencia/modelo.ss["y"]})
     referencia, ancla = estacionario(modelo, final, .026, guess)
     modelo, estado, programa = preparar_transicion(.026, ancla["iva_efectivo_pct"]/100, HORIZONTES[-1],
-                                                  mejora_balance_2027=.05, rebaja_iva_con_deuda_baja=True)
+                                                  mejora_balance_2027=mejora_balance_2027,
+                                                  rebaja_iva_con_deuda_baja=True)
     return modelo, estado, programa, referencia, detalle["inversion_2027_sobre_pib"]
 
 

@@ -69,9 +69,15 @@ def preparar_transicion(inversion, tarifa_referencia, horizonte, *, inversion_20
     # In (48) the coefficient on the reference deficit is 1 - rho_D. Holding gaps and lags
     # fixed, this raises the primary-balance target by the specified share of quarterly GDP.
     persistencia = COEFICIENTES_ADOPTADOS_COLOMBIA["rho_D"]
+    perfil = np.asarray(mejora_balance_2027, dtype=float)
+    if perfil.ndim == 0:
+        perfil = np.full(4, perfil)
+    if perfil.shape != (4,) or not np.isfinite(perfil).all():
+        raise ValueError("El suplemento de 2027 requiere un escalar o cuatro valores trimestrales finitos")
+    suplemento = perfil[np.minimum(np.arange(horizonte), 3)] * (1. - peso)
     programa = replace(programa, inversion_programada=apertura + peso * (inversion - apertura),
                        deficit_tendencial=programa.deficit_tendencial
-                       - (1. - peso) * mejora_balance_2027 / (1. - persistencia))
+                       - suplemento / (1. - persistencia))
     return modelo, estado, programa
 
 

@@ -45,7 +45,7 @@
     </header>
     <section id="introduccion">
       <h2>Introducción</h2>
-      <p>¿Cómo se ajustan la actividad económica y las finanzas públicas cuando Colombia inicia 2027 con deuda y déficit elevados? Estudiamos esta pregunta con una aplicación trimestral de COFFEE al Gobierno Nacional Central (GNC). La economía parte del cierre estimado de 2026-T4. A partir de 2027-T1 el Gobierno atiende íntegramente su deuda y las variables externas siguen sus sendas de referencia sin nuevas perturbaciones. La trayectoria recoge así la respuesta a los desequilibrios heredados.</p>
+      <p>¿Cómo se ajustan la actividad económica y las finanzas públicas cuando Colombia inicia 2027 con deuda y déficit elevados? Estudiamos esta pregunta con una aplicación trimestral de COFFEE al Gobierno Nacional Central (GNC). La economía parte del cierre estimado de 2026-T4. A partir de 2027-T1 el Gobierno atiende íntegramente su deuda y las variables externas siguen sus sendas de referencia sin nuevas perturbaciones. Comparamos dos calendarios para aumentar la meta de balance primario en cinco puntos del PIB trimestral, uno que aplica el aumento completo desde enero y otro que lo alcanza en el cuarto trimestre.</p>
     </section>
     <section id="literatura">
       <h2>Revisión de literatura</h2>
@@ -142,9 +142,25 @@
     </section>
     <section id="resultados">
       <h2>Resultados</h2>
+      <p id="balance-primario-gradual">El balance primario desestacionalizado de 2026-T4 es −4,66 % del PIB trimestral. En el calendario gradual, el suplemento a la meta de la ecuación 48 es de 1,25 puntos en 2027-T1, 2,50 en T2, 3,75 en T3 y 5,00 en T4, dados el déficit heredado y las brechas de cada trimestre. En el calendario anterior es de 5,00 puntos desde T1. Ambos retiran el suplemento en cuatro pasos iguales durante 2028. Los estados iniciales, los parámetros y el programa de inversión son comunes a ambos calendarios.</p>
+      <table>
+        <caption>Balance primario del GNC como porcentaje del PIB del período</caption>
+        <thead><tr><th scope="col">Período</th><th scope="col">Ajuste inmediato</th><th scope="col">Gradual A</th><th scope="col">Gradual B</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">2026-T4</th><td>−4,66</td><td>−4,66</td><td>−4,66</td></tr>
+          <tr><th scope="row">2027-T1</th><td>+1,12</td><td>−1,48</td><td>−1,17</td></tr>
+          <tr><th scope="row">2027-T2</th><td>+3,67</td><td>+0,17</td><td>+0,33</td></tr>
+          <tr><th scope="row">2027-T3</th><td>+4,16</td><td>+1,95</td><td>+2,03</td></tr>
+          <tr><th scope="row">2027-T4</th><td>+4,19</td><td>+3,96</td><td>+4,09</td></tr>
+          <tr><th scope="row">Año 2027</th><td>+3,33</td><td>+1,21</td><td>+1,35</td></tr>
+        </tbody>
+      </table>
+      <p>Con el calendario gradual encontramos dos equilibrios locales de previsión perfecta. En A, la inflación de 2027-T1 es 2,79 % y el PIB deflactado por el IPC cae 11,08 % frente al cierre. En B, la inflación es 7,01 % y el PIB cae 8,60 %. En ambos se ejecuta en T1 toda la inversión programada, equivalente a 2,32 % del PIB, y el IVA efectivo baja de 5,71 % a 5,57 %. La rebaja permitida deja balances superiores a las respectivas metas de −2,67 % y −1,92 %. Desde T2 hasta T4, el balance realizado coincide con la meta en ambos equilibrios. El balance anual divide la suma de los cuatro saldos nominales por la suma de los cuatro PIB nominales de cada trayectoria.</p>
+      <p>Ambos equilibrios graduales convergen. La deuda bruta se estabiliza en 50,25 % de cuatro veces el PIB trimestral en A y en 46,65 % en B. Los superávits primarios que sostienen esas deudas son 0,2444 % y 0,2269 % del PIB trimestral. En las dos soluciones, el mayor residuo de las 41 ecuaciones por trimestre es inferior a 6 × 10<sup>−14</sup>. Al ampliar la simulación de 1.536 a 2.048 trimestres, la diferencia máxima en el tramo común es inferior a 2 × 10<sup>−11</sup> en unidades escaladas. La verificación de optimalidad local incluye el efecto de una desviación de precios en varios trimestres sobre los beneficios descontados. La multiplicidad impide atribuir un único nivel de deuda al calendario gradual.</p>
+      <p class="sources"><a href="https://github.com/oliverpardo1979/coffee/blob/main/outputs/coffee_original_2026t4/ajuste_gradual/comparacion.csv">Balances realizados y metas</a> <a href="https://github.com/oliverpardo1979/coffee/blob/main/outputs/coffee_original_2026t4/ajuste_gradual/balance_primario.png">Gráfica trimestral</a> <a href="https://github.com/oliverpardo1979/coffee/blob/main/outputs/coffee_original_2026t4/ajuste_gradual/verificacion.json">Verificación de las tres trayectorias</a></p>
       <p id="equilibrio-convergente">Desde los 28 estados estimados de 2026-T4 obtenemos un equilibrio de previsión perfecta con pago íntegro. El ejercicio eleva durante 2027 la meta de balance primario en cinco puntos del PIB trimestral dados el déficit rezagado y las brechas de la regla, y retira ese suplemento en cuatro pasos durante 2028. La inversión programada es 2,316 % del PIB en 2027 y alcanza 2,60 % en 2028-T4. Con la rebaja del IVA condicionada a la deuda, la deuda bruta converge a 50,58 % de cuatro veces el PIB trimestral. En ese punto el superávit primario de 0,2461 % coincide con el necesario para estabilizar las deudas interna y externa.</p>
       <table>
-        <caption>Trayectoria de equilibrio desde 2027, en porcentajes</caption>
+        <caption>Trayectoria de equilibrio con el ajuste inmediato, en porcentajes</caption>
         <thead><tr><th scope="col">Variable</th><th scope="col">2027-T1</th><th scope="col">2027-T4</th><th scope="col">2030-T4</th><th scope="col">Largo plazo</th></tr></thead>
         <tbody>
           <tr><th scope="row">Crecimiento trimestral del PIB</th><td>−11,61</td><td>1,25</td><td>0,77</td><td>0,64</td></tr>
@@ -175,7 +191,7 @@
     </section>
     <section id="conclusiones">
       <h2>Conclusiones</h2>
-      <p>Colombia inicia el ejercicio con un balance primario desestacionalizado de −4,66 % del PIB trimestral. Bajo el ajuste fiscal simulado, el Gobierno suspende la inversión pública durante tres trimestres, la reanuda en 2027-T4 y eleva el IVA efectivo desde 5,71 % hasta 8,39 %. Cuando la deuda cae por debajo de su referencia y el programa de inversión está financiado, el Gobierno puede devolver el excedente mediante el IVA. En el equilibrio de largo plazo el IVA efectivo es 5,06 %, la inversión pública es 2,55 % del PIB y la deuda bruta se estabiliza en 50,58 %. La contracción inicial del PIB limita la interpretación de la trayectoria como proyección para Colombia.</p>
+      <p>Desde un déficit primario de 4,66 % del PIB trimestral al cierre de 2026, aplicar el suplemento completo a la meta lleva al Gobierno a un superávit de 1,12 % en el primer trimestre de 2027. Con el ajuste gradual el Gobierno ejecuta toda la inversión prevista para T1 y alcanza el superávit en T2 en los dos equilibrios encontrados. En T4 los tres balances están cerca de 4 % del PIB trimestral. El superávit acumulado de 2027 sí difiere entre calendarios. Es de 3,33 % del PIB anual con el ajuste inmediato y de 1,21 % o 1,35 % con el gradual. La contracción inicial del PIB y la sensibilidad de la inflación a la trayectoria de expectativas limitan el uso de estas cifras como proyección para Colombia.</p>
     </section>
   </article>
 </main>

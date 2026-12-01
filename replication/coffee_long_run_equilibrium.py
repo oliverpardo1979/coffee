@@ -2,6 +2,7 @@
 from dataclasses import fields
 
 import numpy as np
+from scipy.linalg import eigh_tridiagonal
 from scipy.optimize import least_squares
 
 from coffee_primary_balance import ProgramaFiscal
@@ -35,6 +36,32 @@ def fijo_independiente(modelo, final, candidato):
                           residuo_41_ecuaciones=float(np.max(np.abs(ajuste.fun[:-2]))))
 
 
+def curvatura_precios(ingreso, costo_ajuste, razon_pesos):
+    """Upper bound for discounted profit curvature in weighted log own-price deviations.
+
+    The inherited price is fixed. In the stationary continuation the final coefficients repeat.
+    At the split, omitting one nonpositive adjustment penalty gives an upper bound for
+    every joint deviation on the infinite horizon, including deviations that cross the split.
+    """
+    if (not np.all(np.isfinite(np.r_[ingreso, costo_ajuste, razon_pesos]))
+            or np.min(costo_ajuste) <= 0 or np.min(razon_pesos) <= 0 or ingreso[-1] >= 0):
+        raise ValueError("La continuación de precios no admite esta prueba de concavidad")
+    positivas = np.flatnonzero(ingreso >= 0)
+    if not len(positivas):
+        return dict(cota_superior=float(np.max(ingreso)), trimestres_en_bloque=0)
+    fin = min(int(positivas[-1])+17, len(ingreso)-1)
+    # u_t = sqrt(W_t) * log(P_it/P_t).  W_t is discounted sectoral revenue.
+    diag = (ingreso-costo_ajuste)[:fin].copy()
+    siguiente = costo_ajuste[1:fin]
+    razon = razon_pesos[:fin-1]
+    diag[:-1] -= siguiente*razon
+    cruzada = siguiente*np.sqrt(razon)
+    mayor = eigh_tridiagonal(diag, cruzada, select="i", select_range=(fin-1, fin-1), eigvals_only=True)[0]
+    cola = float(np.max(ingreso[fin:]))
+    return dict(cota_superior=max(float(mayor), cola), trimestres_en_bloque=fin,
+                mayor_autovalor_bloque=float(mayor), cota_superior_cola=cola)
+
+
 def concavidad_local(modelo, estado, senda, fijo, programa):
     """Sufficient curvature checks along the path, including its stationary continuation."""
     actual = np.vstack((senda, fijo, fijo))
@@ -46,17 +73,22 @@ def concavidad_local(modelo, estado, senda, fijo, programa):
     # h*(h-1)^2 has second derivative 6h-4. Convex adjustment costs and concave capital formation.
     minimos = {k: float(np.min(v[k])) for k in ("hi", "hn", "hm")}
     precios = {}
-    for mercado, theta, ajuste, costo_sobre_precio in (
-            ("bienes_domesticos", p["theta_d"], v["ad"], d["mc"]/d["pd"]),
-            ("bienes_importados", p["theta_f"], v["af"], (1+s["tau_a"])*v["mcf"]/d["pf"]),
-            ("salarios", p["theta_w"], v["aw"], d["v"]/d["w"])):
+    descuento_real = s["beta"]*s["G"]**(1-p["sigma"])
+    for mercado, theta, zeta, ajuste, costo_sobre_precio, ventas in (
+            ("bienes_domesticos", p["theta_d"], p["zeta_d"], v["ad"], d["mc"]/d["pd"], d["pd"]*d["yd"]),
+            ("bienes_importados", p["theta_f"], p["zeta_f"], v["af"], (1+s["tau_a"])*v["mcf"]/d["pf"], d["pf"]*v["yf"]),
+            ("salarios", p["theta_w"], p["zeta_w"], v["aw"], d["v"]/d["w"], d["w"]*v["N"])):
         # In log own-price deviations, net sales have this curvature at the symmetric allocation.
         # The adjustment cost has curvature proportional to a*(2a-1) in successive log-price differences.
-        ingreso = float(np.max((1-theta)**2 - theta**2 * costo_sobre_precio))
+        ingreso = (1-theta)**2 - theta**2 * costo_sobre_precio
         indice = float(np.min(ajuste))
-        if ingreso >= 0 or indice <= .5:
+        peso_real = v["lam"]*ventas
+        razon_pesos = descuento_real*peso_real[1:]/peso_real[:-1]
+        prueba = curvatura_precios(ingreso, zeta*ajuste*(2*ajuste-1), razon_pesos)
+        if prueba["cota_superior"] >= -1e-10 or indice <= .5:
             raise ValueError(f"La prueba de concavidad local de precios falla en {mercado}")
-        precios[mercado] = dict(curvatura_maxima_ingreso_neto=ingreso, indice_rotemberg_minimo=indice)
+        precios[mercado] = dict(curvatura_maxima_ingreso_neto=float(np.max(ingreso)),
+                                indice_rotemberg_minimo=indice, **prueba)
     if min(minimos.values()) <= 2/3 or min(p[k] for k in (
             "sigma", "eta_o", "eta_l", "zeta_I", "zeta_N", "zeta_Md", "zeta_d", "zeta_f", "zeta_w")) <= 0:
         raise ValueError("Falló la comprobación de preferencias o de costos de ajuste")
@@ -88,7 +120,8 @@ def comprobar_infinita(modelo, estado, programa, senda):
     return fijo, series, controles, prueba
 
 
-def resolver_largo_plazo(modelo, estado, programa, referencia_inicial, horizontes=HORIZONTES):
+def resolver_largo_plazo(modelo, estado, programa, referencia_inicial, horizontes=HORIZONTES, *,
+                         aproximacion_inicial=None):
     """Extend the entire nonlinear system; success requires a stationary, feasible infinite extension."""
     horizontes = tuple(horizontes)
     if (len(horizontes) < 2 or any(not isinstance(h, (int, np.integer)) for h in horizontes) or horizontes[0] < 16
@@ -107,7 +140,10 @@ def resolver_largo_plazo(modelo, estado, programa, referencia_inicial, horizonte
     for h in horizontes:
         prefijo = programa.hasta(h)
         if anterior is None:
-            guess = np.tile(referencia_inicial, (h, 1))
+            guess = (np.tile(referencia_inicial, (h, 1)) if aproximacion_inicial is None
+                     else np.asarray(aproximacion_inicial, dtype=float))
+            if guess.shape != (h, modelo.n) or not np.isfinite(guess).all():
+                raise ValueError("La aproximación inicial debe cubrir el primer horizonte completo")
         else:
             guess = np.vstack((anterior, np.repeat(anterior[-1:], h-len(anterior), axis=0)))
             if registro[-1]["residuo_si_se_repite_el_ultimo"] <= TOL_SENDA:
