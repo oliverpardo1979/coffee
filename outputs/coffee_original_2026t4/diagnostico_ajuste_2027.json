@@ -1,0 +1,1440 @@
+{
+  "estacionario": {
+    "inversion_pct_pib": 2.6,
+    "iva_efectivo_pct": 5.130221671165028
+  },
+  "unidades": "Porcentajes del PIB de cada trimestre, salvo el IVA efectivo en porcentaje de las ventas antes de IVA.",
+  "politica": "El suplemento a la meta rige en los cuatro trimestres de 2027, manteniendo fijas las brechas y el déficit rezagado. Se retira en cuatro pasos iguales durante 2028. El programa converge a la inversión de largo plazo.",
+  "adelanto_terminal": "Repetición del último trimestre en unidades de tendencia.",
+  "umbrales": {
+    "residuos_o_identidades": 1e-08,
+    "primeros_12_entre_horizontes": 1e-05,
+    "estacionariedad_terminal": 1e-06
+  },
+  "pruebas": {
+    "programa_anterior": {
+      "inversion_programada_2027_pct_pib": 2.316042187907465,
+      "mejora_adicional_meta_2027_pp": 0.0,
+      "iva_heredado_pct": 5.71,
+      "numero_estados_heredados": 28,
+      "un_trimestre_condicional": {
+        "horizonte_trimestres": 1,
+        "convergencia": true,
+        "trimestres": [
+          "2027-T1"
+        ],
+        "fiscal": {
+          "inversion_programada_sobre_pib": [
+            2.316042187907465
+          ],
+          "inversion_publica_sobre_pib": [
+            2.316042187907464
+          ],
+          "tarifa_iva": [
+            5.565055417791257
+          ],
+          "meta_balance_primario_sobre_pib": [
+            -2.939178111542133
+          ],
+          "balance_primario_sobre_pib": [
+            -1.104076509170756
+          ],
+          "recaudo_iva_sobre_pib": [
+            6.226833026322782
+          ]
+        },
+        "residuo_maximo_41_ecuaciones": 6.661338147750939e-13,
+        "identidades": {
+          "consumo_agregado": 0.0,
+          "base_iva_ventas_y_usos_sobre_pib": 1.4248543295915638e-14,
+          "iva_hogares_sobre_pib": 6.293169290838777e-18,
+          "iva_presupuesto_y_compras_sobre_pib": 7.91033905045424e-16,
+          "presupuesto_publico_sobre_pib": 5.145307301302869e-15,
+          "balanza_de_pagos_sobre_pib": 3.728227474501735e-15,
+          "inversion_segun_regla_sobre_pib": 6.938893903907228e-18,
+          "tarifa_segun_regla": 0.0,
+          "exceso_deficit_sobre_meta": 0.0
+        },
+        "formacion_localmente_concava": true,
+        "residuo_estacionario_terminal": 1.0894857391084405,
+        "ecuacion_terminal_mayor_residuo": "Taylor_annual",
+        "deuda_final_sobre_cuatro_veces_pib_trimestral_pct": 58.95566076500219,
+        "presupuesto_al_repetir_el_ultimo": {
+          "horizonte": 1,
+          "balance_primario_si_se_repite_pct_pib": -0.9753157580849081,
+          "balance_primario_para_deuda_constante_pct_pib": 0.2867847242427433,
+          "excedente_para_amortizar_deuda_pp": -1.2621004823276514,
+          "inversion_ejecutada_pct_pib": 2.316042187907464,
+          "inversion_programada_pct_pib": 2.316042187907465,
+          "iva_pct": 5.565055417791257
+        }
+      },
+      "horizontes": [
+        {
+          "horizonte_trimestres": 64,
+          "convergencia": false,
+          "residuo_maximo_intento_directo": 0.2281718325502129,
+          "motivo": "Sin convergencia al completar la continuación. Fracción alcanzada 0.4993."
+        }
+      ]
+    },
+    "inversion_cero": {
+      "inversion_programada_2027_pct_pib": 0.0,
+      "mejora_adicional_meta_2027_pp": 0.0,
+      "iva_heredado_pct": 5.71,
+      "numero_estados_heredados": 28,
+      "un_trimestre_condicional": {
+        "horizonte_trimestres": 1,
+        "convergencia": true,
+        "trimestres": [
+          "2027-T1"
+        ],
+        "fiscal": {
+          "inversion_programada_sobre_pib": [
+            0.0
+          ],
+          "inversion_publica_sobre_pib": [
+            0.0
+          ],
+          "tarifa_iva": [
+            5.565055417791257
+          ],
+          "meta_balance_primario_sobre_pib": [
+            -2.9530490398538682
+          ],
+          "balance_primario_sobre_pib": [
+            1.2290515449317259
+          ],
+          "recaudo_iva_sobre_pib": [
+            6.236948930325762
+          ]
+        },
+        "residuo_maximo_41_ecuaciones": 4.162226119319712e-13,
+        "identidades": {
+          "consumo_agregado": 0.0,
+          "base_iva_ventas_y_usos_sobre_pib": 8.602588294893017e-15,
+          "iva_hogares_sobre_pib": 6.299194815463425e-18,
+          "iva_presupuesto_y_compras_sobre_pib": 4.718447854656915e-16,
+          "presupuesto_publico_sobre_pib": 2.4336269518447353e-15,
+          "balanza_de_pagos_sobre_pib": 2.4017917155560685e-15,
+          "inversion_segun_regla_sobre_pib": 0.0,
+          "tarifa_segun_regla": 0.0,
+          "exceso_deficit_sobre_meta": 0.0
+        },
+        "formacion_localmente_concava": true,
+        "residuo_estacionario_terminal": 1.0680486585484679,
+        "ecuacion_terminal_mayor_residuo": "Taylor_annual",
+        "deuda_final_sobre_cuatro_veces_pib_trimestral_pct": 58.64796314938661,
+        "presupuesto_al_repetir_el_ultimo": {
+          "horizonte": 1,
+          "balance_primario_si_se_repite_pct_pib": 1.3542917864149553,
+          "balance_primario_para_deuda_constante_pct_pib": 0.2852879557441898,
+          "excedente_para_amortizar_deuda_pp": 1.0690038306707657,
+          "inversion_ejecutada_pct_pib": 0.0,
+          "inversion_programada_pct_pib": 0.0,
+          "iva_pct": 5.565055417791257
+        }
+      },
+      "horizontes": [
+        {
+          "horizonte_trimestres": 64,
+          "convergencia": false,
+          "residuo_maximo_intento_directo": 0.00914346367834913,
+          "motivo": "Sin convergencia al completar la continuación. Fracción alcanzada 0.9590."
+        }
+      ]
+    },
+    "inversion_cero_meta_mas_exigente": {
+      "inversion_programada_2027_pct_pib": 0.0,
+      "mejora_adicional_meta_2027_pp": 5.0,
+      "iva_heredado_pct": 5.71,
+      "numero_estados_heredados": 28,
+      "un_trimestre_condicional": {
+        "horizonte_trimestres": 1,
+        "convergencia": true,
+        "trimestres": [
+          "2027-T1"
+        ],
+        "fiscal": {
+          "inversion_programada_sobre_pib": [
+            0.0
+          ],
+          "inversion_publica_sobre_pib": [
+            0.0
+          ],
+          "tarifa_iva": [
+            6.342136863511544
+          ],
+          "meta_balance_primario_sobre_pib": [
+            2.003274889939034
+          ],
+          "balance_primario_sobre_pib": [
+            2.0032748899382558
+          ],
+          "recaudo_iva_sobre_pib": [
+            6.996930276542497
+          ]
+        },
+        "residuo_maximo_41_ecuaciones": 1.3619105843076795e-12,
+        "identidades": {
+          "consumo_agregado": 0.0,
+          "base_iva_ventas_y_usos_sobre_pib": 2.8610669315814055e-14,
+          "iva_hogares_sobre_pib": 7.200507164982656e-18,
+          "iva_presupuesto_y_compras_sobre_pib": 1.817990202823694e-15,
+          "presupuesto_publico_sobre_pib": 9.082752163750493e-15,
+          "balanza_de_pagos_sobre_pib": 7.393040945787144e-15,
+          "inversion_segun_regla_sobre_pib": 0.0,
+          "tarifa_segun_regla": 5.412337245047638e-15,
+          "exceso_deficit_sobre_meta": 7.778500066280003e-15
+        },
+        "formacion_localmente_concava": true,
+        "residuo_estacionario_terminal": 1.0003820322077492,
+        "ecuacion_terminal_mayor_residuo": "Taylor_annual",
+        "deuda_final_sobre_cuatro_veces_pib_trimestral_pct": 58.66723448234019,
+        "presupuesto_al_repetir_el_ultimo": {
+          "horizonte": 1,
+          "balance_primario_si_se_repite_pct_pib": 2.0273038595185517,
+          "balance_primario_para_deuda_constante_pct_pib": 0.2853816994803234,
+          "excedente_para_amortizar_deuda_pp": 1.7419221600382284,
+          "inversion_ejecutada_pct_pib": 0.0,
+          "inversion_programada_pct_pib": 0.0,
+          "iva_pct": 6.342136863511544
+        }
+      },
+      "horizontes": [
+        {
+          "horizonte_trimestres": 64,
+          "convergencia": true,
+          "trimestres": [
+            "2027-T1",
+            "2027-T2",
+            "2027-T3",
+            "2027-T4"
+          ],
+          "fiscal": {
+            "inversion_programada_sobre_pib": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "inversion_publica_sobre_pib": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "tarifa_iva": [
+              5.894995519279879,
+              7.870666955797001,
+              8.462637610655705,
+              8.155943542059878
+            ],
+            "meta_balance_primario_sobre_pib": [
+              1.3320525947863957,
+              3.888975088855616,
+              4.373651450486255,
+              4.266462741795672
+            ],
+            "balance_primario_sobre_pib": [
+              1.33205259478206,
+              3.8889750888537646,
+              4.373651450486083,
+              4.266462741795601
+            ],
+            "recaudo_iva_sobre_pib": [
+              6.893691968704287,
+              8.670259117924891,
+              9.125283420600164,
+              8.74180229775745
+            ]
+          },
+          "residuo_maximo_41_ecuaciones": 1.7925660955597778e-12,
+          "identidades": {
+            "consumo_agregado": 1.1102230246251565e-16,
+            "base_iva_ventas_y_usos_sobre_pib": 2.2512270486364694e-13,
+            "iva_hogares_sobre_pib": 1.3085037666495137e-17,
+            "iva_presupuesto_y_compras_sobre_pib": 1.3281042932078435e-14,
+            "presupuesto_publico_sobre_pib": 3.7725256764814193e-14,
+            "balanza_de_pagos_sobre_pib": 1.2534124397430123e-14,
+            "inversion_segun_regla_sobre_pib": 1.5785983631388945e-15,
+            "tarifa_segun_regla": 2.5715540807880188e-14,
+            "exceso_deficit_sobre_meta": 4.335594383508834e-14
+          },
+          "formacion_localmente_concava": true,
+          "residuo_estacionario_terminal": 0.024637505063032177,
+          "ecuacion_terminal_mayor_residuo": "Taylor_annual",
+          "deuda_final_sobre_cuatro_veces_pib_trimestral_pct": 53.281397720458116,
+          "presupuesto_al_repetir_el_ultimo": {
+            "horizonte": 64,
+            "balance_primario_si_se_repite_pct_pib": 0.5698460129357394,
+            "balance_primario_para_deuda_constante_pct_pib": 0.25918276132018764,
+            "excedente_para_amortizar_deuda_pp": 0.3106632516155518,
+            "inversion_ejecutada_pct_pib": 2.5999999999999996,
+            "inversion_programada_pct_pib": 2.6,
+            "iva_pct": 5.463629470410952
+          }
+        },
+        {
+          "horizonte_trimestres": 72,
+          "convergencia": true,
+          "trimestres": [
+            "2027-T1",
+            "2027-T2",
+            "2027-T3",
+            "2027-T4"
+          ],
+          "fiscal": {
+            "inversion_programada_sobre_pib": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "inversion_publica_sobre_pib": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "tarifa_iva": [
+              5.916209198258389,
+              7.847894514592182,
+              8.435354573443163,
+              8.130159138406619
+            ],
+            "meta_balance_primario_sobre_pib": [
+              1.3783365119006383,
+              3.8876363927441786,
+              4.3661585008296155,
+              4.261534120828974
+            ],
+            "balance_primario_sobre_pib": [
+              1.3783365119006292,
+              3.8876363927441893,
+              4.36615850082962,
+              4.261534120828974
+            ],
+            "recaudo_iva_sobre_pib": [
+              6.920871570453231,
+              8.647746106327766,
+              9.098822791060748,
+              8.718765749271455
+            ]
+          },
+          "residuo_maximo_41_ecuaciones": 4.0179665150574806e-14,
+          "identidades": {
+            "consumo_agregado": 1.1102230246251565e-16,
+            "base_iva_ventas_y_usos_sobre_pib": 4.615557731106259e-16,
+            "iva_hogares_sobre_pib": 1.305964771794956e-17,
+            "iva_presupuesto_y_compras_sobre_pib": 4.163336342344337e-17,
+            "presupuesto_publico_sobre_pib": 9.214622325333789e-16,
+            "balanza_de_pagos_sobre_pib": 9.002077843308459e-16,
+            "inversion_segun_regla_sobre_pib": 1.2836953722228372e-16,
+            "tarifa_segun_regla": 9.71445146547012e-17,
+            "exceso_deficit_sobre_meta": 1.0581813203458523e-16
+          },
+          "formacion_localmente_concava": true,
+          "residuo_estacionario_terminal": 0.021251198213525134,
+          "ecuacion_terminal_mayor_residuo": "Taylor_annual",
+          "deuda_final_sobre_cuatro_veces_pib_trimestral_pct": 52.52336397960478,
+          "presupuesto_al_repetir_el_ultimo": {
+            "horizonte": 72,
+            "balance_primario_si_se_repite_pct_pib": 0.5606588566308344,
+            "balance_primario_para_deuda_constante_pct_pib": 0.2554953716019743,
+            "excedente_para_amortizar_deuda_pp": 0.30516348502886004,
+            "inversion_ejecutada_pct_pib": 2.6000000000000005,
+            "inversion_programada_pct_pib": 2.6,
+            "iva_pct": 5.432446819349352
+          },
+          "comparado_con_trimestres": 64,
+          "diferencia_maxima_primeros_12": 0.02141500903554694,
+          "estable_en_ventana": false,
+          "cola_estacionaria": false,
+          "ventana_verificada": false
+        },
+        {
+          "horizonte_trimestres": 80,
+          "convergencia": true,
+          "trimestres": [
+            "2027-T1",
+            "2027-T2",
+            "2027-T3",
+            "2027-T4"
+          ],
+          "fiscal": {
+            "inversion_programada_sobre_pib": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "inversion_publica_sobre_pib": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "tarifa_iva": [
+              5.9389942279678785,
+              7.831254228916121,
+              8.416676102953906,
+              8.114806427262348
+            ],
+            "meta_balance_primario_sobre_pib": [
+              1.4238366936881217,
+              3.8896981849899035,
+              4.362722753071609,
+              4.261048149689022
+            ],
+            "balance_primario_sobre_pib": [
+              1.4238366935073534,
+              3.8896981849144794,
+              4.362722753063837,
+              4.261048149685987
+            ],
+            "recaudo_iva_sobre_pib": [
+              6.9553881347003506,
+              8.633889145320612,
+              9.081325239477763,
+              8.705726160900387
+            ]
+          },
+          "residuo_maximo_41_ecuaciones": 7.39548422501457e-11,
+          "identidades": {
+            "consumo_agregado": 1.1102230246251565e-16,
+            "base_iva_ventas_y_usos_sobre_pib": 9.499816700277731e-12,
+            "iva_hogares_sobre_pib": 4.575249025114876e-16,
+            "iva_presupuesto_y_compras_sobre_pib": 5.642014633266967e-13,
+            "presupuesto_publico_sobre_pib": 1.5703409286500696e-12,
+            "balanza_de_pagos_sobre_pib": 5.148515953484689e-13,
+            "inversion_segun_regla_sobre_pib": 6.640521466039218e-14,
+            "tarifa_segun_regla": 1.0617826062819802e-12,
+            "exceso_deficit_sobre_meta": 1.8076824759294396e-12
+          },
+          "formacion_localmente_concava": true,
+          "residuo_estacionario_terminal": 0.0180814807702633,
+          "ecuacion_terminal_mayor_residuo": "Taylor_annual",
+          "deuda_final_sobre_cuatro_veces_pib_trimestral_pct": 51.766723304080614,
+          "presupuesto_al_repetir_el_ultimo": {
+            "horizonte": 80,
+            "balance_primario_si_se_repite_pct_pib": 0.5425917614869894,
+            "balance_primario_para_deuda_constante_pct_pib": 0.25181475832976064,
+            "excedente_para_amortizar_deuda_pp": 0.29077700315722876,
+            "inversion_ejecutada_pct_pib": 2.5999999999999965,
+            "inversion_programada_pct_pib": 2.6,
+            "iva_pct": 5.396877495364418
+          },
+          "comparado_con_trimestres": 72,
+          "diferencia_maxima_primeros_12": 0.02495170215245146,
+          "estable_en_ventana": false,
+          "cola_estacionaria": false,
+          "ventana_verificada": false
+        },
+        {
+          "horizonte_trimestres": 88,
+          "convergencia": false,
+          "residuo_maximo_intento_directo": 0.0007107082847587997,
+          "motivo": "Positive Newton line search failed"
+        },
+        {
+          "horizonte_trimestres": 128,
+          "convergencia": false,
+          "residuo_maximo_intento_directo": 0.002070209349331442,
+          "motivo": "Sin convergencia al completar la continuación. Fracción alcanzada 0.0000."
+        }
+      ]
+    },
+    "inversion_endogena_meta_mas_exigente": {
+      "inversion_programada_2027_pct_pib": 2.316042187907465,
+      "mejora_adicional_meta_2027_pp": 5.0,
+      "iva_heredado_pct": 5.71,
+      "numero_estados_heredados": 28,
+      "un_trimestre_condicional": {
+        "horizonte_trimestres": 1,
+        "convergencia": true,
+        "trimestres": [
+          "2027-T1"
+        ],
+        "fiscal": {
+          "inversion_programada_sobre_pib": [
+            2.316042187907465
+          ],
+          "inversion_publica_sobre_pib": [
+            0.0
+          ],
+          "tarifa_iva": [
+            6.342136863511621
+          ],
+          "meta_balance_primario_sobre_pib": [
+            2.003274889938645
+          ],
+          "balance_primario_sobre_pib": [
+            2.0032748899382757
+          ],
+          "recaudo_iva_sobre_pib": [
+            6.996930276542584
+          ]
+        },
+        "residuo_maximo_41_ecuaciones": 6.45483666517066e-13,
+        "identidades": {
+          "consumo_agregado": 0.0,
+          "base_iva_ventas_y_usos_sobre_pib": 1.3851197049719875e-14,
+          "iva_hogares_sobre_pib": 1.4401014329965875e-17,
+          "iva_presupuesto_y_compras_sobre_pib": 8.743006318923108e-16,
+          "presupuesto_publico_sobre_pib": 5.0522808910863474e-15,
+          "balanza_de_pagos_sobre_pib": 3.4175628991144134e-15,
+          "inversion_segun_regla_sobre_pib": 0.0,
+          "tarifa_segun_regla": 2.5673907444456745e-15,
+          "exceso_deficit_sobre_meta": 3.694961003830599e-15
+        },
+        "formacion_localmente_concava": true,
+        "residuo_estacionario_terminal": 1.000382032207143,
+        "ecuacion_terminal_mayor_residuo": "Taylor_annual",
+        "deuda_final_sobre_cuatro_veces_pib_trimestral_pct": 58.66723448234106,
+        "presupuesto_al_repetir_el_ultimo": {
+          "horizonte": 1,
+          "balance_primario_si_se_repite_pct_pib": 2.027303859518473,
+          "balance_primario_para_deuda_constante_pct_pib": 0.28538169948033687,
+          "excedente_para_amortizar_deuda_pp": 1.741922160038136,
+          "inversion_ejecutada_pct_pib": 0.0,
+          "inversion_programada_pct_pib": 2.316042187907465,
+          "iva_pct": 6.342136863511621
+        }
+      },
+      "horizontes": [
+        {
+          "horizonte_trimestres": 64,
+          "convergencia": true,
+          "trimestres": [
+            "2027-T1",
+            "2027-T2",
+            "2027-T3",
+            "2027-T4"
+          ],
+          "fiscal": {
+            "inversion_programada_sobre_pib": [
+              2.316042187907465,
+              2.316042187907465,
+              2.316042187907465,
+              2.316042187907465
+            ],
+            "inversion_publica_sobre_pib": [
+              0.0,
+              0.0,
+              0.0,
+              0.23066363420687336
+            ],
+            "tarifa_iva": [
+              5.829045116769734,
+              7.879360601201832,
+              8.457375297657077,
+              8.457375297657078
+            ],
+            "meta_balance_primario_sobre_pib": [
+              1.0662553685561058,
+              3.679946531964837,
+              4.184589836008141,
+              4.207256159557909
+            ],
+            "balance_primario_sobre_pib": [
+              1.0662553685561091,
+              3.679946531964836,
+              4.184589836008149,
+              4.207256159557907
+            ],
+            "recaudo_iva_sobre_pib": [
+              6.689231392989667,
+              8.609060975968367,
+              9.078969690645124,
+              9.00633821823386
+            ]
+          },
+          "residuo_maximo_41_ecuaciones": 3.0531133177191805e-14,
+          "identidades": {
+            "consumo_agregado": 1.1102230246251565e-16,
+            "base_iva_ventas_y_usos_sobre_pib": 4.590617880649933e-16,
+            "iva_hogares_sobre_pib": 2.0697405080824492e-17,
+            "iva_presupuesto_y_compras_sobre_pib": 5.551115123125783e-17,
+            "presupuesto_publico_sobre_pib": 1.0368818084070061e-15,
+            "balanza_de_pagos_sobre_pib": 8.386840790158631e-16,
+            "inversion_segun_regla_sobre_pib": 1.0408340855860843e-16,
+            "tarifa_segun_regla": 9.020562075079397e-17,
+            "exceso_deficit_sobre_meta": 1.1535911115245767e-16
+          },
+          "formacion_localmente_concava": true,
+          "residuo_estacionario_terminal": 0.02448318872014336,
+          "ecuacion_terminal_mayor_residuo": "Taylor_annual",
+          "deuda_final_sobre_cuatro_veces_pib_trimestral_pct": 53.99978648150661,
+          "presupuesto_al_repetir_el_ultimo": {
+            "horizonte": 64,
+            "balance_primario_si_se_repite_pct_pib": 0.58845721250592,
+            "balance_primario_para_deuda_constante_pct_pib": 0.2626773014553516,
+            "excedente_para_amortizar_deuda_pp": 0.3257799110505683,
+            "inversion_ejecutada_pct_pib": 2.5999999999999996,
+            "inversion_programada_pct_pib": 2.6,
+            "iva_pct": 5.476474148401977
+          }
+        },
+        {
+          "horizonte_trimestres": 72,
+          "convergencia": true,
+          "trimestres": [
+            "2027-T1",
+            "2027-T2",
+            "2027-T3",
+            "2027-T4"
+          ],
+          "fiscal": {
+            "inversion_programada_sobre_pib": [
+              2.316042187907465,
+              2.316042187907465,
+              2.316042187907465,
+              2.316042187907465
+            ],
+            "inversion_publica_sobre_pib": [
+              0.0,
+              0.0,
+              0.0,
+              0.2325547378143442
+            ],
+            "tarifa_iva": [
+              5.834290081991631,
+              7.858707745109006,
+              8.430604195504458,
+              8.43060419550446
+            ],
+            "meta_balance_primario_sobre_pib": [
+              1.0879649989490245,
+              3.674691918793728,
+              4.174697325837619,
+              4.197998136195817
+            ],
+            "balance_primario_sobre_pib": [
+              1.0879649989490248,
+              3.6746919187937266,
+              4.174697325837617,
+              4.1979981361958245
+            ],
+            "recaudo_iva_sobre_pib": [
+              6.689496234269003,
+              8.585513341557837,
+              9.05227488159812,
+              8.981711271645086
+            ]
+          },
+          "residuo_maximo_41_ecuaciones": 3.5850951836854015e-14,
+          "identidades": {
+            "consumo_agregado": 1.1102230246251565e-16,
+            "base_iva_ventas_y_usos_sobre_pib": 2.0183436996733356e-15,
+            "iva_hogares_sobre_pib": 1.2899124957415675e-17,
+            "iva_presupuesto_y_compras_sobre_pib": 1.3877787807814457e-16,
+            "presupuesto_publico_sobre_pib": 1.0173317279038248e-15,
+            "balanza_de_pagos_sobre_pib": 9.225234080206417e-16,
+            "inversion_segun_regla_sobre_pib": 2.7755575615628914e-16,
+            "tarifa_segun_regla": 2.1510571102112408e-16,
+            "exceso_deficit_sobre_meta": 4.0158848468863084e-16
+          },
+          "formacion_localmente_concava": true,
+          "residuo_estacionario_terminal": 0.021134863410124848,
+          "ecuacion_terminal_mayor_residuo": "Taylor_annual",
+          "deuda_final_sobre_cuatro_veces_pib_trimestral_pct": 53.34747761517426,
+          "presupuesto_al_repetir_el_ultimo": {
+            "horizonte": 72,
+            "balance_primario_si_se_repite_pct_pib": 0.5739925276921954,
+            "balance_primario_para_deuda_constante_pct_pib": 0.2595042012657376,
+            "excedente_para_amortizar_deuda_pp": 0.31448832642645785,
+            "inversion_ejecutada_pct_pib": 2.5999999999999996,
+            "inversion_programada_pct_pib": 2.6,
+            "iva_pct": 5.441355920710465
+          },
+          "comparado_con_trimestres": 64,
+          "diferencia_maxima_primeros_12": 0.006089878944755184,
+          "estable_en_ventana": false,
+          "cola_estacionaria": false,
+          "ventana_verificada": false
+        },
+        {
+          "horizonte_trimestres": 80,
+          "convergencia": true,
+          "trimestres": [
+            "2027-T1",
+            "2027-T2",
+            "2027-T3",
+            "2027-T4"
+          ],
+          "fiscal": {
+            "inversion_programada_sobre_pib": [
+              2.316042187907465,
+              2.316042187907465,
+              2.316042187907465,
+              2.316042187907465
+            ],
+            "inversion_publica_sobre_pib": [
+              0.0,
+              0.0,
+              0.0,
+              0.23379510732942488
+            ],
+            "tarifa_iva": [
+              5.837919457198258,
+              7.844736172608452,
+              8.412544558773108,
+              8.412544558773108
+            ],
+            "meta_balance_primario_sobre_pib": [
+              1.1029870204362646,
+              3.671375539967841,
+              4.168245768112869,
+              4.1919480364073625
+            ],
+            "balance_primario_sobre_pib": [
+              1.1029870204362628,
+              3.6713755399678383,
+              4.168245768112875,
+              4.1919480364073625
+            ],
+            "recaudo_iva_sobre_pib": [
+              6.6899091684851975,
+              8.569654944114054,
+              9.034301367911679,
+              8.965118425609713
+            ]
+          },
+          "residuo_maximo_41_ecuaciones": 4.0708177569589075e-14,
+          "identidades": {
+            "consumo_agregado": 1.1102230246251565e-16,
+            "base_iva_ventas_y_usos_sobre_pib": 4.595708165061421e-16,
+            "iva_hogares_sobre_pib": 2.298668685957954e-17,
+            "iva_presupuesto_y_compras_sobre_pib": 4.85722573273506e-17,
+            "presupuesto_publico_sobre_pib": 9.548745124570957e-16,
+            "balanza_de_pagos_sobre_pib": 9.18503319374293e-16,
+            "inversion_segun_regla_sobre_pib": 1.249000902703301e-16,
+            "tarifa_segun_regla": 9.020562075079397e-17,
+            "exceso_deficit_sobre_meta": 1.3617579286417936e-16
+          },
+          "formacion_localmente_concava": true,
+          "residuo_estacionario_terminal": 0.018071626879259672,
+          "ecuacion_terminal_mayor_residuo": "Taylor_annual",
+          "deuda_final_sobre_cuatro_veces_pib_trimestral_pct": 52.74164303262867,
+          "presupuesto_al_repetir_el_ultimo": {
+            "horizonte": 80,
+            "balance_primario_si_se_repite_pct_pib": 0.5527336451848813,
+            "balance_primario_para_deuda_constante_pct_pib": 0.2565571712191297,
+            "excedente_para_amortizar_deuda_pp": 0.29617647396575164,
+            "inversion_ejecutada_pct_pib": 2.5999999999999988,
+            "inversion_programada_pct_pib": 2.6,
+            "iva_pct": 5.403751671365249
+          },
+          "comparado_con_trimestres": 72,
+          "diferencia_maxima_primeros_12": 0.004179620783495375,
+          "estable_en_ventana": false,
+          "cola_estacionaria": false,
+          "ventana_verificada": false
+        },
+        {
+          "horizonte_trimestres": 88,
+          "convergencia": true,
+          "trimestres": [
+            "2027-T1",
+            "2027-T2",
+            "2027-T3",
+            "2027-T4"
+          ],
+          "fiscal": {
+            "inversion_programada_sobre_pib": [
+              2.316042187907465,
+              2.316042187907465,
+              2.316042187907465,
+              2.316042187907465
+            ],
+            "inversion_publica_sobre_pib": [
+              0.0,
+              0.0,
+              0.0,
+              0.23463065751575685
+            ],
+            "tarifa_iva": [
+              5.840380603153288,
+              7.8353133688142655,
+              8.40037033620712,
+              8.400370336207118
+            ],
+            "meta_balance_primario_sobre_pib": [
+              1.1131348827110483,
+              3.6691033656115133,
+              4.1638419922097825,
+              4.187822641367467
+            ],
+            "balance_primario_sobre_pib": [
+              1.113134882711047,
+              3.669103365611516,
+              4.163841992209768,
+              4.187822641367469
+            ],
+            "recaudo_iva_sobre_pib": [
+              6.690215989584002,
+              8.558954344505883,
+              9.022167826318451,
+              8.953915237278618
+            ]
+          },
+          "residuo_maximo_41_ecuaciones": 4.163336342344337e-14,
+          "identidades": {
+            "consumo_agregado": 1.1102230246251565e-16,
+            "base_iva_ventas_y_usos_sobre_pib": 8.949444279215281e-16,
+            "iva_hogares_sobre_pib": 1.3254146572132571e-17,
+            "iva_presupuesto_y_compras_sobre_pib": 6.245004513516506e-17,
+            "presupuesto_publico_sobre_pib": 7.852155515589363e-16,
+            "balanza_de_pagos_sobre_pib": 1.0531143535372896e-15,
+            "inversion_segun_regla_sobre_pib": 1.214306433183765e-16,
+            "tarifa_segun_regla": 1.1796119636642288e-16,
+            "exceso_deficit_sobre_meta": 1.457167719820518e-16
+          },
+          "formacion_localmente_concava": true,
+          "residuo_estacionario_terminal": 0.015072830552924354,
+          "ecuacion_terminal_mayor_residuo": "Taylor_annual",
+          "deuda_final_sobre_cuatro_veces_pib_trimestral_pct": 52.19472411255188,
+          "presupuesto_al_repetir_el_ultimo": {
+            "horizonte": 88,
+            "balance_primario_si_se_repite_pct_pib": 0.5272800189206923,
+            "balance_primario_para_deuda_constante_pct_pib": 0.2538967313285043,
+            "excedente_para_amortizar_deuda_pp": 0.27338328759218794,
+            "inversion_ejecutada_pct_pib": 2.5999999999999996,
+            "inversion_programada_pct_pib": 2.6,
+            "iva_pct": 5.36663898827468
+          },
+          "comparado_con_trimestres": 80,
+          "diferencia_maxima_primeros_12": 0.002824751795248437,
+          "estable_en_ventana": false,
+          "cola_estacionaria": false,
+          "ventana_verificada": false
+        },
+        {
+          "horizonte_trimestres": 128,
+          "convergencia": true,
+          "trimestres": [
+            "2027-T1",
+            "2027-T2",
+            "2027-T3",
+            "2027-T4"
+          ],
+          "fiscal": {
+            "inversion_programada_sobre_pib": [
+              2.316042187907465,
+              2.316042187907465,
+              2.316042187907465,
+              2.316042187907465
+            ],
+            "inversion_publica_sobre_pib": [
+              0.0,
+              0.0,
+              0.0,
+              0.23579655606515432
+            ],
+            "tarifa_iva": [
+              5.843915097451786,
+              7.821974788984701,
+              8.383160945624306,
+              8.383160945624304
+            ],
+            "meta_balance_primario_sobre_pib": [
+              1.1276764576186225,
+              3.665990066369582,
+              4.157700013332427,
+              4.18205771147051
+            ],
+            "balance_primario_sobre_pib": [
+              1.127676457618621,
+              3.665990066369588,
+              4.157700013332436,
+              4.182057711470506
+            ],
+            "recaudo_iva_sobre_pib": [
+              6.690783670335248,
+              8.543840687648343,
+              9.005026011225697,
+              8.938080424464747
+            ]
+          },
+          "residuo_maximo_41_ecuaciones": 4.0245584642661925e-14,
+          "identidades": {
+            "consumo_agregado": 1.1102230246251565e-16,
+            "base_iva_ventas_y_usos_sobre_pib": 4.520766039078022e-16,
+            "iva_hogares_sobre_pib": 1.8501157023676562e-17,
+            "iva_presupuesto_y_compras_sobre_pib": 4.85722573273506e-17,
+            "presupuesto_publico_sobre_pib": 1.016181878130719e-15,
+            "balanza_de_pagos_sobre_pib": 9.322920771503696e-16,
+            "inversion_segun_regla_sobre_pib": 9.71445146547012e-17,
+            "tarifa_segun_regla": 6.938893903907228e-17,
+            "exceso_deficit_sobre_meta": 7.37257477290143e-17
+          },
+          "formacion_localmente_concava": true,
+          "residuo_estacionario_terminal": 0.0035657236803865455,
+          "ecuacion_terminal_mayor_residuo": "Ricardian_budget",
+          "deuda_final_sobre_cuatro_veces_pib_trimestral_pct": 50.357875061142046,
+          "presupuesto_al_repetir_el_ultimo": {
+            "horizonte": 128,
+            "balance_primario_si_se_repite_pct_pib": 0.3797240344247898,
+            "balance_primario_para_deuda_constante_pct_pib": 0.24496153762780642,
+            "excedente_para_amortizar_deuda_pp": 0.13476249679698335,
+            "inversion_ejecutada_pct_pib": 2.6,
+            "inversion_programada_pct_pib": 2.6,
+            "iva_pct": 5.199319809794666
+          },
+          "comparado_con_trimestres": 88,
+          "diferencia_maxima_primeros_12": 0.004031315889616083,
+          "estable_en_ventana": false,
+          "cola_estacionaria": false,
+          "ventana_verificada": false
+        },
+        {
+          "horizonte_trimestres": 192,
+          "convergencia": true,
+          "trimestres": [
+            "2027-T1",
+            "2027-T2",
+            "2027-T3",
+            "2027-T4"
+          ],
+          "fiscal": {
+            "inversion_programada_sobre_pib": [
+              2.316042187907465,
+              2.316042187907465,
+              2.316042187907465,
+              2.316042187907465
+            ],
+            "inversion_publica_sobre_pib": [
+              0.0,
+              0.0,
+              0.0,
+              0.23547593368930417
+            ],
+            "tarifa_iva": [
+              5.842936639787531,
+              7.825649381268743,
+              8.38790040156444,
+              8.38790040156444
+            ],
+            "meta_balance_primario_sobre_pib": [
+              1.1236553313196067,
+              3.6668409923373524,
+              4.1593880165443355,
+              4.183644100100674
+            ],
+            "balance_primario_sobre_pib": [
+              1.1236553313196056,
+              3.6668409923373524,
+              4.159388016544338,
+              4.183644100100691
+            ],
+            "recaudo_iva_sobre_pib": [
+              6.690614608271907,
+              8.548001482509068,
+              9.00974672592944,
+              8.942442068776064
+            ]
+          },
+          "residuo_maximo_41_ecuaciones": 5.2504297206231363e-14,
+          "identidades": {
+            "consumo_agregado": 1.1102230246251565e-16,
+            "base_iva_ventas_y_usos_sobre_pib": 6.66289202325905e-16,
+            "iva_hogares_sobre_pib": 1.96888007601379e-17,
+            "iva_presupuesto_y_compras_sobre_pib": 4.85722573273506e-17,
+            "presupuesto_publico_sobre_pib": 1.2227870493228158e-15,
+            "balanza_de_pagos_sobre_pib": 8.405688218215173e-16,
+            "inversion_segun_regla_sobre_pib": 1.5352302762394743e-16,
+            "tarifa_segun_regla": 9.71445146547012e-17,
+            "exceso_deficit_sobre_meta": 1.231653667943533e-16
+          },
+          "formacion_localmente_concava": true,
+          "residuo_estacionario_terminal": 0.0013402253120471663,
+          "ecuacion_terminal_mayor_residuo": "Taylor_annual",
+          "deuda_final_sobre_cuatro_veces_pib_trimestral_pct": 49.44197819178398,
+          "presupuesto_al_repetir_el_ultimo": {
+            "horizonte": 192,
+            "balance_primario_si_se_repite_pct_pib": 0.29121838578860915,
+            "balance_primario_para_deuda_constante_pct_pib": 0.24050623634365403,
+            "excedente_para_amortizar_deuda_pp": 0.05071214944495513,
+            "inversion_ejecutada_pct_pib": 2.6,
+            "inversion_programada_pct_pib": 2.6,
+            "iva_pct": 5.13022168448851
+          },
+          "comparado_con_trimestres": 128,
+          "diferencia_maxima_primeros_12": 0.0011134872279278951,
+          "estable_en_ventana": false,
+          "cola_estacionaria": false,
+          "ventana_verificada": false
+        },
+        {
+          "horizonte_trimestres": 256,
+          "convergencia": true,
+          "trimestres": [
+            "2027-T1",
+            "2027-T2",
+            "2027-T3",
+            "2027-T4"
+          ],
+          "fiscal": {
+            "inversion_programada_sobre_pib": [
+              2.316042187907465,
+              2.316042187907465,
+              2.316042187907465,
+              2.316042187907465
+            ],
+            "inversion_publica_sobre_pib": [
+              0.0,
+              0.0,
+              0.0,
+              0.23540290052677276
+            ],
+            "tarifa_iva": [
+              5.842714686184646,
+              7.8264850547892895,
+              8.388978451165224,
+              8.388978451165224
+            ],
+            "meta_balance_primario_sobre_pib": [
+              1.1227426727678662,
+              3.6670354349124015,
+              4.159772617989698,
+              4.184005399765356
+            ],
+            "balance_primario_sobre_pib": [
+              1.1227426727678729,
+              3.667035434912396,
+              4.159772617989707,
+              4.184005399765354
+            ],
+            "recaudo_iva_sobre_pib": [
+              6.69057763966782,
+              8.548948075254422,
+              9.010820580127785,
+              8.943434160725554
+            ]
+          },
+          "residuo_maximo_41_ecuaciones": 4.533410683886056e-14,
+          "identidades": {
+            "consumo_agregado": 1.1102230246251565e-16,
+            "base_iva_ventas_y_usos_sobre_pib": 6.681335769352371e-16,
+            "iva_hogares_sobre_pib": 2.4640981744706485e-17,
+            "iva_presupuesto_y_compras_sobre_pib": 5.551115123125783e-17,
+            "presupuesto_publico_sobre_pib": 1.2302876315497196e-15,
+            "balanza_de_pagos_sobre_pib": 1.0123491768252868e-15,
+            "inversion_segun_regla_sobre_pib": 1.249000902703301e-16,
+            "tarifa_segun_regla": 1.1796119636642288e-16,
+            "exceso_deficit_sobre_meta": 1.5265566588595902e-16
+          },
+          "formacion_localmente_concava": true,
+          "residuo_estacionario_terminal": 0.0008435171748302217,
+          "ecuacion_terminal_mayor_residuo": "Ricardian_budget",
+          "deuda_final_sobre_cuatro_veces_pib_trimestral_pct": 48.57684538331596,
+          "presupuesto_al_repetir_el_ultimo": {
+            "horizonte": 256,
+            "balance_primario_si_se_repite_pct_pib": 0.284756444953229,
+            "balance_primario_para_deuda_constante_pct_pib": 0.2362978724530685,
+            "excedente_para_amortizar_deuda_pp": 0.04845857250016048,
+            "inversion_ejecutada_pct_pib": 2.6,
+            "inversion_programada_pct_pib": 2.6,
+            "iva_pct": 5.130221671165028
+          },
+          "comparado_con_trimestres": 192,
+          "diferencia_maxima_primeros_12": 0.00025288290848596295,
+          "estable_en_ventana": false,
+          "cola_estacionaria": false,
+          "ventana_verificada": false
+        },
+        {
+          "horizonte_trimestres": 384,
+          "convergencia": true,
+          "trimestres": [
+            "2027-T1",
+            "2027-T2",
+            "2027-T3",
+            "2027-T4"
+          ],
+          "fiscal": {
+            "inversion_programada_sobre_pib": [
+              2.316042187907465,
+              2.316042187907465,
+              2.316042187907465,
+              2.316042187907465
+            ],
+            "inversion_publica_sobre_pib": [
+              0.0,
+              0.0,
+              0.0,
+              0.2353901818857145
+            ],
+            "tarifa_iva": [
+              5.842676069287193,
+              7.826630530799922,
+              8.389166128646888,
+              8.38916612864689
+            ],
+            "meta_balance_primario_sobre_pib": [
+              1.1225838637453769,
+              3.667069319157984,
+              4.159839598552082,
+              4.184068317619186
+            ],
+            "balance_primario_sobre_pib": [
+              1.1225838637453747,
+              3.6670693191579726,
+              4.159839598552079,
+              4.184068317619181
+            ],
+            "recaudo_iva_sobre_pib": [
+              6.690571259681718,
+              8.549112873454186,
+              9.011007529978848,
+              8.94360687349367
+            ]
+          },
+          "residuo_maximo_41_ecuaciones": 5.3409596314670904e-14,
+          "identidades": {
+            "consumo_agregado": 1.1102230246251565e-16,
+            "base_iva_ventas_y_usos_sobre_pib": 7.407492950924692e-16,
+            "iva_hogares_sobre_pib": 2.033783964373502e-17,
+            "iva_presupuesto_y_compras_sobre_pib": 6.938893903907228e-17,
+            "presupuesto_publico_sobre_pib": 2.449365087050981e-15,
+            "balanza_de_pagos_sobre_pib": 9.554686027287483e-16,
+            "inversion_segun_regla_sobre_pib": 7.979727989493313e-17,
+            "tarifa_segun_regla": 1.734723475976807e-16,
+            "exceso_deficit_sobre_meta": 1.700029006457271e-16
+          },
+          "formacion_localmente_concava": true,
+          "residuo_estacionario_terminal": 0.000895726589938084,
+          "ecuacion_terminal_mayor_residuo": "Ricardian_budget",
+          "deuda_final_sobre_cuatro_veces_pib_trimestral_pct": 46.90318055451797,
+          "presupuesto_al_repetir_el_ultimo": {
+            "horizonte": 384,
+            "balance_primario_si_se_repite_pct_pib": 0.28070365507573297,
+            "balance_primario_para_deuda_constante_pct_pib": 0.22815647432146177,
+            "excedente_para_amortizar_deuda_pp": 0.0525471807542712,
+            "inversion_ejecutada_pct_pib": 2.6,
+            "inversion_programada_pct_pib": 2.6,
+            "iva_pct": 5.130221671165028
+          },
+          "comparado_con_trimestres": 256,
+          "diferencia_maxima_primeros_12": 4.4009427620284036e-05,
+          "estable_en_ventana": false,
+          "cola_estacionaria": false,
+          "ventana_verificada": false
+        },
+        {
+          "horizonte_trimestres": 512,
+          "convergencia": true,
+          "trimestres": [
+            "2027-T1",
+            "2027-T2",
+            "2027-T3",
+            "2027-T4"
+          ],
+          "fiscal": {
+            "inversion_programada_sobre_pib": [
+              2.316042187907465,
+              2.316042187907465,
+              2.316042187907465,
+              2.316042187907465
+            ],
+            "inversion_publica_sobre_pib": [
+              0.0,
+              0.0,
+              0.0,
+              0.23538985966904724
+            ],
+            "tarifa_iva": [
+              5.842675091097213,
+              7.826634216105887,
+              8.38917088306281,
+              8.38917088306281
+            ],
+            "meta_balance_primario_sobre_pib": [
+              1.1225798409420833,
+              3.667070177674366,
+              4.159841295461906,
+              4.184069911585192
+            ],
+            "balance_primario_sobre_pib": [
+              1.1225798409420813,
+              3.6670701776743795,
+              4.159841295461905,
+              4.184069911585196
+            ],
+            "recaudo_iva_sobre_pib": [
+              6.690571098272987,
+              8.549117048294608,
+              9.011012265972326,
+              8.943611248808494
+            ]
+          },
+          "residuo_maximo_41_ecuaciones": 8.097842201038168e-14,
+          "identidades": {
+            "consumo_agregado": 1.1102230246251565e-16,
+            "base_iva_ventas_y_usos_sobre_pib": 6.7641435362602e-16,
+            "iva_hogares_sobre_pib": 1.872105751138628e-17,
+            "iva_presupuesto_y_compras_sobre_pib": 5.551115123125783e-17,
+            "presupuesto_publico_sobre_pib": 5.455961948562505e-15,
+            "balanza_de_pagos_sobre_pib": 1.468377076000234e-15,
+            "inversion_segun_regla_sobre_pib": 1.0408340855860843e-16,
+            "tarifa_segun_regla": 1.3877787807814457e-16,
+            "exceso_deficit_sobre_meta": 1.0928757898653885e-16
+          },
+          "formacion_localmente_concava": true,
+          "residuo_estacionario_terminal": 0.0010282835069117535,
+          "ecuacion_terminal_mayor_residuo": "Ricardian_budget",
+          "deuda_final_sobre_cuatro_veces_pib_trimestral_pct": 45.08372983715159,
+          "presupuesto_al_repetir_el_ultimo": {
+            "horizonte": 512,
+            "balance_primario_si_se_repite_pct_pib": 0.2799059136386004,
+            "balance_primario_para_deuda_constante_pct_pib": 0.21930591331540272,
+            "excedente_para_amortizar_deuda_pp": 0.06060000032319769,
+            "inversion_ejecutada_pct_pib": 2.5999999999999996,
+            "inversion_programada_pct_pib": 2.6,
+            "iva_pct": 5.130221671165028
+          },
+          "comparado_con_trimestres": 384,
+          "diferencia_maxima_primeros_12": 1.1148292890506006e-06,
+          "estable_en_ventana": true,
+          "cola_estacionaria": false,
+          "ventana_verificada": false
+        },
+        {
+          "horizonte_trimestres": 768,
+          "convergencia": true,
+          "trimestres": [
+            "2027-T1",
+            "2027-T2",
+            "2027-T3",
+            "2027-T4"
+          ],
+          "fiscal": {
+            "inversion_programada_sobre_pib": [
+              2.316042187907465,
+              2.316042187907465,
+              2.316042187907465,
+              2.316042187907465
+            ],
+            "inversion_publica_sobre_pib": [
+              0.0,
+              0.0,
+              0.0,
+              0.23538985091098313
+            ],
+            "tarifa_iva": [
+              5.842675064509444,
+              7.826634316274775,
+              8.38917101229079,
+              8.38917101229079
+            ],
+            "meta_balance_primario_sobre_pib": [
+              1.1225797315999642,
+              3.667070201009458,
+              4.1598413415850315,
+              4.184069954910226
+            ],
+            "balance_primario_sobre_pib": [
+              1.1225797315999535,
+              3.6670702010094613,
+              4.159841341585029,
+              4.1840699549102185
+            ],
+            "recaudo_iva_sobre_pib": [
+              6.690571093885923,
+              8.549117161769376,
+              9.011012394699582,
+              8.943611367732263
+            ]
+          },
+          "residuo_maximo_41_ecuaciones": 1.288074010712573e-13,
+          "identidades": {
+            "consumo_agregado": 1.1102230246251565e-16,
+            "base_iva_ventas_y_usos_sobre_pib": 6.680934553549759e-16,
+            "iva_hogares_sobre_pib": 1.7377843727020046e-17,
+            "iva_presupuesto_y_compras_sobre_pib": 5.551115123125783e-17,
+            "presupuesto_publico_sobre_pib": 4.398282376391497e-15,
+            "balanza_de_pagos_sobre_pib": 1.5136493750313282e-15,
+            "inversion_segun_regla_sobre_pib": 1.491862189340054e-16,
+            "tarifa_segun_regla": 9.71445146547012e-17,
+            "exceso_deficit_sobre_meta": 1.3617579286417936e-16
+          },
+          "formacion_localmente_concava": true,
+          "residuo_estacionario_terminal": 0.0013983943017967793,
+          "ecuacion_terminal_mayor_residuo": "Ricardian_budget",
+          "deuda_final_sobre_cuatro_veces_pib_trimestral_pct": 40.54230164985286,
+          "presupuesto_al_repetir_el_ultimo": {
+            "horizonte": 768,
+            "balance_primario_si_se_repite_pct_pib": 0.27971224608333695,
+            "balance_primario_para_deuda_constante_pct_pib": 0.1972145277984868,
+            "excedente_para_amortizar_deuda_pp": 0.08249771828485017,
+            "inversion_ejecutada_pct_pib": 2.5999999999999996,
+            "inversion_programada_pct_pib": 2.6,
+            "iva_pct": 5.130221671165028
+          },
+          "comparado_con_trimestres": 512,
+          "diferencia_maxima_primeros_12": 3.030171885631816e-08,
+          "estable_en_ventana": true,
+          "cola_estacionaria": false,
+          "ventana_verificada": false
+        },
+        {
+          "horizonte_trimestres": 1024,
+          "convergencia": true,
+          "trimestres": [
+            "2027-T1",
+            "2027-T2",
+            "2027-T3",
+            "2027-T4"
+          ],
+          "fiscal": {
+            "inversion_programada_sobre_pib": [
+              2.316042187907465,
+              2.316042187907465,
+              2.316042187907465,
+              2.316042187907465
+            ],
+            "inversion_publica_sobre_pib": [
+              0.0,
+              0.0,
+              0.0,
+              0.23538985090456946
+            ],
+            "tarifa_iva": [
+              5.842675064489963,
+              7.826634316348192,
+              8.389171012385518,
+              8.389171012385516
+            ],
+            "meta_balance_primario_sobre_pib": [
+              1.1225797315198256,
+              3.6670702010265566,
+              4.159841341618843,
+              4.184069954941983
+            ],
+            "balance_primario_sobre_pib": [
+              1.122579731519823,
+              3.6670702010265526,
+              4.159841341618839,
+              4.184069954941984
+            ],
+            "recaudo_iva_sobre_pib": [
+              6.690571093882718,
+              8.549117161852546,
+              9.01101239479394,
+              8.943611367819443
+            ]
+          },
+          "residuo_maximo_41_ecuaciones": 6.239456911030068e-14,
+          "identidades": {
+            "consumo_agregado": 1.1102230246251565e-16,
+            "base_iva_ventas_y_usos_sobre_pib": 6.723152943966263e-16,
+            "iva_hogares_sobre_pib": 1.7189732132267938e-17,
+            "iva_presupuesto_y_compras_sobre_pib": 6.245004513516506e-17,
+            "presupuesto_publico_sobre_pib": 2.3383297557227736e-15,
+            "balanza_de_pagos_sobre_pib": 1.0195394563054132e-15,
+            "inversion_segun_regla_sobre_pib": 1.1102230246251565e-16,
+            "tarifa_segun_regla": 9.71445146547012e-17,
+            "exceso_deficit_sobre_meta": 9.540979117872439e-17
+          },
+          "formacion_localmente_concava": true,
+          "residuo_estacionario_terminal": 0.0019085469471084027,
+          "ecuacion_terminal_mayor_residuo": "Ricardian_budget",
+          "deuda_final_sobre_cuatro_veces_pib_trimestral_pct": 34.35283210355656,
+          "presupuesto_al_repetir_el_ultimo": {
+            "horizonte": 1024,
+            "balance_primario_si_se_repite_pct_pib": 0.27970414046650255,
+            "balance_primario_para_deuda_constante_pct_pib": 0.16710638730766433,
+            "excedente_para_amortizar_deuda_pp": 0.11259775315883823,
+            "inversion_ejecutada_pct_pib": 2.6,
+            "inversion_programada_pct_pib": 2.6,
+            "iva_pct": 5.130221671165028
+          },
+          "comparado_con_trimestres": 768,
+          "diferencia_maxima_primeros_12": 2.220801320618193e-11,
+          "estable_en_ventana": true,
+          "cola_estacionaria": false,
+          "ventana_verificada": false
+        },
+        {
+          "horizonte_trimestres": 1536,
+          "convergencia": true,
+          "trimestres": [
+            "2027-T1",
+            "2027-T2",
+            "2027-T3",
+            "2027-T4"
+          ],
+          "fiscal": {
+            "inversion_programada_sobre_pib": [
+              2.316042187907465,
+              2.316042187907465,
+              2.316042187907465,
+              2.316042187907465
+            ],
+            "inversion_publica_sobre_pib": [
+              0.0,
+              0.0,
+              0.0,
+              0.23538985090456113
+            ],
+            "tarifa_iva": [
+              5.842675064489946,
+              7.826634316348248,
+              8.38917101238557,
+              8.38917101238557
+            ],
+            "meta_balance_primario_sobre_pib": [
+              1.1225797315197672,
+              3.667070201026576,
+              4.159841341618852,
+              4.18406995494199
+            ],
+            "balance_primario_sobre_pib": [
+              1.1225797315197699,
+              3.6670702010265774,
+              4.159841341618857,
+              4.184069954941993
+            ],
+            "recaudo_iva_sobre_pib": [
+              6.690571093882715,
+              8.549117161852609,
+              9.011012394793992,
+              8.94361136781949
+            ]
+          },
+          "residuo_maximo_41_ecuaciones": 8.535394613318202e-13,
+          "identidades": {
+            "consumo_agregado": 1.1102230246251565e-16,
+            "base_iva_ventas_y_usos_sobre_pib": 6.680941506252987e-16,
+            "iva_hogares_sobre_pib": 1.7510072305590588e-17,
+            "iva_presupuesto_y_compras_sobre_pib": 5.551115123125783e-17,
+            "presupuesto_publico_sobre_pib": 3.785867405753688e-14,
+            "balanza_de_pagos_sobre_pib": 1.1552463039616033e-14,
+            "inversion_segun_regla_sobre_pib": 1.3530843112619095e-16,
+            "tarifa_segun_regla": 9.71445146547012e-17,
+            "exceso_deficit_sobre_meta": 1.3617579286417936e-16
+          },
+          "formacion_localmente_concava": true,
+          "residuo_estacionario_terminal": 0.003555889324052486,
+          "ecuacion_terminal_mayor_residuo": "Ricardian_budget",
+          "deuda_final_sobre_cuatro_veces_pib_trimestral_pct": 14.373415814785856,
+          "presupuesto_al_repetir_el_ultimo": {
+            "horizonte": 1536,
+            "balance_primario_si_se_repite_pct_pib": 0.27970378862647555,
+            "balance_primario_para_deuda_constante_pct_pib": 0.06991824088445903,
+            "excedente_para_amortizar_deuda_pp": 0.20978554774201652,
+            "inversion_ejecutada_pct_pib": 2.6,
+            "inversion_programada_pct_pib": 2.6,
+            "iva_pct": 5.130221671165028
+          },
+          "comparado_con_trimestres": 1024,
+          "diferencia_maxima_primeros_12": 1.61259894326804e-14,
+          "estable_en_ventana": true,
+          "cola_estacionaria": false,
+          "ventana_verificada": false
+        }
+      ]
+    }
+  }
+}

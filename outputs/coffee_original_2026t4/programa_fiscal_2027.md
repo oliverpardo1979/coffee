@@ -126,3 +126,23 @@ python scripts/programa_fiscal_2027.py
 python scripts/resolver_cierre_2026t4.py
 python scripts/diagnosticar_cierre_fiscal.py
 ```
+
+## Ajuste fiscal durante 2027
+
+Se mantienen los 28 estados heredados de 2026-T4, el pago íntegro de la deuda y las sendas externas sin choques nuevos. Los cuatro ejercicios comparten el mismo estado estacionario de referencia, con inversión pública de 2,60 % del PIB trimestral e IVA efectivo de 5,1302 %. El IVA heredado es 5,71 % de las ventas antes de IVA. En 2027 se compara el programa de inversión de 2,316 % del PIB con un programa de cero. Para cada uno se ensayan la meta de balance acordada y una meta más exigente. El algoritmo conserva el piso de inversión en cero y calcula el IVA sin tope superior sobre la base de ventas que generan los precios y cantidades de cada trimestre.
+
+En el ejercicio de mayor ajuste se suman 5 puntos del PIB trimestral a la meta de balance primario, dadas las brechas y el déficit rezagado. La cifra es un supuesto de sensibilidad. En la ecuación 48 se reduce el déficit tendencial en 5/(1 − 0,2) = 6,25 puntos en 2027 para elevar el superávit exigido en 5 puntos a iguales condiciones. La respuesta del PIB, de la deuda y del balance rezagado hace que las metas efectivas difieran entre ejercicios. El suplemento se retira en cuatro pasos iguales durante 2028 y la inversión programada alcanza 2,60 % en 2028-T4.
+
+Con la meta anterior, ninguno de los dos programas de inversión da una solución numérica a 64 trimestres en las pruebas efectuadas. Con la meta más exigente y un programa de inversión de cero se encuentran raíces a 64, 72 y 80 trimestres. Con la misma meta y el programa original de 2,316 % del PIB en 2027, el algoritmo resuelve horizontes más largos y determina en qué trimestre vuelve a ejecutarse inversión. La tabla corresponde a la solución a 1.024 trimestres de este último ejercicio.
+
+| Variable | 2027-T1 | 2027-T2 | 2027-T3 | 2027-T4 |
+|---|---:|---:|---:|---:|
+| Inversión pública programada, % del PIB trimestral | 2,32 | 2,32 | 2,32 | 2,32 |
+| Inversión pública ejecutada, % del PIB trimestral | 0,00 | 0,00 | 0,00 | 0,24 |
+| Tarifa efectiva del IVA, % de las ventas antes de IVA | 5,84 | 7,83 | 8,39 | 8,39 |
+| Recaudo de IVA, % del PIB trimestral | 6,69 | 8,55 | 9,01 | 8,94 |
+| Balance primario, % del PIB trimestral | +1,12 | +3,67 | +4,16 | +4,18 |
+
+Dentro del horizonte se cumplen las 41 ecuaciones, las identidades del presupuesto público y de la balanza de pagos y el criterio de concavidad local de la formación de capital. El recaudo de IVA cuadra al reconstruirlo con las compras, incluido el consumo de los hogares. La diferencia máxima de las primeras doce observaciones de todas las variables entre 768 y 1.024 trimestres es inferior a 10⁻⁹ en las coordenadas escaladas del algoritmo. En el último trimestre la deuda bruta equivale a 34,35 % de cuatro veces el PIB de ese trimestre. Repetir esa asignación produciría un superávit primario de 0,2797 % del PIB y mantener constantes las deudas en unidades de tendencia requeriría 0,1671 %. La diferencia de 0,1126 puntos permite seguir amortizando deuda. La inversión se ejecuta en su totalidad y el IVA ya llegó a su referencia. El residuo máximo al repetir el último trimestre es 0,00191, superior al umbral de 0,000001. Los datos de 2027 son resultados de un ejercicio de horizonte finito. La prolongación estacionaria sigue pendiente.
+
+Los controles, los intentos sin convergencia y las pruebas a un trimestre bajo repetición de la asignación se conservan en [los resultados reproducibles](diagnostico_ajuste_2027.json). Desde la raíz del repositorio se reproducen con `python scripts/diagnosticar_ajuste_2027.py`.

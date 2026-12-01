@@ -7,6 +7,7 @@ from scipy.optimize import root
 from diagnosticar_cierre_fiscal import comprobar_ancla
 from long_debt_path import PathFailure
 from programa_fiscal_2027 import CARPETA, ProgramaFiscal, guardar_json, preparar
+from regla_fiscal_48 import COEFICIENTES_ADOPTADOS_COLOMBIA
 
 
 def estacionario(modelo, final, inversion, aproximacion):
@@ -58,13 +59,23 @@ def estacionario(modelo, final, inversion, aproximacion):
         curvatura_formacion_capital=controles["curvatura_maxima_formacion_capital"])
 
 
-def transicion(inversion, tarifa_referencia, estacionario_final, horizonte):
+def preparar_transicion(inversion, tarifa_referencia, horizonte, *, inversion_2027=None, mejora_balance_2027=0.):
     modelo, estado, programa, _ = preparar(horizonte)
     # Only the reference for VAT rebates changes. The inherited tariff comes from the measured state.
     modelo.s["tau_vat"] = tarifa_referencia
-    apertura = programa.inversion_programada[0]
+    apertura = programa.inversion_programada[0] if inversion_2027 is None else inversion_2027
     peso = np.clip((np.arange(horizonte) - 3) / 4, 0., 1.)
-    programa = replace(programa, inversion_programada=apertura + peso * (inversion - apertura))
+    # In (48) the coefficient on the reference deficit is 1 - rho_D. Holding gaps and lags
+    # fixed, this raises the primary-balance target by the specified share of quarterly GDP.
+    persistencia = COEFICIENTES_ADOPTADOS_COLOMBIA["rho_D"]
+    programa = replace(programa, inversion_programada=apertura + peso * (inversion - apertura),
+                       deficit_tendencial=programa.deficit_tendencial
+                       - (1. - peso) * mejora_balance_2027 / (1. - persistencia))
+    return modelo, estado, programa
+
+
+def transicion(inversion, tarifa_referencia, estacionario_final, horizonte):
+    modelo, estado, programa = preparar_transicion(inversion, tarifa_referencia, horizonte)
     registro = dict(horizonte_trimestres=horizonte, estados_2026t4=len(estado),
                     iva_heredado_pct=100 * estado["tau_vat"], iva_referencia_pct=100 * tarifa_referencia,
                     programa_inversion_pct_pib_2027_2028=(100 * programa.inversion_programada[:8]).tolist(),
