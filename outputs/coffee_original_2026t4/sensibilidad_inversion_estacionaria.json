@@ -1,0 +1,125 @@
+{
+  "base": {
+    "inversion_programada_pct_pib": 2.8000000000000003,
+    "inversion_ejecutada_pct_pib": 2.8000000000000003,
+    "iva_efectivo_pct": 5.314355921089739,
+    "deuda_bruta_pct_pib_anual": 57.49999999999999,
+    "balance_primario_pct_pib": 0.2797037880668929,
+    "pib_deflactado_por_ipc": 1.0,
+    "produccion_domestica_no_petrolera": 0.838204708482205,
+    "consumo_privado": 0.7025118994730754,
+    "capital_publico_productivo": 0.40124439759107366,
+    "iva_recaudado_pct_pib": 5.700000000000002,
+    "ecuaciones_verificadas": 41,
+    "residuo_estacionario_maximo": 8.881784197001252e-16,
+    "identidades": {
+      "consumo_agregado": 1.1102230246251565e-16,
+      "base_iva_ventas_y_usos_sobre_pib": 0.0,
+      "iva_hogares_sobre_pib": 5.90012030464686e-18,
+      "iva_presupuesto_y_compras_sobre_pib": 2.0816681711721685e-17,
+      "presupuesto_publico_sobre_pib": 5.551115123125783e-16,
+      "balanza_de_pagos_sobre_pib": 1.0581813203458523e-16,
+      "inversion_segun_regla_sobre_pib": 1.0408340855860843e-17,
+      "tarifa_segun_regla": 0.0,
+      "exceso_deficit_sobre_meta": 0.0
+    },
+    "curvatura_formacion_capital": -1.05
+  },
+  "sensibilidad": {
+    "inversion_programada_pct_pib": 2.6,
+    "inversion_ejecutada_pct_pib": 2.6,
+    "iva_efectivo_pct": 5.130221671165028,
+    "deuda_bruta_pct_pib_anual": 57.5,
+    "balance_primario_pct_pib": 0.27970378806686774,
+    "pib_deflactado_por_ipc": 0.9970656335501542,
+    "produccion_domestica_no_petrolera": 0.8356267782419133,
+    "consumo_privado": 0.7018003264049324,
+    "capital_publico_productivo": 0.3714468027939606,
+    "iva_recaudado_pct_pib": 5.514007335331904,
+    "ecuaciones_verificadas": 41,
+    "residuo_estacionario_maximo": 5.782411586589357e-15,
+    "identidades": {
+      "consumo_agregado": 0.0,
+      "base_iva_ventas_y_usos_sobre_pib": 2.226980827073728e-16,
+      "iva_hogares_sobre_pib": 5.712452650161329e-18,
+      "iva_presupuesto_y_compras_sobre_pib": 1.3877787807814457e-17,
+      "presupuesto_publico_sobre_pib": 2.226980827073728e-16,
+      "balanza_de_pagos_sobre_pib": 2.018201374535566e-16,
+      "inversion_segun_regla_sobre_pib": 1.8041124150158794e-16,
+      "tarifa_segun_regla": 0.0,
+      "exceso_deficit_sobre_meta": 1.700029006457271e-16
+    },
+    "curvatura_formacion_capital": -1.05
+  },
+  "variacion_niveles_pct": {
+    "pib_deflactado_por_ipc": -0.29343664498457933,
+    "produccion_domestica_no_petrolera": -0.307553777043279,
+    "consumo_privado": -0.10128982422599186,
+    "capital_publico_productivo": -7.42629553858124
+  },
+  "presupuesto_a_deuda_y_tarifa_vigentes": {
+    "iva_pct": 5.314355921089739,
+    "deuda_sobre_pib_anual_representativo_pct": 57.5,
+    "balance_primario_pct_pib": 0.2797037880668651,
+    "inversion_necesaria_pct_pib": 2.800000000000032,
+    "inversion_programada_pct_pib": 2.6,
+    "inversion_necesaria_menos_programada_pp": 0.2000000000000321,
+    "residuo_maximo_original_excepto_regla_inversion": 2.649049840427439e-16
+  },
+  "transicion_desde_2026t4": {
+    "referencia_iva_vigente": [
+      {
+        "horizonte_trimestres": 64,
+        "estados_2026t4": 28,
+        "iva_heredado_pct": 5.71,
+        "iva_referencia_pct": 5.314355921089739,
+        "programa_inversion_pct_pib_2027_2028": [
+          2.316042187907465,
+          2.316042187907465,
+          2.316042187907465,
+          2.316042187907465,
+          2.3870316409305987,
+          2.4580210939537324,
+          2.529010546976866,
+          2.6
+        ],
+        "supuesto_terminal": "Repetición de la última asignación en unidades de tendencia.",
+        "convergencia": false,
+        "diagnostico": "Sin convergencia al completar la continuación. Fracción alcanzada 0.5309.",
+        "residuo_maximo_directo": 0.22319833109123488,
+        "enlace_entre_trimestres": {
+          "horizonte_resuelto": 4,
+          "horizonte_intentado": 8,
+          "peso_alcanzado": 0.002265625
+        }
+      }
+    ],
+    "referencia_iva_recalculada": [
+      {
+        "horizonte_trimestres": 64,
+        "estados_2026t4": 28,
+        "iva_heredado_pct": 5.71,
+        "iva_referencia_pct": 5.130221671165028,
+        "programa_inversion_pct_pib_2027_2028": [
+          2.316042187907465,
+          2.316042187907465,
+          2.316042187907465,
+          2.316042187907465,
+          2.3870316409305987,
+          2.4580210939537324,
+          2.529010546976866,
+          2.6
+        ],
+        "supuesto_terminal": "Repetición de la última asignación en unidades de tendencia.",
+        "convergencia": false,
+        "diagnostico": "Sin convergencia al completar la continuación. Fracción alcanzada 0.4993.",
+        "residuo_maximo_directo": 0.2281718325502129,
+        "enlace_entre_trimestres": {
+          "horizonte_resuelto": 2,
+          "horizonte_intentado": 4,
+          "peso_alcanzado": null
+        }
+      }
+    ]
+  }
+}

@@ -100,6 +100,25 @@ Las tres últimas columnas se expresan en porcentaje del PIB del trimestre. Con 
 
 Con la política anterior, en la sensibilidad salarial a 256 trimestres, al repetir las asignaciones del último trimestre se genera un superávit primario de 0,712 % del PIB. Para mantener constantes en unidades de tendencia las deudas interna y externa, dados los precios y tasas de ese ejercicio, se requieren 0,183 %. Hay 0,529 puntos del PIB disponibles para una amortización adicional. Dentro del horizonte resuelto el presupuesto cuadra. En la corrida central a 128 trimestres, los dos mayores residuos escalados del intento directo corresponden al déficit primario realizado y a la fijación del precio doméstico, ambos en 2027-T1. En el primero, la diferencia entre el déficit declarado por el candidato y el que resulta de gastos menos ingresos es de 0,483 puntos del PIB trimestral. Estas ubicaciones describen el intento numérico y dejan abierta la identificación de la causa del fallo central. [Resultados reproducibles](diagnostico_cierre_fiscal.json)
 
+## Inversión pública de largo plazo
+
+Se ensaya una inversión programada de 2,60 % del PIB trimestral, frente al 2,80 % de la calibración central. Se mantiene la deuda bruta de referencia en 57,5 % del PIB anual, la brecha del PIB nominal en cero y los demás parámetros en sus valores centrales. Se financia todo el programa. Para cada estacionario se resuelven conjuntamente la tarifa efectiva de IVA, el consumo, los precios, los acervos de capital y las demás variables endógenas.
+
+| Variable | Referencia | Menor inversión |
+|---|---:|---:|
+| Inversión pública, % del PIB trimestral | 2,80 | 2,60 |
+| IVA efectivo, % de las ventas antes de IVA | 5,3144 | 5,1302 |
+| Superávit primario, % del PIB trimestral | 0,2797 | 0,2797 |
+| Capital público productivo, índice de referencia = 100 | 100,00 | 92,57 |
+| PIB del modelo deflactado por el IPC, índice de referencia = 100 | 100,00 | 99,71 |
+| Consumo privado real, índice de referencia = 100 | 100,00 | 99,90 |
+
+En cada punto se comprueban las 41 ecuaciones originales de la implementación, incluida la regla de instrumentos. El residuo máximo en unidades escaladas es inferior a 10⁻¹³. El presupuesto del Gobierno y la balanza de pagos cuadran, y el recaudo de IVA sobre las ventas coincide con su reconstrucción por los usos de los bienes. Con la tarifa previa de 5,3144 % y la misma deuda, el presupuesto requeriría inversiones por 2,80 % del PIB. Hay una diferencia de 0,20 puntos frente al nuevo programa. La menor inversión reduce la formación de capital público productivo según la ecuación 38 del modelo. Este capital entra en la producción doméstica según la ecuación 16. [COFFEE, Banco de la República](https://repositorio.banrep.gov.co/server/api/core/bitstreams/55a2ff84-61be-4a3e-ad3d-7421b7dff87c/content)
+
+La transición conserva los 28 estados de 2026-T4, incluida la tarifa heredada de 5,71 %. La inversión programada permanece en 2,316 % del PIB durante 2027 y sube en cuatro pasos iguales hasta 2,60 % en 2028-T4. Con la referencia de IVA en 5,3144 %, el mecanismo de devolución gradual impide llegar desde arriba a 5,1302 %. Por eso también se prueba la referencia compatible de 5,1302 %. Con ambas tarifas de referencia, se usa el nuevo punto fijo como aproximación inicial y se repite la última asignación como condición terminal. El algoritmo a 64 trimestres no converge en ninguna de las dos pruebas. Sigue abierta la existencia de una trayectoria de equilibrio desde el cierre estimado. [Cálculos completos](sensibilidad_inversion_estacionaria.json)
+
+Para reproducir la sensibilidad, ejecutar `python scripts/sensibilidad_inversion_estacionaria.py` desde la raíz del repositorio.
+
 Desde la raíz del repositorio, el primer comando actualiza los insumos y el segundo ejecuta las corridas con retorno del IVA. Este último guarda el diagnóstico y devuelve código 2 si sigue sin verificarse la ventana central. El tercero reproduce la prueba histórica de deuda y presupuesto con IVA únicamente al alza. Los cálculos requieren Python, NumPy y SciPy.
 
 ```sh
