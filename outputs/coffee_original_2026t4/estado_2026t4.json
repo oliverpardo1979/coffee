@@ -238,7 +238,8 @@
       }
     },
     "convencion_de_referencia": "Cobertura institucional del FMI y el DANE. Eficiencia pública de 0,5 sobre el inventario inicial y los flujos. La referencia usa la acumulación ordinaria y la baja extraordinaria por el sismo se reserva para sensibilidad.",
-    "pendiente_para_vector": "Expresar el PIB y los precios relativos de la inversión y del bien doméstico de 2026-T4 en unidades de COFFEE para convertir k, kg e I.",
+    "pendiente_para_vector": "Confirmar la referencia de precios y la escala común de producto. Hay dos conversiones condicionales de k, kg e I bajo la misma tendencia del CARF.",
+    "conversiones_candidatas": "estimacion_escala_capital.json",
     "archivo": "estimacion_capital.json"
   },
   "estado_inicial_parcial": {

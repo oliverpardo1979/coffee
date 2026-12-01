@@ -44,6 +44,35 @@ $$k=7{,}18430\,y/p^I,\qquad k^g=0{,}51679\,y/p^{d,F},\qquad i=0{,}13034\,y/p^I.$
 
 Aquí $y$ es el PIB trimestral a precios corrientes dividido por el IPC y por la productividad tendencial del trimestre. Los dos precios relativos valoran, respectivamente, la canasta de inversión privada y el bien doméstico final que adquiere el gobierno. La estimación conserva los coeficientes con toda su precisión. [Magnitudes para el algoritmo](estimacion_capital.json)
 
+## Precios y escala del producto
+
+En el cuadro 6 del CARF, el PIB tendencial real anual de 2026 asciende a 1.039,003 billones de pesos de 2015, frente a 1.013,269 en 2025. Distribuimos el total de 2026 entre trimestres con crecimiento geométrico uniforme. Cada trimestre recibe un peso proporcional a $h^{q-1}$, con $h=(1.039.003/1.013.269)^{1/4}$. Este perfil es una hipótesis para fechar el cierre. El crecimiento de largo plazo de la calibración sigue siendo 2,6 % anual. [CARF, escenario central, cuadro 6](https://www.carf.gov.co/documents/d/guest/documento-tecnico-pib-tendencial-2026?download=true#page=35)
+
+| 2026 | PIB real ajustado por estacionalidad | PIB tendencial distribuido | Brecha de volumen |
+|---|---:|---:|---:|
+| T1 | 258,42 | 257,31 | 0,43 % |
+| T2 | 261,59 | 258,93 | 1,03 % |
+| T3 | 259,55 | 260,56 | −0,39 % |
+| T4 estimado | 261,94 | 262,20 | −0,10 % |
+| Año | 1.041,49 | 1.039,00 | 0,24 % |
+
+Los niveles están en billones de pesos de 2015. La comparación de T4 usa el cierre proyectado con crecimiento anual de 2,0 %. La referencia trimestral del CARF es una distribución nuestra de su estimación anual. [PIB trimestral de partida](estado_2026t4.json) · [Cálculo reproducible](estimacion_escala_capital.json)
+
+Medimos cuánto cambia el precio de los bienes de inversión frente a la canasta de los hogares dividiendo el deflactor de la FBCF por el IPC nacional promedio del trimestre. Para T4 mantenemos el deflactor de inversión de T3, 1,8087. Octubre tiene un IPC observado de 161,32 (diciembre de 2018 = 100). La proyección de 7,1 % entre diciembres da 163,08 en diciembre de 2026. Para noviembre distribuimos el crecimiento restante en dos meses a una tasa uniforme. El promedio trimestral resultante es 162,20. [DANE, serie de empalme del IPC](https://www.dane.gov.co/files/operaciones/IPC/oct2026/anex-IPC-Indices-oct2026.xlsx) · [IPC mensual observado](fuentes_20261130/ipc_nacional_mensual.csv)
+
+Tomamos el precio de la inversión en el estacionario guardado, 0,67707 unidades de la canasta de consumo. En cada opción se vincula ese mismo nivel inicial al promedio aritmético de los precios relativos medidos en el período elegido. Se actualiza con la variación hasta el cierre. Las ecuaciones 12 y 31 del artículo determinan entonces los precios doméstico e importado compatibles con el IPC y el precio de la inversión. Usamos las elasticidades publicadas de 1,5, los pesos domésticos de 0,9 para consumo y 0,5 para inversión y el subsidio a la inversión de cero de la calibración. El precio de la inversión agregado es una aproximación al precio de la inversión privada. [COFFEE, ecuación 12](https://repositorio.banrep.gov.co/server/api/core/bitstreams/55a2ff84-61be-4a3e-ad3d-7421b7dff87c/content#page=10) · [Ecuación 31](https://repositorio.banrep.gov.co/server/api/core/bitstreams/55a2ff84-61be-4a3e-ad3d-7421b7dff87c/content#page=15)
+
+| Referencia de precios propuesta | Variación inversión/consumo hasta 2026-T4 | Precio de la inversión | Capital privado $k$ | Capital público $k^g$ | Inversión privada $i$ |
+|---|---:|---:|---:|---:|---:|
+| Promedio 2017–2019 | −1,49 % | 0,66697 | 11,39628 | 0,48712 | 0,20675 |
+| Solo 2019 | −2,49 % | 0,66019 | 11,51320 | 0,48550 | 0,20887 |
+
+Para aislar la elección de precios, ambas columnas de capital usan la misma unidad de producto. Valoramos el PIB tendencial de T4 en unidades de consumo de 2017–2019. El factor de valoración es la suma del PIB corriente antes del impuesto selectivo, deflactado trimestre a trimestre por el IPC, dividida por la suma del PIB real original de esos años. El factor es 1,16147. Multiplicado por el PIB tendencial de T4 y dividido por el PIB estacionario del modelo (1), da una escala de 304,54 billones en unidades del IPC de referencia. Esta normalización de medición se propone para el cierre colombiano.
+
+El numerador de $y$ usa el PIB nominal desestacionalizado de T4 y conserva el porcentaje del impuesto selectivo utilizado en el PIB original. Así se obtiene un PIB de 505,70 billones antes del selectivo. Al deflactarlo por el IPC medio relativo a diciembre de 2018 y dividirlo por la escala anterior se obtiene $y=1,02376$. Este nivel incluye la variación del precio del producto frente al consumo. La comparación de volúmenes en T4 da la brecha de −0,10 % de la primera tabla. Antes de convertir los stocks se cambia el denominador de sus razones de 522,60 a 505,70 billones. La recuperación del mismo valor de los activos bajo ambos denominadores se verifica para cada referencia. Los cocientes fiscales y externos guardados conservan su denominador original y requieren una conciliación equivalente si se adopta el PIB ajustado. [Entradas propuestas y precisiones](estimacion_escala_capital.json) · [Cálculo](../../scripts/estimar_escala_capital_2026t4.py)
+
+El promedio de tres años reduce la dependencia de un año particular. Usar solo 2019 eleva el capital privado expresado en unidades de COFFEE en 1,03 % y reduce el público en 0,33 %, manteniendo fijos los stocks estimados en pesos constantes. Ambas referencias se publican como propuestas pendientes de decisión.
+
 ## Sensibilidad
 
 | Variante de proyección para los datos que faltan en 2026 | Capital privado productivo | Capital público productivo |

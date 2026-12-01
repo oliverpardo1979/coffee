@@ -1,7 +1,25 @@
 {
   "fecha_de_consulta": "2026-11-30",
   "pagos_extraordinarios_iva_conciliados_con_d211_2026_mm_cop": [],
+  "pib_tendencial_carf_para_escala": {
+    "organismo": "Comité Autónomo de la Regla Fiscal",
+    "titulo": "PIB tendencial 2026–2037, escenario central",
+    "url": "https://www.carf.gov.co/documents/d/guest/documento-tecnico-pib-tendencial-2026?download=true#page=35",
+    "ubicacion": "Cuadro 6, página 35 del PDF. Niveles anuales en miles de millones de pesos de 2015.",
+    "verificado": "2026-12-01",
+    "sha256_descarga": "bec70b889f4e80ecd07070ffa4631d2991b48a8921b48cc209d9c469fc828d95",
+    "pib_tendencial_anual_mm_cop_2015": {"2025": 1013269, "2026": 1039003}
+  },
   "anexos": [
+    {
+      "id": "DANE_IPC_INDICES",
+      "archivo": "norm_ipc_oct2026.xlsx",
+      "organismo": "DANE, IPC nacional, índices de la serie de empalme",
+      "url": "https://www.dane.gov.co/files/operaciones/IPC/oct2026/anex-IPC-Indices-oct2026.xlsx",
+      "sha256_descarga": "4e8366bf2d03d4bdc15d14b1b21b12a6eec6c3695926abd503a430858ef74e2e",
+      "verificado": "2026-12-01",
+      "extraccion": "Hoja IndicesIPC. Fila 9 con años y filas 10 a 21 con meses. Índice nacional de diciembre 2018 = 100. Se guardan enero 2017 a octubre 2026 en ipc_nacional_mensual.csv."
+    },
     {
       "id": "MHCP_GNC",
       "archivo": "hist_mhcp.xlsx",

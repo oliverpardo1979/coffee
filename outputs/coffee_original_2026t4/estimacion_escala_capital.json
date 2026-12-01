@@ -1,0 +1,75 @@
+{
+  "fecha_informacion": "2026-11-30",
+  "revision": "2026-12-01",
+  "referencia_de_precios_adoptada": null,
+  "alcance": "Propuestas de medición de 2026-T4. Los niveles quedan pendientes de confirmar antes de incorporarlos al estado inicial.",
+  "crecimiento_uniforme_trimestral_referencia_carf": 0.006289662781879368,
+  "pib_real_sa_y_tendencia_billones_de_2015": {
+    "2026-T1": {
+      "pib_real": 258.421725,
+      "tendencia_distribuida": 257.3129373229634,
+      "brecha_volumen_pct": 0.4309101938566151
+    },
+    "2026-T2": {
+      "pib_real": 261.591235,
+      "tendencia_distribuida": 258.9313489281397,
+      "brecha_volumen_pct": 1.027255325734422
+    },
+    "2026-T3": {
+      "pib_real": 259.546211,
+      "tendencia_distribuida": 260.55993979655483,
+      "brecha_volumen_pct": -0.38905781040106113
+    },
+    "2026-T4": {
+      "pib_real": 261.93521045999995,
+      "tendencia_distribuida": 262.198773952342,
+      "brecha_volumen_pct": -0.100520489996625
+    }
+  },
+  "pib_real_anual": 1041.4943814599999,
+  "pib_tendencial_anual": 1039.003,
+  "brecha_volumen_anual_pct": 0.23978578117676008,
+  "ipc_oct_nov_dic": [
+    161.32,
+    162.1981946397678,
+    163.08117000000001
+  ],
+  "ipc_t4_promedio_dic2018_100": 162.19978821325594,
+  "valor_unidad_pib_en_consumo_base_2017_2019": 1.1614722588062825,
+  "escala_t4_en_billones_deflactados_por_ipc_base100": 304.5366022386645,
+  "pib_nominal_sa_antes_de_selectivo_billones": 505.69582133137516,
+  "factor_cocientes_pib_original_a_sa": 1.033432838750925,
+  "deflactor_fbcf_sobre_ipc_t4": 1.1151143683671174,
+  "opciones": {
+    "promedio_2017_2019": {
+      "deflactor_fbcf_sobre_ipc_base": 1.132007916888513,
+      "variacion_precio_inversion_frente_a_consumo_pct": -1.4923525064939547,
+      "pI": 0.6669654712140157,
+      "pdF": 1.1224428695255686,
+      "pfF": 0.4414618448618101,
+      "candidatos_estado_t4": {
+        "y": 1.023763364558041,
+        "pd": 1.0618133284699354,
+        "pf": 0.41761597281412366,
+        "k": 11.396280563137974,
+        "kg": 0.4871191709710813,
+        "I": 0.20675078173179742
+      }
+    },
+    "solo_2019": {
+      "deflactor_fbcf_sobre_ipc_base": 1.1436218549264936,
+      "variacion_precio_inversion_frente_a_consumo_pct": -2.4927371260501596,
+      "pI": 0.6601921696871313,
+      "pdF": 1.1261774098786084,
+      "pfF": 0.4333068722857938,
+      "candidatos_estado_t4": {
+        "y": 1.023763364558041,
+        "pd": 1.0653461449991566,
+        "pf": 0.40990149681751376,
+        "k": 11.51320173864311,
+        "kg": 0.4855038249476454,
+        "I": 0.20887196015512252
+      }
+    }
+  }
+}

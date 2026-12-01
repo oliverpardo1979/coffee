@@ -7,6 +7,7 @@ import numpy as np
 
 from estimar_cierre_fiscal_2026t4 import CENTRAL, estimar as estimar_balance_iva
 from estimar_capital_2026t4 import estimar as estimar_capital, guardar_resultados as guardar_capital
+from estimar_escala_capital_2026t4 import escala_capital
 from estimar_deuda_gnc_2026t4 import estimar as estimar_deuda, guardar_json
 from estimar_posicion_externa_2026t4 import estimar as estimar_posicion_externa
 
@@ -187,6 +188,7 @@ def preparar_cierre(*, guardar_estimaciones=False):
         "archivo": "estimacion_posicion_externa.json",
     }
     capital, trayectoria_capital = estimar_capital(cierre)
+    escala = escala_capital(cierre, capital, float(pib_nom_sa[-1]) / 1000)
     cierre["capital_estimado_2026t4"] = {
         "unidad": capital["unidad"], "saldos_t4": capital["saldos_t4"], "pct_pib_real_anual": capital["pct_pib_real_anual"],
         "inversion_privada_t4": capital["inversion_cierre"]["inversion_privada"],
@@ -195,7 +197,8 @@ def preparar_cierre(*, guardar_estimaciones=False):
         "decision_inventario_publico_2019": capital["decision_inventario_publico_2019"],
         "decisiones_medicion": capital["decisiones_medicion"],
         "convencion_de_referencia": "Cobertura institucional del FMI y el DANE. Eficiencia pública de 0,5 sobre el inventario inicial y los flujos. La referencia usa la acumulación ordinaria y la baja extraordinaria por el sismo se reserva para sensibilidad.",
-        "pendiente_para_vector": "Expresar el PIB y los precios relativos de la inversión y del bien doméstico de 2026-T4 en unidades de COFFEE para convertir k, kg e I.",
+        "pendiente_para_vector": "Confirmar la referencia de precios y la escala común de producto. Hay dos conversiones condicionales de k, kg e I bajo la misma tendencia del CARF.",
+        "conversiones_candidatas": "estimacion_escala_capital.json",
         "archivo": "estimacion_capital.json",
     }
     cierre["estado_inicial_parcial"] = {
@@ -210,6 +213,7 @@ def preparar_cierre(*, guardar_estimaciones=False):
         guardar_json(carpeta / "estimacion_deuda_gnc.json", deuda)
         guardar_json(carpeta / "estimacion_posicion_externa.json", externa)
         guardar_capital(capital, trayectoria_capital)
+        guardar_json(carpeta / "estimacion_escala_capital.json", escala)
     return cierre
 
 

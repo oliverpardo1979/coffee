@@ -59,6 +59,27 @@ def sector(ruta, hoja):
     return columna_trimestral(filas, 10, 11, "P51g", 166)
 
 
+def ipc_mensual(ruta):
+    libro = load_workbook(ruta, read_only=True, data_only=True)
+    filas = list(libro["IndicesIPC"].iter_rows(max_row=21, values_only=True))
+    libro.close()
+    meses = ("enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto",
+             "septiembre", "octubre", "noviembre", "diciembre")
+    assert tuple(str(f[0]).strip().lower() for f in filas[9:21]) == meses
+    datos = []
+    for col, anio in enumerate(filas[8]):
+        if isinstance(anio, int) and 2017 <= anio <= 2026:
+            for mes in range(1, 13):
+                valor = filas[8 + mes][col]
+                if (anio, mes) <= (2026, 10):
+                    assert isinstance(valor, (int, float)) and valor > 0
+                    datos.append((f"{anio}-{mes:02d}", valor))
+                else:
+                    assert valor is None
+    assert len(datos) == 118 and dict(datos)["2018-12"] == 100
+    return datos
+
+
 def escribir(archivo, encabezado, filas, sha256=None):
     salida = io.StringIO(newline="")
     escritor = csv.writer(salida, lineterminator="\n")
@@ -74,13 +95,14 @@ def extraer(carpeta):
     catalogo = json.loads((FUENTES / "catalogo.json").read_text(encoding="utf-8"))
     fuentes = {f["id"]: f for f in catalogo["anexos"]}
     rutas = {}
-    for nombre in ("DANE_PIB_REAL", "DANE_PIB_NOM", "DANE_CNTSI", "IMF_ICSD_HIST"):
+    for nombre in ("DANE_PIB_REAL", "DANE_PIB_NOM", "DANE_CNTSI", "IMF_ICSD_HIST", "DANE_IPC_INDICES"):
         fuente = fuentes[nombre]
         ruta = obtener(carpeta, fuente)
         # SDMX regenerates the envelope timestamp. Validate its data below.
         if nombre != "IMF_ICSD_HIST" and hashlib.sha256(ruta.read_bytes()).hexdigest() != fuente["sha256_descarga"]:
             raise ValueError(f"El anexo de {nombre} cambió de versión")
         rutas[nombre] = ruta
+    escribir("ipc_nacional_mensual.csv", ("mes", "ipc_nacional_dic2018_100"), ipc_mensual(rutas["DANE_IPC_INDICES"]))
     io, y = gasto(rutas["DANE_PIB_REAL"], "Cuadro 1")
     isa, _ = gasto(rutas["DANE_PIB_REAL"], "Cuadro 2")
     nominal, _ = gasto(rutas["DANE_PIB_NOM"], "Cuadro 1")

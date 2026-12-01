@@ -1,7 +1,7 @@
 """Regression checks on dates, source coverage, annual controls and the terminal capital stocks."""
 import unittest
 
-from estimar_capital_2026t4 import CARPETA, estimar, leer_json, observar_flujos
+from estimar_capital_2026t4 import CARPETA, ROOT, estimar, leer_json, observar_flujos
 
 
 class Capital2026(unittest.TestCase):
@@ -74,6 +74,33 @@ class Capital2026(unittest.TestCase):
                                (10.7860309 + .1250252 + .560701) / deflactor * .975 * .5)
         for k, v in r["saldos_t4"].items():
             self.assertAlmostEqual(r["pct_pib_real_anual"][k] * r["pib_real_anual_2026"] / 100, v)
+
+    def test_escala_carf_precios_y_valor_de_reposicion(self):
+        n = leer_json(CARPETA / "estimacion_escala_capital.json")
+        cal = leer_json(ROOT / "outputs/steady_state_g26_r31/solution.json")
+        self.assertIsNone(n["referencia_de_precios_adoptada"])
+        trimestres = list(n["pib_real_sa_y_tendencia_billones_de_2015"].values())
+        self.assertAlmostEqual(sum(t["tendencia_distribuida"] for t in trimestres), 1039.003)
+        self.assertLess(trimestres[-1]["brecha_volumen_pct"], 0)
+        self.assertGreater(n["brecha_volumen_anual_pct"], 0)
+        self.assertEqual(n["ipc_oct_nov_dic"][0], 161.32)
+        self.assertAlmostEqual(n["ipc_oct_nov_dic"][2] / 152.27, 1.071)
+        r = self.resumen
+        estados = []
+        for o in n["opciones"].values():
+            estados.append(o["candidatos_estado_t4"])
+            e = estados[-1]
+            for bien, esperado in (("c", 1.0), ("I", o["pI"])):
+                w = cal["parameters"][f"omega_{bien}"]
+                z = 1 - cal["parameters"][f"theta_{bien}"]
+                self.assertAlmostEqual((w*o["pdF"]**z + (1-w)*o["pfF"]**z)**(1/z), esperado)
+            for nombre, precio, stock in (("k", o["pI"], r["saldos_t4"]["capital_privado_coffee"]),
+                                          ("kg", o["pdF"], r["saldos_t4"]["capital_publico_coffee"]),
+                                          ("I", o["pI"], r["inversion_cierre"]["inversion_privada"])):
+                valor = e[nombre]*precio/e["y"]*n["pib_nominal_sa_antes_de_selectivo_billones"]
+                self.assertAlmostEqual(valor, stock*r["deflactor_inversion_t3_heredado_en_t4"])
+        self.assertEqual(estados[0]["y"], estados[1]["y"])
+        self.assertNotEqual(estados[0]["k"], estados[1]["k"])
 
 
 if __name__ == "__main__":
