@@ -1,8 +1,9 @@
 {
   "fecha_informacion": "2026-11-30",
   "revision": "2026-12-01",
-  "referencia_de_precios_adoptada": null,
-  "alcance": "Propuestas de medición de 2026-T4. Los niveles quedan pendientes de confirmar antes de incorporarlos al estado inicial.",
+  "referencia_de_precios_adoptada": "promedio_2017_2019",
+  "referencia_de_precios_sensibilidad": "solo_2019",
+  "alcance": "La referencia adoptada determina k, kg, I, y, pd y pf del estado inicial parcial. La sensibilidad revalora los mismos volúmenes con la misma escala de producto.",
   "crecimiento_uniforme_trimestral_referencia_carf": 0.006289662781879368,
   "pib_real_sa_y_tendencia_billones_de_2015": {
     "2026-T1": {

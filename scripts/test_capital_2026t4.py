@@ -78,7 +78,13 @@ class Capital2026(unittest.TestCase):
     def test_escala_carf_precios_y_valor_de_reposicion(self):
         n = leer_json(CARPETA / "estimacion_escala_capital.json")
         cal = leer_json(ROOT / "outputs/steady_state_g26_r31/solution.json")
-        self.assertIsNone(n["referencia_de_precios_adoptada"])
+        self.assertEqual(n["referencia_de_precios_adoptada"], "promedio_2017_2019")
+        self.assertEqual(n["referencia_de_precios_sensibilidad"], "solo_2019")
+        cierre = leer_json(CARPETA / "estado_2026t4.json")
+        central = n["opciones"][n["referencia_de_precios_adoptada"]]["candidatos_estado_t4"]
+        self.assertEqual(set(central), {"k", "kg", "I", "y", "pd", "pf"})
+        heredados = cierre["estado_inicial_parcial"]
+        self.assertEqual({k: heredados[k] for k in central}, central)
         trimestres = list(n["pib_real_sa_y_tendencia_billones_de_2015"].values())
         self.assertAlmostEqual(sum(t["tendencia_distribuida"] for t in trimestres), 1039.003)
         self.assertLess(trimestres[-1]["brecha_volumen_pct"], 0)
@@ -101,6 +107,16 @@ class Capital2026(unittest.TestCase):
                 self.assertAlmostEqual(valor, stock*r["deflactor_inversion_t3_heredado_en_t4"])
         self.assertEqual(estados[0]["y"], estados[1]["y"])
         self.assertNotEqual(estados[0]["k"], estados[1]["k"])
+        # Verify the inherited quantities at their purchase prices directly against the volume estimates.
+        pd_comprador = (1+heredados["tau_vat"])*heredados["pd"]
+        pf_comprador = (1+heredados["tau_vat"])*heredados["pf"]
+        w = cal["parameters"]["omega_I"]
+        z = 1-cal["parameters"]["theta_I"]
+        precio_inversion = (w*pd_comprador**z + (1-w)*pf_comprador**z)**(1/z)
+        a_pesos_de_2015 = (n["pib_nominal_sa_antes_de_selectivo_billones"]
+                           / heredados["y"] / r["deflactor_inversion_t3_heredado_en_t4"])
+        self.assertAlmostEqual(heredados["k"] * precio_inversion * a_pesos_de_2015, r["saldos_t4"]["capital_privado_coffee"])
+        self.assertAlmostEqual(heredados["kg"] * pd_comprador * a_pesos_de_2015, r["saldos_t4"]["capital_publico_coffee"])
 
 
 if __name__ == "__main__":

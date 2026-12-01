@@ -135,11 +135,11 @@ def preparar_cierre(*, guardar_estimaciones=False):
             "precio_petroleo_en_pesos_t4_relativo_a_su_referencia_del_modelo": None,
         },
         "otros_estados_pendientes_de_medicion_en_unidades_del_modelo": [
-            "Capital privado y público de cierre en unidades de tendencia, dados los stocks reales estimados y los precios relativos",
-            "PIB de los cuatro trimestres de 2026, IPC relativo, tipo de cambio real y posiciones de bonos en las unidades del modelo",
+            "PIB de T3, T2 y T1 en unidades del modelo e IPC de T4 relativo a su referencia",
+            "Tipo de cambio real y niveles de los tres bonos, con los saldos medidos en una base común con el PIB desestacionalizado",
             "Componente de la prima de riesgo heredado, deducible con las referencias de la ecuación 53",
-            "Inversión privada estimada pendiente de normalización, trabajo e insumos importados rezagados",
-            "Salarios, precios relativos e inflaciones sectoriales rezagados",
+            "Insumos importados en volumen y salarios reales de hogares y firmas",
+            "Variaciones nominales de los precios domésticos, importados y de los salarios entre T3 y T4",
             "Registros petroleros para utilidades y rentas diferidas",
         ],
     }
@@ -197,11 +197,13 @@ def preparar_cierre(*, guardar_estimaciones=False):
         "decision_inventario_publico_2019": capital["decision_inventario_publico_2019"],
         "decisiones_medicion": capital["decisiones_medicion"],
         "convencion_de_referencia": "Cobertura institucional del FMI y el DANE. Eficiencia pública de 0,5 sobre el inventario inicial y los flujos. La referencia usa la acumulación ordinaria y la baja extraordinaria por el sismo se reserva para sensibilidad.",
-        "pendiente_para_vector": "Confirmar la referencia de precios y la escala común de producto. Hay dos conversiones condicionales de k, kg e I bajo la misma tendencia del CARF.",
-        "conversiones_candidatas": "estimacion_escala_capital.json",
+        "referencia_de_precios_adoptada": escala["referencia_de_precios_adoptada"],
+        "referencia_de_precios_sensibilidad": escala["referencia_de_precios_sensibilidad"],
+        "archivo_escala": "estimacion_escala_capital.json",
         "archivo": "estimacion_capital.json",
     }
     cierre["estado_inicial_parcial"] = {
+        **escala["opciones"][escala["referencia_de_precios_adoptada"]]["candidatos_estado_t4"],
         "deficit_primario": aplicacion["deficit_primario_heredado_ec48_sobre_pib_t4"],
         "tau_vat": instrumentos["tarifa_iva_efectiva_heredada_de_2026t4"],
         "R": tasa_t4,

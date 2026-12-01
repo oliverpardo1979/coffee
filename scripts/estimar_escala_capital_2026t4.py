@@ -1,4 +1,4 @@
-"""Compare two empirical reference periods for translating the 2026-T4 stocks into COFFEE units."""
+"""Translate the 2026-T4 stocks using the adopted price reference and its sensitivity."""
 from math import isclose, sqrt
 from statistics import mean
 
@@ -76,8 +76,9 @@ def escala_capital(cierre, capital, pib_nominal_sa_t4):
                                      "I": razones["inversion_privada"] * factor / pI},
         }
     return {
-        "fecha_informacion": "2026-11-30", "revision": "2026-12-01", "referencia_de_precios_adoptada": None,
-        "alcance": "Propuestas de medición de 2026-T4. Los niveles quedan pendientes de confirmar antes de incorporarlos al estado inicial.",
+        "fecha_informacion": "2026-11-30", "revision": "2026-12-01",
+        "referencia_de_precios_adoptada": "promedio_2017_2019", "referencia_de_precios_sensibilidad": "solo_2019",
+        "alcance": "La referencia adoptada determina k, kg, I, y, pd y pf del estado inicial parcial. La sensibilidad revalora los mismos volúmenes con la misma escala de producto.",
         "crecimiento_uniforme_trimestral_referencia_carf": crecimiento-1,
         "pib_real_sa_y_tendencia_billones_de_2015": {
             f"2026-T{q}": {"pib_real": pib[q-1], "tendencia_distribuida": tend[q-1],
