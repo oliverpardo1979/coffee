@@ -56,8 +56,17 @@ class Capital2026(unittest.TestCase):
 
     def test_danos_en_t3_y_unidades(self):
         r = self.resumen
+        cierre = leer_json(CARPETA / "estado_2026t4.json")["capital_estimado_2026t4"]
+        self.assertEqual(cierre["decisiones_medicion"], r["decisiones_medicion"])
+        self.assertFalse(cierre["decisiones_medicion"]["sismo_2026t3"]["baja_extraordinaria_en_referencia"])
+        self.assertEqual(cierre["decisiones_medicion"]["sismo_2026t3"]["uso_de_la_baja_parcial"], "sensibilidad")
         d = self.datos[2026, 3]
         deflactor = d["fbcf_nom_original"] / d["fbcf_real_original"]
+        for k in ("capital_privado_coffee", "capital_publico_coffee"):
+            self.assertAlmostEqual(cierre["saldos_t4"][k], self.filas[-1][k])
+            razon = cierre["razones_valor_reposicion_sobre_pib_nominal_trimestral_coffee"][k]
+            self.assertAlmostEqual(razon * r["pib_nominal_coffee_trimestral_2026t4"] / deflactor,
+                                   self.filas[-1][k])
         sismo = r["sensibilidad_danos_sismo"]
         self.assertAlmostEqual(r["saldos_t4"]["capital_privado_coffee"] - sismo["privado_coffee_t4"],
                                20.0875 / deflactor * .989)

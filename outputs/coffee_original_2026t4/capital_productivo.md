@@ -1,6 +1,6 @@
 # Capital privado y público al cierre de 2026-T4
 
-**Colombia, información disponible el 30 de noviembre de 2026.** Se reconstruye el capital que puede emplearse en la producción de 2027-T1. Las cifras son estimaciones. La referencia aplica a los flujos históricos las leyes de acumulación de COFFEE y mide por separado el posible efecto del sismo de agosto.
+**Colombia. Información al 30 de noviembre de 2026 y decisiones al 1 de diciembre de 2026.** Se reconstruye el capital disponible para la producción de 2027-T1. La referencia acordada aplica las leyes de acumulación de COFFEE a la inversión histórica. La baja extraordinaria por el sismo de agosto se evalúa como sensibilidad.
 
 | Stock al terminar 2026-T4 | Billones de pesos de 2015 | % del PIB real anual de 2026 |
 |---|---:|---:|
@@ -10,7 +10,7 @@
 | Inventario neto privado antes de costos de ajuste, con depreciación de COFFEE | 2.079,68 | 199,68 |
 | Inventario neto del gobierno general antes de eficiencia, con depreciación de COFFEE | 298,64 | 28,67 |
 
-El denominador es el PIB real de los **cuatro trimestres de 2026**, estimado en 1.041,49 billones de pesos con la proyección de crecimiento de 2,00 % del cierre. El capital público físico se refiere al gobierno general, incluidos los niveles nacional y territorial. El otro agregado incluye sociedades públicas de mercado y viviendas. El balance fiscal que usa el ejercicio corresponde al GNC. [Cierre y denominador](estado_2026t4.json) · [Cálculo con precisión completa](estimacion_capital.json)
+El denominador es el PIB real de los **cuatro trimestres de 2026**, estimado en 1.041,49 billones de pesos con la proyección de crecimiento de 2,00 % del cierre. El 1 de diciembre se adoptó la cobertura institucional común del FMI y el DANE. El capital público físico corresponde al gobierno general, incluidos los niveles nacional y territorial. El agregado privado incluye viviendas y sociedades públicas de mercado. El balance fiscal del ejercicio corresponde al GNC. [Cierre y denominador](estado_2026t4.json) · [Cálculo con precisión completa](estimacion_capital.json)
 
 ## Stocks de 2019
 
@@ -38,6 +38,12 @@ Para la primera corrida se acordó aplicar el 50 % también al inventario públi
 
 Para el algoritmo se requieren $k=K/A$, $k^g=K^g/A$ e $i=I/A$, con una escala y precios coherentes con el PIB del modelo. El deflactor agregado de la FBCF de T3 es 1,8087. Al mantenerlo en T4 y aplicarlo también a los bienes públicos, los valores de reposición sobre el PIB nominal trimestral de COFFEE (522,60 billones) dan $p^I k/y=7{,}18430$, $p^{d,F}k^g/y=0{,}51679$ y $p^I i/y=0{,}13034$. Estos cocientes permiten recuperar los tres niveles una vez fijados $y$, $p^I$ y $p^{d,F}$ de T4 con la normalización común. [DANE, FBCF a precios corrientes](https://www.dane.gov.co/files/operaciones/PIB/anex-GastoCorriente-IIItrim2026.xlsx) · [Cálculo del denominador nominal](estimacion_deuda_gnc.json)
 
+Los tres valores que se traspasan a 2027-T1 se obtienen en el cierre de 2026-T4 como
+
+$$k=7{,}18430\,y/p^I,\qquad k^g=0{,}51679\,y/p^{d,F},\qquad i=0{,}13034\,y/p^I.$$
+
+Aquí $y$ es el PIB trimestral a precios corrientes dividido por el IPC y por la productividad tendencial del trimestre. Los dos precios relativos valoran, respectivamente, la canasta de inversión privada y el bien doméstico final que adquiere el gobierno. La estimación conserva los coeficientes con toda su precisión. [Magnitudes para el algoritmo](estimacion_capital.json)
+
 ## Sensibilidad
 
 | Variante de proyección para los datos que faltan en 2026 | Capital privado productivo | Capital público productivo |
@@ -51,7 +57,7 @@ Las cifras están en billones de pesos de 2015. Para comparar la depreciación e
 
 El sismo del 10 de agosto exige distinguir daños al patrimonio de pérdidas de ingreso y gastos de reconstrucción. El PAE reporta daños por 38,66 billones de pesos corrientes. Una sensibilidad parcial asigna 20,09 billones de daños de vivienda al sector privado, y 11,47 billones de educación, justicia y defensa al gobierno general. Supone que cada peso de daño seleccionado equivale a un peso de baja neta. Quedan sin asignar 7,10 billones de otros daños. La tabla del PAE clasifica por actividad y carece de un saldo de capital neto por propietario. [UNGRD, PAE, tabla 8, pp. 56–57](https://portal.gestiondelriesgo.gov.co/pae/Documents/PAE-SISMO-2026.pdf#page=56) · [Montos transcritos](fuentes_20261130/danos_capital_pae.json)
 
-Registramos esa posible baja en 2026-T3, al deflactor de la FBCF de ese trimestre, y depreciamos su efecto un trimestre hasta diciembre. Para el capital público efectivo suponemos que los activos afectados tienen la eficiencia media. Así, los stocks productivos pasarían a **2.064,82 y 146,23 billones**, equivalentes a **198,26 % y 14,04 %** del PIB anual. La reconstrucción ya registrada como FBCF sigue en los flujos del DANE. Las pérdidas de ingreso y los presupuestos de recuperación se excluyen del cálculo. Esta variante permite decidir el tratamiento histórico del sismo sin introducir una perturbación futura en 2027.
+En la sensibilidad registramos la baja en 2026-T3 al deflactor de la FBCF y depreciamos su efecto un trimestre hasta diciembre. Para el capital público efectivo suponemos que los activos afectados tienen la eficiencia media. Así, los stocks productivos pasarían a **2.064,82 y 146,23 billones**, equivalentes a **198,26 % y 14,04 %** del PIB anual. La reconstrucción registrada como FBCF entra en ambas estimaciones. Las pérdidas de ingreso y los presupuestos de recuperación se excluyen del cálculo. Se acordó revisar la referencia cuando exista una valoración de la pérdida de capital fijo neto por propietario. [Registro de decisiones](registro_decisiones.md#historial-y-uso-de-los-datos)
 
 ## Reproducción
 

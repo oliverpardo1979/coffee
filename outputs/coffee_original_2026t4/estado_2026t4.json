@@ -226,8 +226,19 @@
       "fraccion_productiva_del_stock_inicial": 0.5,
       "criterio": "La eficiencia de la inversión pública se aplica también al inventario de apertura del FMI."
     },
-    "convencion_de_referencia": "Se adoptó la eficiencia de 0,5 para el inventario público de 2019 y los flujos. Referencia de acumulación ordinaria. El ajuste por daño extraordinario se documenta como sensibilidad.",
-    "pendiente_para_vector": "Decidir el tratamiento de los daños. Fijar el PIB y los precios relativos en unidades de COFFEE.",
+    "decisiones_medicion": {
+      "fecha": "2026-12-01",
+      "capital_publico": "Gobierno general (S13), con los niveles nacional y territorial.",
+      "capital_privado": "Resto de la economía (S1 menos S13), incluidas viviendas y sociedades públicas de mercado.",
+      "inversion_real_sectorial": "Distribuir la FBCF total en volumen con las participaciones nominales del DANE y un deflactor común.",
+      "sismo_2026t3": {
+        "baja_extraordinaria_en_referencia": false,
+        "uso_de_la_baja_parcial": "sensibilidad",
+        "motivo": "El PAE presenta daños por actividad. Se requiere pérdida de capital fijo neto por propietario para revisar el cierre de referencia."
+      }
+    },
+    "convencion_de_referencia": "Cobertura institucional del FMI y el DANE. Eficiencia pública de 0,5 sobre el inventario inicial y los flujos. La referencia usa la acumulación ordinaria y la baja extraordinaria por el sismo se reserva para sensibilidad.",
+    "pendiente_para_vector": "Expresar el PIB y los precios relativos de la inversión y del bien doméstico de 2026-T4 en unidades de COFFEE para convertir k, kg e I.",
     "archivo": "estimacion_capital.json"
   },
   "estado_inicial_parcial": {

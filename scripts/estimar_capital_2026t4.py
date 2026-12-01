@@ -191,6 +191,15 @@ def estimar(cierre):
         "decision_inventario_publico_2019": {"estado": "adoptada", "fecha": "2026-11-30",
             "fraccion_productiva_del_stock_inicial": p["phi"],
             "criterio": "La eficiencia de la inversión pública se aplica también al inventario de apertura del FMI."},
+        "decisiones_medicion": {
+            "fecha": "2026-12-01",
+            "capital_publico": "Gobierno general (S13), con los niveles nacional y territorial.",
+            "capital_privado": "Resto de la economía (S1 menos S13), incluidas viviendas y sociedades públicas de mercado.",
+            "inversion_real_sectorial": "Distribuir la FBCF total en volumen con las participaciones nominales del DANE y un deflactor común.",
+            "sismo_2026t3": {"baja_extraordinaria_en_referencia": False,
+                             "uso_de_la_baja_parcial": "sensibilidad",
+                             "motivo": "El PAE presenta daños por actividad. Se requiere pérdida de capital fijo neto por propietario para revisar el cierre de referencia."},
+        },
         "privada_2018t4_rezago": panel[2018, 4]["p_sa"], "pesos_estacionales_gobierno": pesos,
         "pib_real_anual_2026": pib, "pib_nominal_coffee_trimestral_2026t4": y_nom,
         "deflactor_inversion_t3_heredado_en_t4": deflactor, "inversion_cierre": {
