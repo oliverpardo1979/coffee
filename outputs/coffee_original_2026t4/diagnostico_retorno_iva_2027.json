@@ -1,0 +1,350 @@
+{
+  "trimestres_a_comparar": 12,
+  "tolerancia_entre_horizontes": 1e-05,
+  "tolerancia_residuo_estacionario_terminal": 1e-06,
+  "prueba_cuatro_pagos_petroleros": true,
+  "central": {
+    "salario_firmas_heredado": 1.6970471549435309,
+    "salario_hogares_heredado": 1.13348978932974,
+    "ensayos": [
+      {
+        "horizonte": 64,
+        "converge": false,
+        "residuo_maximo_cierre_completo_en_intento_directo": 0.11700678655381958,
+        "fraccion_continuacion_alcanzada": 0.5308837890625,
+        "fraccion_continuacion_intentada": 0.54571533203125,
+        "residuo_maximo_ultimo_problema_intermedio": 0.0038081128405700326
+      },
+      {
+        "horizonte": 128,
+        "converge": false,
+        "residuo_maximo_cierre_completo_en_intento_directo": 0.25083870128868235,
+        "fraccion_continuacion_alcanzada": 0.5107421875,
+        "fraccion_continuacion_intentada": 0.5206298828125,
+        "residuo_maximo_ultimo_problema_intermedio": 0.0002131630217494518
+      },
+      {
+        "horizonte": 256,
+        "converge": false,
+        "residuo_maximo_cierre_completo_en_intento_directo": 0.20804087095040846,
+        "fraccion_continuacion_alcanzada": 0.0,
+        "fraccion_continuacion_intentada": 0.0078125,
+        "residuo_maximo_ultimo_problema_intermedio": 0.00018849850511465835
+      }
+    ],
+    "comparaciones": [],
+    "ventana_verificada": false
+  },
+  "sensibilidad_margen_salarial": {
+    "salario_firmas_heredado": 1.416862236662175,
+    "salario_hogares_heredado": 1.13348978932974,
+    "ensayos": [
+      {
+        "horizonte": 128,
+        "converge": true,
+        "residuo_maximo": 4.3252438667688394e-14,
+        "error_maximo_identidades": 1.1866259827142827e-15,
+        "curvatura_maxima_capital": -0.9128480099390083,
+        "residuo_estacionario_terminal": 0.004835121322152247,
+        "presupuesto_si_se_repite_el_ultimo_trimestre_pct_pib": -0.20203281951354984,
+        "tarifa_iva_terminal": 0.05408244115596764,
+        "error_maximo_iva_presupuesto_y_compras_sobre_pib": 6.245004513516506e-17,
+        "prueba_fiscal_2027": [
+          {
+            "periodo": "2027-T1",
+            "tarifa_iva": 0.05611088980272435,
+            "inversion_programada_sobre_pib": 0.02316042187907465,
+            "inversion_publica_sobre_pib": 0.023160421879074647,
+            "base_iva_compras_sobre_pib": 1.1373060892015276,
+            "recaudo_iva_sobre_pib": 0.0638152566431543,
+            "balance_primario_sobre_pib": 0.0030136414489881497,
+            "meta_balance_primario_sobre_pib": -0.03724851817455217
+          },
+          {
+            "periodo": "2027-T2",
+            "tarifa_iva": 0.05536905715476761,
+            "inversion_programada_sobre_pib": 0.02316042187907465,
+            "inversion_publica_sobre_pib": 0.023160421879074654,
+            "base_iva_compras_sobre_pib": 1.111730488996097,
+            "recaudo_iva_sobre_pib": 0.06155546898592263,
+            "balance_primario_sobre_pib": 0.006136750976505417,
+            "meta_balance_primario_sobre_pib": -0.014680668638248951
+          },
+          {
+            "periodo": "2027-T3",
+            "tarifa_iva": 0.05481268266880005,
+            "inversion_programada_sobre_pib": 0.02316042187907465,
+            "inversion_publica_sobre_pib": 0.023160421879074654,
+            "base_iva_compras_sobre_pib": 1.1002490508142713,
+            "recaudo_iva_sobre_pib": 0.06030760207893112,
+            "balance_primario_sobre_pib": 0.0023694066656744033,
+            "meta_balance_primario_sobre_pib": -0.01284741842381161
+          },
+          {
+            "periodo": "2027-T4",
+            "tarifa_iva": 0.05439540180432439,
+            "inversion_programada_sobre_pib": 0.02316042187907465,
+            "inversion_publica_sobre_pib": 0.02316042187907465,
+            "base_iva_compras_sobre_pib": 1.0923660261454584,
+            "recaudo_iva_sobre_pib": 0.05941968890957531,
+            "balance_primario_sobre_pib": 0.001475399049901402,
+            "meta_balance_primario_sobre_pib": -0.013008287272492291
+          }
+        ]
+      },
+      {
+        "horizonte": 256,
+        "converge": true,
+        "residuo_maximo": 4.5565403302324135e-14,
+        "error_maximo_identidades": 1.2193648069082426e-15,
+        "curvatura_maxima_capital": -0.9119199377430682,
+        "residuo_estacionario_terminal": 0.0007661117574780015,
+        "presupuesto_si_se_repite_el_ultimo_trimestre_pct_pib": -0.038773241739733996,
+        "tarifa_iva_terminal": 0.05314355921090197,
+        "error_maximo_iva_presupuesto_y_compras_sobre_pib": 4.163336342344337e-17,
+        "prueba_fiscal_2027": [
+          {
+            "periodo": "2027-T1",
+            "tarifa_iva": 0.05611088980272434,
+            "inversion_programada_sobre_pib": 0.02316042187907465,
+            "inversion_publica_sobre_pib": 0.02316042187907465,
+            "base_iva_compras_sobre_pib": 1.1376543910602288,
+            "recaudo_iva_sobre_pib": 0.06383480017036598,
+            "balance_primario_sobre_pib": 0.002986841948521204,
+            "meta_balance_primario_sobre_pib": -0.037294178220286175
+          },
+          {
+            "periodo": "2027-T2",
+            "tarifa_iva": 0.05536905715476761,
+            "inversion_programada_sobre_pib": 0.02316042187907465,
+            "inversion_publica_sobre_pib": 0.02316042187907465,
+            "base_iva_compras_sobre_pib": 1.1118846790915993,
+            "recaudo_iva_sobre_pib": 0.06156400634613321,
+            "balance_primario_sobre_pib": 0.006114830148833767,
+            "meta_balance_primario_sobre_pib": -0.014652511589069708
+          },
+          {
+            "periodo": "2027-T3",
+            "tarifa_iva": 0.05481268266880005,
+            "inversion_programada_sobre_pib": 0.02316042187907465,
+            "inversion_publica_sobre_pib": 0.02316042187907465,
+            "base_iva_compras_sobre_pib": 1.1003022442368173,
+            "recaudo_iva_sobre_pib": 0.060310517753121184,
+            "balance_primario_sobre_pib": 0.0023472670113041023,
+            "meta_balance_primario_sobre_pib": -0.012811859440836015
+          },
+          {
+            "periodo": "2027-T4",
+            "tarifa_iva": 0.05439540180432439,
+            "inversion_programada_sobre_pib": 0.02316042187907465,
+            "inversion_publica_sobre_pib": 0.02316042187907465,
+            "base_iva_compras_sobre_pib": 1.0923438739833695,
+            "recaudo_iva_sobre_pib": 0.059418483933817656,
+            "balance_primario_sobre_pib": 0.0014481704276867867,
+            "meta_balance_primario_sobre_pib": -0.012970571965327289
+          }
+        ]
+      },
+      {
+        "horizonte": 512,
+        "converge": true,
+        "residuo_maximo": 4.394632805807912e-14,
+        "error_maximo_identidades": 1.1597965875546837e-15,
+        "curvatura_maxima_capital": -0.9118764065246967,
+        "residuo_estacionario_terminal": 0.0007871241670884821,
+        "presupuesto_si_se_repite_el_ultimo_trimestre_pct_pib": -0.0462418194914943,
+        "tarifa_iva_terminal": 0.0531435592108974,
+        "error_maximo_iva_presupuesto_y_compras_sobre_pib": 6.245004513516506e-17,
+        "prueba_fiscal_2027": [
+          {
+            "periodo": "2027-T1",
+            "tarifa_iva": 0.05611088980272434,
+            "inversion_programada_sobre_pib": 0.02316042187907465,
+            "inversion_publica_sobre_pib": 0.023160421879074654,
+            "base_iva_compras_sobre_pib": 1.1376708007418725,
+            "recaudo_iva_sobre_pib": 0.0638357209322044,
+            "balance_primario_sobre_pib": 0.0029855903571307392,
+            "meta_balance_primario_sobre_pib": -0.0372963178522191
+          },
+          {
+            "periodo": "2027-T2",
+            "tarifa_iva": 0.05536905715476761,
+            "inversion_programada_sobre_pib": 0.02316042187907465,
+            "inversion_publica_sobre_pib": 0.023160421879074654,
+            "base_iva_compras_sobre_pib": 1.1118919367351665,
+            "recaudo_iva_sobre_pib": 0.0615644081950147,
+            "balance_primario_sobre_pib": 0.006113804749284741,
+            "meta_balance_primario_sobre_pib": -0.01465118593662316
+          },
+          {
+            "periodo": "2027-T3",
+            "tarifa_iva": 0.05481268266880006,
+            "inversion_programada_sobre_pib": 0.02316042187907465,
+            "inversion_publica_sobre_pib": 0.023160421879074654,
+            "base_iva_compras_sobre_pib": 1.1003047510908825,
+            "recaudo_iva_sobre_pib": 0.0603106551605176,
+            "balance_primario_sobre_pib": 0.002346230348938431,
+            "meta_balance_primario_sobre_pib": -0.012810186845752471
+          },
+          {
+            "periodo": "2027-T4",
+            "tarifa_iva": 0.05439540180432439,
+            "inversion_programada_sobre_pib": 0.02316042187907465,
+            "inversion_publica_sobre_pib": 0.023160421879074654,
+            "base_iva_compras_sobre_pib": 1.0923428385588387,
+            "recaudo_iva_sobre_pib": 0.05941842761148433,
+            "balance_primario_sobre_pib": 0.0014468939498594583,
+            "meta_balance_primario_sobre_pib": -0.01296879914178063
+          }
+        ]
+      },
+      {
+        "horizonte": 1024,
+        "converge": true,
+        "residuo_maximo": 4.5565403302324135e-14,
+        "error_maximo_identidades": 1.2932749896346713e-15,
+        "curvatura_maxima_capital": -0.9118763844078718,
+        "residuo_estacionario_terminal": 0.0014585859135454182,
+        "presupuesto_si_se_repite_el_ultimo_trimestre_pct_pib": -0.08579903832896155,
+        "tarifa_iva_terminal": 0.0531435592108974,
+        "error_maximo_iva_presupuesto_y_compras_sobre_pib": 5.551115123125783e-17,
+        "prueba_fiscal_2027": [
+          {
+            "periodo": "2027-T1",
+            "tarifa_iva": 0.05611088980272434,
+            "inversion_programada_sobre_pib": 0.02316042187907465,
+            "inversion_publica_sobre_pib": 0.023160421879074647,
+            "base_iva_compras_sobre_pib": 1.1376708090807715,
+            "recaudo_iva_sobre_pib": 0.06383572140010742,
+            "balance_primario_sobre_pib": 0.002985589721361466,
+            "meta_balance_primario_sobre_pib": -0.037296318939251144
+          },
+          {
+            "periodo": "2027-T2",
+            "tarifa_iva": 0.05536905715476761,
+            "inversion_programada_sobre_pib": 0.02316042187907465,
+            "inversion_publica_sobre_pib": 0.02316042187907465,
+            "base_iva_compras_sobre_pib": 1.1118919404231256,
+            "recaudo_iva_sobre_pib": 0.06156440839921346,
+            "balance_primario_sobre_pib": 0.006113804228376117,
+            "meta_balance_primario_sobre_pib": -0.014651185262987637
+          },
+          {
+            "periodo": "2027-T3",
+            "tarifa_iva": 0.05481268266880005,
+            "inversion_programada_sobre_pib": 0.02316042187907465,
+            "inversion_publica_sobre_pib": 0.023160421879074647,
+            "base_iva_compras_sobre_pib": 1.100304752364808,
+            "recaudo_iva_sobre_pib": 0.06031065523034485,
+            "balance_primario_sobre_pib": 0.0023462298222849533,
+            "meta_balance_primario_sobre_pib": -0.012810185995851344
+          },
+          {
+            "periodo": "2027-T4",
+            "tarifa_iva": 0.05439540180432439,
+            "inversion_programada_sobre_pib": 0.02316042187907465,
+            "inversion_publica_sobre_pib": 0.02316042187907465,
+            "base_iva_compras_sobre_pib": 1.0923428380328573,
+            "recaudo_iva_sobre_pib": 0.0594184275828733,
+            "balance_primario_sobre_pib": 0.00144689330133772,
+            "meta_balance_primario_sobre_pib": -0.012968798240977148
+          }
+        ]
+      }
+    ],
+    "comparaciones": [
+      {
+        "horizontes": [
+          128,
+          256
+        ],
+        "diferencia_maxima": 0.003147739364288471,
+        "variable_diferencia_maxima": "ig",
+        "periodo_diferencia_maxima": "2028-T4",
+        "diferencia_relativa_maxima_en_2027_pct": {
+          "pib": 0.045451450721134545,
+          "consumo": 0.05078651219785346
+        },
+        "estable_en_ventana": false,
+        "cola_estacionaria": false
+      },
+      {
+        "horizontes": [
+          256,
+          512
+        ],
+        "diferencia_maxima": 0.00014776553979678475,
+        "variable_diferencia_maxima": "ig",
+        "periodo_diferencia_maxima": "2028-T4",
+        "diferencia_relativa_maxima_en_2027_pct": {
+          "pib": 0.002133309750607104,
+          "consumo": 0.002382072848616801
+        },
+        "estable_en_ventana": false,
+        "cola_estacionaria": false
+      },
+      {
+        "horizontes": [
+          512,
+          1024
+        ],
+        "diferencia_maxima": 7.507780963589283e-08,
+        "variable_diferencia_maxima": "ig",
+        "periodo_diferencia_maxima": "2028-T4",
+        "diferencia_relativa_maxima_en_2027_pct": {
+          "pib": 1.0839001807205761e-06,
+          "consumo": 1.2102547630732374e-06
+        },
+        "estable_en_ventana": true,
+        "cola_estacionaria": false
+      }
+    ],
+    "ventana_verificada": false
+  },
+  "velocidad_trimestral_retorno_iva": 0.25,
+  "tarifa_iva_heredada": 0.0571,
+  "tarifa_iva_referencia": 0.05314355921089739,
+  "residuo_maximo_estacionario_referencia": 8.881784197001252e-16,
+  "intento_directo_central_detallado": {
+    "horizonte": 128,
+    "converge": false,
+    "mayores_residuos": [
+      {
+        "ecuacion": "Phillips_domestic",
+        "trimestre": "2027-T1",
+        "residuo_escalado_absoluto": 0.25083870128868235
+      },
+      {
+        "ecuacion": "realized_primary_deficit",
+        "trimestre": "2027-T1",
+        "residuo_escalado_absoluto": 0.1156840426503129
+      },
+      {
+        "ecuacion": "primary_rule_investment",
+        "trimestre": "2042-T2",
+        "residuo_escalado_absoluto": 0.10692833610364827
+      }
+    ],
+    "diferencia_absoluta_deficit_realizado_2027t1_pp": 0.3470521279509387
+  },
+  "sensibilidad_velocidad_con_28_estados": [
+    {
+      "velocidad_trimestral": 0.125,
+      "horizonte": 128,
+      "converge": false,
+      "residuo_maximo_cierre_completo_en_intento_directo": 0.1689495442201997,
+      "fraccion_continuacion_alcanzada": 0.5206298828125,
+      "fraccion_continuacion_intentada": 0.53546142578125,
+      "residuo_maximo_ultimo_problema_intermedio": 0.0020461882077768
+    },
+    {
+      "velocidad_trimestral": 0.5,
+      "horizonte": 128,
+      "converge": false,
+      "residuo_maximo_cierre_completo_en_intento_directo": 0.20180035544865338,
+      "fraccion_continuacion_alcanzada": 0.0,
+      "fraccion_continuacion_intentada": 0.0078125,
+      "residuo_maximo_ultimo_problema_intermedio": 0.0011018070495497543
+    }
+  ]
+}

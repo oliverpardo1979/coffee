@@ -236,9 +236,29 @@ class InstrumentosColombiaTest(unittest.TestCase):
         holgura = PresupuestoPrimarioTrimestral.para_colombia(
             meta_deficit=.02, deficit_programado_sin_recaudo_iva=.08, inversion_programada=.01, base_iva=.05)
         r = aplicar_ajuste_colombia(holgura, anio=2027, trimestre=3, tarifa_iva_heredada=tarifa)
-        self.assertEqual(r["tarifa_iva_vigente"], tarifa)
+        self.assertAlmostEqual(r["tarifa_iva_vigente"], 1.2)
         self.assertEqual(r["inversion_ejecutada_sobre_pib"], .01)
-        self.assertAlmostEqual(r["deficit_primario_efectivo"], .01)
+        self.assertAlmostEqual(r["deficit_primario_efectivo"], .02)
+
+    def test_rebaja_iva_limitada_por_velocidad_y_margen(self):
+        for deficit, heredada, base, velocidad, esperada in (
+                (.015, .06, .5, .25, .0575),    # Sobra más de lo que se puede devolver este trimestre.
+                (.0495, .06, .5, .25, .059),    # El margen primario permite devolver solo 0,1 puntos.
+                (.05, .06, .5, .25, .06),       # Programa completo con el margen agotado.
+                (.015, .04, .5, .25, .04),      # Una tarifa heredada inferior a la referencia.
+                (.015, .06, .5, 1., .05),       # Rebaja completa hasta el nivel de referencia.
+                (.015, .06, .5, 0., .06),       # Especificación histórica.
+                (.015, .06, 0., .25, .06)):
+            with self.subTest(deficit=deficit, heredada=heredada, velocidad=velocidad, base=base):
+                p = PresupuestoPrimarioTrimestral.para_colombia(meta_deficit=.02,
+                    deficit_programado_sin_recaudo_iva=deficit, inversion_programada=.01, base_iva=base)
+                r = aplicar_ajuste_colombia(p, anio=2027, trimestre=1, tarifa_iva_heredada=heredada,
+                                            tarifa_iva_referencia=.05, velocidad_retorno_iva=velocidad)
+                self.assertAlmostEqual(r["tarifa_iva_vigente"], esperada)
+                self.assertAlmostEqual(r["tarifas_iva_para_siguiente_trimestre"][0], esperada)
+                self.assertAlmostEqual(r["inversion_ejecutada_sobre_pib"], .01)
+                self.assertAlmostEqual(r["recaudo_iva_sobre_pib"], esperada*base)
+                self.assertLessEqual(r["deficit_primario_efectivo"], .02+1e-14)
 
     def test_colombia_sin_base_conserva_el_faltante(self):
         presupuesto = PresupuestoPrimarioTrimestral.para_colombia(

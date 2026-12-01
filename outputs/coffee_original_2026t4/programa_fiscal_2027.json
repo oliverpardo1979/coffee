@@ -45,6 +45,8 @@
     "Pistar": 1.0074170717777329
   },
   "tarifa_iva_heredada": 0.0571,
+  "tarifa_iva_referencia": 0.05314355921089739,
+  "velocidad_trimestral_retorno_iva": 0.25,
   "interes_externo_heredado": 0.01540000000000008,
   "programa": [
     {

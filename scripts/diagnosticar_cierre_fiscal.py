@@ -90,7 +90,8 @@ def intento_central(modelo, estado, programa):
 
 
 def main():
-    modelo, estado, programa, _ = preparar(256)
+    # Reproduce the published diagnosis of the previous upward-only instrument.
+    modelo, estado, programa, _ = preparar(256, velocidad_retorno_iva=0.)
     final = ProgramaFiscal(**{f.name:float(getattr(programa,f.name)[-1]) for f in fields(programa)})
     anclas = [comprobar_ancla(modelo, final, tau) for tau in (modelo.s["tau_vat"], estado["tau_vat"])]
     np.testing.assert_allclose(anclas[0]["inversion_necesaria_menos_programada_pp"],0.,atol=1e-9)

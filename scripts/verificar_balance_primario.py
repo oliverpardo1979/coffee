@@ -13,7 +13,7 @@ from long_debt_path import PathFailure
 
 def verificar():
     # rho_oil is an explicit test value; it has not been estimated for Colombia.
-    coef = dict(rho_PIB=.1288, rho_B=.0575, rho_oil=.02)
+    coef = dict(rho_PIB=.1288, rho_B=.0575, rho_oil=.02, velocidad_retorno_iva=0.)
     modelo = PrimaryBalanceModel(**coef)
     estado = {k: modelo.ss[k] for k in modelo.estados_heredados}
     h, ventana = 256, 12

@@ -1,8 +1,13 @@
 """Run the dated Colombian state and report only paths that pass the numerical checks."""
+import argparse
+from dataclasses import fields
+
 import numpy as np
 
-from programa_fiscal_2027 import CARPETA, guardar_json, preparar
+from programa_fiscal_2027 import CARPETA, ProgramaFiscal, guardar_json, preparar
+from diagnosticar_cierre_fiscal import intento_central
 from long_debt_path import PathFailure
+from regla_fiscal_48 import VELOCIDAD_RETORNO_IVA_COLOMBIA
 
 
 VENTANA = 12
@@ -37,6 +42,14 @@ def evaluar_caso(modelo, estado, programa, horizontes):
                             residuo_estacionario_terminal=control["residuo_estacionario_terminal"],
                             presupuesto_si_se_repite_el_ultimo_trimestre_pct_pib=float(
                                 100*cola_repetida["government_budget"]/cola_repetida["Y"])))
+        if modelo.velocidad_retorno_iva > 0:
+            ensayos[-1].update(
+                tarifa_iva_terminal=float(series["tarifa_iva"][-1]),
+                error_maximo_iva_presupuesto_y_compras_sobre_pib=control["identidades"]["iva_presupuesto_y_compras_sobre_pib"],
+                prueba_fiscal_2027=[dict(periodo=f"2027-T{t+1}",
+                    **{k:float(series[k][t]) for k in ("tarifa_iva", "inversion_programada_sobre_pib",
+                       "inversion_publica_sobre_pib", "base_iva_compras_sobre_pib", "recaudo_iva_sobre_pib",
+                       "balance_primario_sobre_pib", "meta_balance_primario_sobre_pib")}) for t in range(min(4,h))])
         if sol_anterior is not None:
             distancias = np.abs(x[:VENTANA]-sol_anterior[:VENTANA])
             t_max, j_max = np.unravel_index(np.argmax(distancias), distancias.shape)
@@ -88,8 +101,13 @@ def verificar_petroleo(modelo, estado, programa, detalle):
 
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--sin-retorno", action="store_true", help="Reproduce la política histórica de IVA solo al alza")
+    args = parser.parse_args()
     horizontes = (64,128,256)
-    modelo, estado, programa, detalle = preparar(512)
+    horizontes_sensibilidad = (128,256,512) if args.sin_retorno else (128,256,512,1024)
+    velocidad = 0. if args.sin_retorno else VELOCIDAD_RETORNO_IVA_COLOMBIA
+    modelo, estado, programa, detalle = preparar(horizontes_sensibilidad[-1], velocidad_retorno_iva=velocidad)
     verificar_petroleo(modelo, estado, programa, detalle)
     assert len(estado) == len(modelo.estados_heredados) == 28
     np.testing.assert_allclose(programa.inversion_programada[:4], detalle["inversion_2027_sobre_pib"])
@@ -99,11 +117,27 @@ def main():
     margen = modelo.p["theta_w"]/(modelo.p["theta_w"]-1)
     alternativo = estado | {"w": margen*estado["v"]}
     central = evaluar_caso(modelo, estado, programa, horizontes)
-    sensibilidad = evaluar_caso(modelo, alternativo, programa, (128,256,512))
+    sensibilidad = evaluar_caso(modelo, alternativo, programa, horizontes_sensibilidad)
     resultado = dict(trimestres_a_comparar=VENTANA, tolerancia_entre_horizontes=TOL_VENTANA,
                      tolerancia_residuo_estacionario_terminal=TOL_COLA, prueba_cuatro_pagos_petroleros=True,
                      central=central, sensibilidad_margen_salarial=sensibilidad)
-    guardar_json(CARPETA/"diagnostico_programa_fiscal_2027.json", resultado)
+    archivo = "diagnostico_programa_fiscal_2027.json" if args.sin_retorno else "diagnostico_retorno_iva_2027.json"
+    if not args.sin_retorno:
+        final = ProgramaFiscal(**{f.name:float(getattr(programa,f.name)[-1]) for f in fields(programa)})
+        estacionario = modelo.ss | {"ipc_relativo":final.pib_referencia/modelo.ss["y"]}
+        x = modelo.pack(estacionario)
+        residuo = float(np.max(np.abs(modelo.residual(x, x, x, program=final))))
+        assert residuo < 1e-10
+        resultado.update(velocidad_trimestral_retorno_iva=velocidad, tarifa_iva_heredada=estado["tau_vat"],
+                         tarifa_iva_referencia=modelo.s["tau_vat"], residuo_maximo_estacionario_referencia=residuo,
+                         intento_directo_central_detallado=intento_central(modelo, estado, programa))
+        resultado["sensibilidad_velocidad_con_28_estados"] = []
+        for alternativa in (velocidad/2, min(1., 2*velocidad)):
+            m, e, p, _ = preparar(128, velocidad_retorno_iva=alternativa)
+            caso = evaluar_caso(m, e, p, (128,))
+            resultado["sensibilidad_velocidad_con_28_estados"].append(
+                dict(velocidad_trimestral=alternativa, **caso["ensayos"][0]))
+    guardar_json(CARPETA/archivo, resultado)
     print("Ventana central verificada:", central["ventana_verificada"])
     print("Ventana con margen salarial estacionario verificada:", sensibilidad["ventana_verificada"])
     return 0 if central["ventana_verificada"] else 2

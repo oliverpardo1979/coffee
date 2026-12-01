@@ -1,7 +1,10 @@
 """COFFEE equation (48) and the investment-then-VAT policy for Colombia."""
 from dataclasses import dataclass
+from functools import lru_cache
+from json import loads
 from math import isclose, isfinite
 from numbers import Integral
+from pathlib import Path
 
 
 COEFICIENTES_ADOPTADOS_COLOMBIA = {"rho_D": 0.20}  # Persistencia trimestral.
@@ -11,6 +14,13 @@ PISO_INVERSION_PUBLICA_COLOMBIA = 0.0  # Fracción del PIB nominal del trimestre
 PRIMER_TRIMESTRE_IVA_COLOMBIA = (2027, 1)
 REZAGO_IVA_COLOMBIA = 0
 TOPE_IVA_COLOMBIA = None
+VELOCIDAD_RETORNO_IVA_COLOMBIA = .25  # Fracción trimestral de la distancia a la tarifa de referencia.
+
+
+@lru_cache(maxsize=1)
+def tarifa_iva_estacionaria_colombia():
+    archivo = Path(__file__).resolve().parents[1] / "outputs/steady_state_g26_r31/solution.json"
+    return loads(archivo.read_text(encoding="utf-8"))["state"]["tau_vat"]
 
 
 def terminos_heredados(deficit_tendencial, deficit_previo):
@@ -163,8 +173,9 @@ def aplicar_inversion_luego_iva(actual, previsto_para_vigencia=None, *, tarifas_
     return resultado
 
 
-def aplicar_ajuste_colombia(presupuesto, *, anio, trimestre, tarifa_iva_heredada):
-    """Evalúa el trimestre desde 2027-T1 con la tarifa efectiva del trimestre anterior."""
+def aplicar_ajuste_colombia(presupuesto, *, anio, trimestre, tarifa_iva_heredada, tarifa_iva_referencia=None,
+                           velocidad_retorno_iva=VELOCIDAD_RETORNO_IVA_COLOMBIA):
+    """Tras reponer la inversión, el margen primario financia la rebaja gradual del IVA."""
     if (any(isinstance(v, bool) or not isinstance(v, Integral) for v in (anio, trimestre))
             or not 1 <= trimestre <= 4):
         raise ValueError("Se requieren el año y un trimestre entero entre 1 y 4.")
@@ -172,4 +183,18 @@ def aplicar_ajuste_colombia(presupuesto, *, anio, trimestre, tarifa_iva_heredada
         raise ValueError("El ajuste colombiano comienza en 2027-T1.")
     if presupuesto.inversion_no_aplazable != PISO_INVERSION_PUBLICA_COLOMBIA:
         raise ValueError("El escenario colombiano requiere piso cero para la inversión.")
-    return aplicar_inversion_luego_iva(presupuesto, tarifas_iva_ya_aprobadas=(tarifa_iva_heredada,))
+    if not isfinite(velocidad_retorno_iva) or not 0 <= velocidad_retorno_iva <= 1:
+        raise ValueError("La velocidad de retorno del IVA debe estar entre cero y uno.")
+    referencia = tarifa_iva_estacionaria_colombia() if tarifa_iva_referencia is None else tarifa_iva_referencia
+    if not isfinite(referencia) or referencia < 0:
+        raise ValueError("La tarifa efectiva de referencia debe ser finita y no negativa.")
+    resultado = aplicar_inversion_luego_iva(presupuesto, tarifas_iva_ya_aprobadas=(tarifa_iva_heredada,))
+    deficit_con_programa = presupuesto.deficit_programado_sin_recaudo_iva - tarifa_iva_heredada*presupuesto.base_iva
+    margen = presupuesto.meta_deficit - deficit_con_programa
+    gradual = velocidad_retorno_iva * max(0., tarifa_iva_heredada - referencia)
+    if resultado["recorte_inversion_sobre_pib"] == 0. and margen > 0 and gradual > 0 and presupuesto.base_iva > 0:
+        tarifa = tarifa_iva_heredada - min(gradual, margen / presupuesto.base_iva)
+        resultado = presupuesto._balance_con_recorte(tarifa, 0.)
+        resultado["tarifa_iva_programada_para_t_mas_L"] = tarifa
+        resultado["tarifas_iva_para_siguiente_trimestre"] = (tarifa,)
+    return resultado

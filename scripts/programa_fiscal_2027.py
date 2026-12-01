@@ -7,10 +7,11 @@ import numpy as np
 
 from estimar_capital_2026t4 import CARPETA, FUENTES, ROOT, guardar_json, leer_json
 from resolver_balance_primario import PrimaryBalanceModel, ProgramaFiscal
-from regla_fiscal_48 import COEFICIENTES_ADOPTADOS_COLOMBIA, rho_pib_por_traslado_en_pesos
+from regla_fiscal_48 import (COEFICIENTES_ADOPTADOS_COLOMBIA, VELOCIDAD_RETORNO_IVA_COLOMBIA,
+                            rho_pib_por_traslado_en_pesos)
 
 
-def preparar(horizonte):
+def preparar(horizonte, *, velocidad_retorno_iva=VELOCIDAD_RETORNO_IVA_COLOMBIA):
     cierre = leer_json(CARPETA / "estado_2026t4.json")
     estado = cierre["estado_inicial"]
     capital = leer_json(CARPETA / "estimacion_capital.json")
@@ -33,7 +34,7 @@ def preparar(horizonte):
     coef = dict(rho_PIB=rho_pib_por_traslado_en_pesos(deficit_referencia_sobre_pib=deficit,
                                                       recaudo_contemporaneo_sobre_pib=peso_recaudo),
                 rho_B=preliminar["rho_B_equivalente_directo_condicional"], rho_oil=0.)
-    modelo = PrimaryBalanceModel(solution=calibracion, **coef)
+    modelo = PrimaryBalanceModel(solution=calibracion, velocidad_retorno_iva=velocidad_retorno_iva, **coef)
     inversion_tendencia = modelo.steady_derived["pdF"] * estacionario["ig"] / estacionario["GDP"]
 
     # Both quarters have 92 days. Keep the T3 average daily volume and realized USD price.
@@ -78,7 +79,8 @@ def preparar(horizonte):
         recaudo_contemporaneo_sobre_pib=peso_recaudo,
         otros_parametros={k: estacionario[k] for k in ("tau_c", "tau_N_o", "tau_N_l", "tau_k", "tau_a",
                                                          "tau_D", "tl", "to", "cg", "Rstar", "beta", "Pistar")},
-        tarifa_iva_heredada=estado["tau_vat"], interes_externo_heredado=estado["Rf"] - 1,
+        tarifa_iva_heredada=estado["tau_vat"], tarifa_iva_referencia=estacionario["tau_vat"],
+        velocidad_trimestral_retorno_iva=velocidad_retorno_iva, interes_externo_heredado=estado["Rf"] - 1,
         programa=[dict(trimestre=f"{2027+j//4}-T{1+j%4}", **{k: float(v[j]) for k, v in asdict(programa).items()})
                   for j in range(min(horizonte, 9))],
         desde_2029="Se repiten las referencias de 2029-T1. Inversión ejecutada, precios y balances son endógenos.",
