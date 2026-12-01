@@ -73,6 +73,18 @@ A 128 trimestres se volvió a resolver el sistema sustituyendo el déficit reali
 
 La comprobación numérica distingue tres condiciones. La ventana inicial debe ser estable al ampliar el horizonte, la inversión privada debe estar en la rama localmente cóncava y la continuación estacionaria ensayada debe satisfacer las ecuaciones dentro de la tolerancia. La entrada general de solución ahora comprueba también la tercera. En el ensayo salarial de 512 y 1.024 trimestres las dos primeras se cumplen y la tercera falla. También se corrigió la evaluación del último paso aceptado de Newton al agotar el número de iteraciones. Los ensayos se reproducen con `python scripts/auditar_equilibrio_2026t4.py` y la corrida completa con `python scripts/resolver_cierre_2026t4.py`. [Condiciones terminales en el manual de Dynare](https://www.dynare.org/manual/the-model-file.html#initial-and-terminal-conditions)
 
+### Respuesta inmediata a la deuda
+
+En el estacionario de referencia, la deuda bruta del Gobierno equivale al 57,5 % del PIB anual, la inversión pública al 2,80 % del PIB trimestral y el IVA efectivo al 5,3144 % de las ventas antes de impuesto. Para aislar la respuesta de los instrumentos, se varió únicamente la deuda interna heredada. Se mantuvieron fijos el PIB, los precios, las bases tributarias, la deuda externa y el balance primario rezagado. Las brechas de PIB y de precio del petróleo son cero.
+
+| Deuda bruta heredada, % del PIB anual | Meta de balance primario, % del PIB trimestral | Balance primario con las bases fijas, % del PIB trimestral | Inversión pública, % del PIB trimestral |
+|---:|---:|---:|---:|
+| 56,5 | +0,180 | +0,280 | 2,80 |
+| 57,5 | +0,280 | +0,280 | 2,80 |
+| 58,5 | +0,380 | +0,380 | 2,70 |
+
+Un punto adicional de deuda sobre el PIB anual eleva la meta de superávit en 0,10 puntos del PIB trimestral. En fracciones del PIB, el cálculo es 0,0575 × (0,01 / 0,575) = 0,001. Con deuda de 58,5 %, la inversión cae 0,10 puntos para financiar el mayor superávit. Con deuda de 56,5 %, la inversión ya alcanza el máximo programado y el IVA está en su referencia. El Gobierno conserva el excedente. El efecto sobre la deuda futura requiere resolver el sistema permitiendo que cambien los precios, las cantidades y las tasas de interés. [Regla fiscal e instrumentos](../../replication/regla_fiscal_48.py) · [Calibración](programa_fiscal_2027.json)
+
 ### Cierre fiscal
 
 Con pago íntegro, el presupuesto nominal se escribe $B_t+S_t B^{g,f}_t=R_{t-1}B_{t-1}+S_t R^f_{t-1}B^{g,f}_{t-1}-BP_t$. Los factores brutos de interés incluyen el principal y un balance primario $BP_t$ positivo es superávit. En la calibración, el 70 % del financiamiento neto por déficit total corresponde al bono interno y el 30 % al externo. Cuando el balance primario supera la meta con toda la inversión programada, la política vigente utiliza parte del excedente para la rebaja gradual del IVA y el remanente para reducir la deuda. En la especificación anterior se conservaba íntegra la tarifa heredada. Así, la meta opera como piso del balance. La asimetría de los instrumentos es propia de esta aplicación. [COFFEE, ecuaciones 45–51](https://repositorio.banrep.gov.co/server/api/core/bitstreams/55a2ff84-61be-4a3e-ad3d-7421b7dff87c/content#page=18) · [Instrumentos implementados](../../replication/coffee_primary_balance.py)
