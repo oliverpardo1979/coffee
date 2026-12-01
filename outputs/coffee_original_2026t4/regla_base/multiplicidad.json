@@ -1,0 +1,356 @@
+{
+  "trimestres_comunes": 40,
+  "respuesta_iva_a_deuda": 0.1,
+  "salario_real_heredado": 1.6970471549435309,
+  "regla_base": {
+    "A": {
+      "inflacion_2027t1_pct": 4.0516713858790965,
+      "inflacion_2027t4_sobre_2026t4_pct": 15.584176488018109,
+      "costo_marginal_sobre_precio_productor_2027t1_pct": 89.81672813214573
+    },
+    "B": {
+      "inflacion_2027t1_pct": 6.708815493244291,
+      "inflacion_2027t4_sobre_2026t4_pct": 16.9275206667713,
+      "costo_marginal_sobre_precio_productor_2027t1_pct": 112.64295419352052
+    }
+  },
+  "primer_trimestre_distinto_contando_desde_2027t1": {
+    "inversion": 5,
+    "iva": 8
+  },
+  "inversion_fija_desde_2037_pct_pib": 2.4761183755290097,
+  "iva_referencia_desde_2037_pct": 4.9552915007769345,
+  "deuda_referencia_desde_2037_pct_cuatro_pib": 43.28113065519838,
+  "contrafactual": {
+    "A": {
+      "inflacion_2027t1_pct": 3.9937462121174105,
+      "crecimiento_pib_deflactado_ipc_2027t1_pct": -10.874188798837636,
+      "iva_2027t1_pct": 5.565055417791257,
+      "inversion_2027t1_pct_pib": 2.3160421879074655,
+      "balance_primario_2027t1_pct_pib": -1.4185222110413616,
+      "deuda_final_pct_cuatro_pib": 43.28111122191054,
+      "iva_final_pct": 4.955289557448144,
+      "diferencia_horizontes_1536_2048": 1.2809636164290428e-11,
+      "distancia_terminal": 4.374278717023117e-14,
+      "residuo_41_ecuaciones": 6.331822488638188e-14,
+      "residuo_punto_fijo": 9.020562075079397e-15,
+      "discrepancia_instrumentos": 1.081166406402545e-15,
+      "presupuesto": 2.2207456079351562e-15,
+      "balanza_de_pagos": 1.3937770829069643e-15,
+      "minimos": {
+        "c": 0.6570631454413385,
+        "H": 0.5966349919730496,
+        "Hl": 0.1961072846553934,
+        "yf": 0.3878918908867805,
+        "vat_base": 0.9876958183790214
+      },
+      "factores_de_descuento": [
+        0.9987853736848459,
+        0.9987853736848459,
+        0.9987853736848459
+      ],
+      "optimalidad_local": {
+        "razones_minimas_inversion_empleo_insumos": {
+          "hi": 0.9637233035397788,
+          "hn": 0.8814751463151056,
+          "hm": 0.7812299197750392
+        },
+        "precios_y_salarios": {
+          "bienes_domesticos": {
+            "curvatura_maxima_ingreso_neto": 5.954805479436736,
+            "indice_rotemberg_minimo": 0.9439685259968235,
+            "cota_superior": -3.935301392956948,
+            "trimestres_en_bloque": 20,
+            "mayor_autovalor_bloque": -4.039486518361043,
+            "cota_superior_cola": -3.935301392956948
+          },
+          "bienes_importados": {
+            "curvatura_maxima_ingreso_neto": -3.938699839780753,
+            "indice_rotemberg_minimo": 0.9957386553912397,
+            "cota_superior": -3.938699839780753,
+            "trimestres_en_bloque": 0
+          },
+          "salarios": {
+            "curvatura_maxima_ingreso_neto": -1.5828595084498183,
+            "indice_rotemberg_minimo": 0.9907089177913556,
+            "cota_superior": -1.5828595084498183,
+            "trimestres_en_bloque": 0
+          }
+        }
+      }
+    },
+    "B": {
+      "inflacion_2027t1_pct": 6.798041861643789,
+      "crecimiento_pib_deflactado_ipc_2027t1_pct": -9.623292427102037,
+      "iva_2027t1_pct": 5.565055417791257,
+      "inversion_2027t1_pct_pib": 2.316042187907466,
+      "balance_primario_2027t1_pct_pib": -1.238798336626469,
+      "deuda_final_pct_cuatro_pib": 43.28111122191048,
+      "iva_final_pct": 4.95528955744814,
+      "diferencia_horizontes_1536_2048": 1.111055865365973e-11,
+      "distancia_terminal": 3.702593787124897e-14,
+      "residuo_41_ecuaciones": 4.9960036108132044e-14,
+      "residuo_punto_fijo": 2.2526264267756797e-15,
+      "discrepancia_instrumentos": 2.220445255156925e-17,
+      "presupuesto": 1.1175551892814377e-15,
+      "balanza_de_pagos": 1.187238877637258e-15,
+      "minimos": {
+        "c": 0.66006311340265,
+        "H": 0.5965159625448591,
+        "Hl": 0.1960561482990018,
+        "yf": 0.38953440608005574,
+        "vat_base": 0.9888652630708744
+      },
+      "factores_de_descuento": [
+        0.9987853736848459,
+        0.9987853736848459,
+        0.9987853736848459
+      ],
+      "optimalidad_local": {
+        "razones_minimas_inversion_empleo_insumos": {
+          "hi": 0.9622026737438367,
+          "hn": 0.8792685738168549,
+          "hm": 0.7947716037246632
+        },
+        "precios_y_salarios": {
+          "bienes_domesticos": {
+            "curvatura_maxima_ingreso_neto": 5.5073012764176585,
+            "indice_rotemberg_minimo": 0.9443440450093997,
+            "cota_superior": -3.911309454705254,
+            "trimestres_en_bloque": 20,
+            "mayor_autovalor_bloque": -4.037334659950995,
+            "cota_superior_cola": -3.911309454705254
+          },
+          "bienes_importados": {
+            "curvatura_maxima_ingreso_neto": -3.938006577670567,
+            "indice_rotemberg_minimo": 0.9958753528130504,
+            "cota_superior": -3.938006577670567,
+            "trimestres_en_bloque": 0
+          },
+          "salarios": {
+            "curvatura_maxima_ingreso_neto": -2.5459561586276855,
+            "indice_rotemberg_minimo": 0.9929378858189557,
+            "cota_superior": -2.5459561586276855,
+            "trimestres_en_bloque": 0
+          }
+        }
+      }
+    }
+  },
+  "curva_regla_original": {
+    "512": {
+      "puntos": [
+        {
+          "inflacion_2027t1_pct": 4.051671539413548,
+          "salario_heredado": 1.6970471549435309,
+          "diferencia_salario_pct": 0.0,
+          "residuo_maximo": 4.5102810375396984e-14
+        },
+        {
+          "inflacion_2027t1_pct": 4.217743010906494,
+          "salario_heredado": 1.7033885452250745,
+          "diferencia_salario_pct": 0.3736720139491112,
+          "residuo_maximo": 5.321546155123702e-14
+        },
+        {
+          "inflacion_2027t1_pct": 4.383814482399462,
+          "salario_heredado": 1.7090771476528073,
+          "diferencia_salario_pct": 0.7088779280076452,
+          "residuo_maximo": 3.2055041130144013e-12
+        },
+        {
+          "inflacion_2027t1_pct": 4.5498859538924075,
+          "salario_heredado": 1.714091617749183,
+          "diferencia_salario_pct": 1.004360000015403,
+          "residuo_maximo": 4.3483735131151967e-14
+        },
+        {
+          "inflacion_2027t1_pct": 4.715957425385375,
+          "salario_heredado": 1.718404365986987,
+          "diferencia_salario_pct": 1.2584924927537822,
+          "residuo_maximo": 1.5109928824634522e-12
+        },
+        {
+          "inflacion_2027t1_pct": 4.882028896878321,
+          "salario_heredado": 1.7219865674149872,
+          "diferencia_salario_pct": 1.4695768705546897,
+          "residuo_maximo": 2.1010284441055904e-12
+        },
+        {
+          "inflacion_2027t1_pct": 5.048100368371289,
+          "salario_heredado": 1.7248023384470519,
+          "diferencia_salario_pct": 1.6354986614643963,
+          "residuo_maximo": 1.5326628854950286e-12
+        },
+        {
+          "inflacion_2027t1_pct": 5.2141718398642345,
+          "salario_heredado": 1.7268135307990835,
+          "diferencia_salario_pct": 1.7540099442047152,
+          "residuo_maximo": 2.3922530081009474e-12
+        },
+        {
+          "inflacion_2027t1_pct": 5.38024331135718,
+          "salario_heredado": 1.7279705413374495,
+          "diferencia_salario_pct": 1.8221878103880762,
+          "residuo_maximo": 4.641006329242359e-12
+        },
+        {
+          "inflacion_2027t1_pct": 5.546314782850148,
+          "salario_heredado": 1.7282219094828264,
+          "diferencia_salario_pct": 1.8369999000017678,
+          "residuo_maximo": 6.630626603332246e-12
+        },
+        {
+          "inflacion_2027t1_pct": 5.712386254343094,
+          "salario_heredado": 1.727501298597994,
+          "diferencia_salario_pct": 1.7945372682043548,
+          "residuo_maximo": 8.478495683306164e-12
+        },
+        {
+          "inflacion_2027t1_pct": 5.8784577258360615,
+          "salario_heredado": 1.7257310383790294,
+          "diferencia_salario_pct": 1.690223123850254,
+          "residuo_maximo": 9.949610579873536e-12
+        },
+        {
+          "inflacion_2027t1_pct": 6.044529197329007,
+          "salario_heredado": 1.7228188578254588,
+          "diferencia_salario_pct": 1.5186203168753742,
+          "residuo_maximo": 5.019133257159562e-14
+        },
+        {
+          "inflacion_2027t1_pct": 6.210600668821975,
+          "salario_heredado": 1.718654456877656,
+          "diferencia_salario_pct": 1.273229319007596,
+          "residuo_maximo": 4.672188561964201e-14
+        },
+        {
+          "inflacion_2027t1_pct": 6.376672140314921,
+          "salario_heredado": 1.7130964076268245,
+          "diferencia_salario_pct": 0.945716366015037,
+          "residuo_maximo": 4.533410683886056e-14
+        },
+        {
+          "inflacion_2027t1_pct": 6.5427436118078885,
+          "salario_heredado": 1.7059693200223076,
+          "diferencia_salario_pct": 0.5257464445101778,
+          "residuo_maximo": 9.322875804684827e-12
+        },
+        {
+          "inflacion_2027t1_pct": 6.708815083300834,
+          "salario_heredado": 1.697047154970165,
+          "diferencia_salario_pct": 1.5694334720706138e-09,
+          "residuo_maximo": 8.65441977341656e-12
+        }
+      ],
+      "distancia_a_B_en_toda_la_senda": 2.905210794157398e-11
+    },
+    "1024": {
+      "puntos": [
+        {
+          "inflacion_2027t1_pct": 4.0516713858793185,
+          "salario_heredado": 1.6970471549435309,
+          "diferencia_salario_pct": 0.0,
+          "residuo_maximo": 3.627472731617166e-14
+        },
+        {
+          "inflacion_2027t1_pct": 4.217742892589604,
+          "salario_heredado": 1.7033885477296937,
+          "diferencia_salario_pct": 0.37367216153600946,
+          "residuo_maximo": 5.337901344895646e-14
+        },
+        {
+          "inflacion_2027t1_pct": 4.383814399299912,
+          "salario_heredado": 1.7090771524585662,
+          "diferencia_salario_pct": 0.7088782111912328,
+          "residuo_maximo": 3.2129437999017796e-12
+        },
+        {
+          "inflacion_2027t1_pct": 4.549885906010198,
+          "salario_heredado": 1.714091624593495,
+          "diferencia_salario_pct": 1.004360403322524,
+          "residuo_maximo": 4.417762452154269e-14
+        },
+        {
+          "inflacion_2027t1_pct": 4.715957412720484,
+          "salario_heredado": 1.7184043746746565,
+          "diferencia_salario_pct": 1.2584930046823706,
+          "residuo_maximo": 1.5097071271071016e-12
+        },
+        {
+          "inflacion_2027t1_pct": 4.882028919430792,
+          "salario_heredado": 1.7219865776321757,
+          "diferencia_salario_pct": 1.4695774726115163,
+          "residuo_maximo": 2.0876229889742193e-12
+        },
+        {
+          "inflacion_2027t1_pct": 5.048100426141078,
+          "salario_heredado": 1.7248023499876715,
+          "diferencia_salario_pct": 1.6354993415055752,
+          "residuo_maximo": 1.5370274497605863e-12
+        },
+        {
+          "inflacion_2027t1_pct": 5.214171932851364,
+          "salario_heredado": 1.7268135432880365,
+          "diferencia_salario_pct": 1.7540106801272826,
+          "residuo_maximo": 2.3995393345910276e-12
+        },
+        {
+          "inflacion_2027t1_pct": 5.380243439561649,
+          "salario_heredado": 1.7279705544462263,
+          "diferencia_salario_pct": 1.8221885828342943,
+          "residuo_maximo": 4.6283775423372475e-12
+        },
+        {
+          "inflacion_2027t1_pct": 5.546314946271957,
+          "salario_heredado": 1.7282219229434288,
+          "diferencia_salario_pct": 1.8370006931796246,
+          "residuo_maximo": 6.630564153287111e-12
+        },
+        {
+          "inflacion_2027t1_pct": 5.712386452982243,
+          "salario_heredado": 1.727501311915784,
+          "diferencia_salario_pct": 1.7945380529668542,
+          "residuo_maximo": 8.474887458476132e-12
+        },
+        {
+          "inflacion_2027t1_pct": 5.878457959692529,
+          "salario_heredado": 1.7257310511052075,
+          "diferencia_salario_pct": 1.6902238737515285,
+          "residuo_maximo": 9.94260229703059e-12
+        },
+        {
+          "inflacion_2027t1_pct": 6.044529466402837,
+          "salario_heredado": 1.7228188694446191,
+          "diferencia_salario_pct": 1.518621001544651,
+          "residuo_maximo": 4.487151391193341e-14
+        },
+        {
+          "inflacion_2027t1_pct": 6.210600973113123,
+          "salario_heredado": 1.7186544668904926,
+          "diferencia_salario_pct": 1.2732299090228105,
+          "residuo_maximo": 4.6027996229251286e-14
+        },
+        {
+          "inflacion_2027t1_pct": 6.376672479823409,
+          "salario_heredado": 1.7130964152288266,
+          "diferencia_salario_pct": 0.9457168139697103,
+          "residuo_maximo": 5.2735593669694936e-14
+        },
+        {
+          "inflacion_2027t1_pct": 6.542743986533717,
+          "salario_heredado": 1.7059693243566239,
+          "diferencia_salario_pct": 0.5257466999135874,
+          "residuo_maximo": 9.320433314030652e-12
+        },
+        {
+          "inflacion_2027t1_pct": 6.7088154932440025,
+          "salario_heredado": 1.697047154970157,
+          "diferencia_salario_pct": 1.5689671784002712e-09,
+          "residuo_maximo": 8.652974170519911e-12
+        }
+      ],
+      "distancia_a_B_en_toda_la_senda": 2.9058686012994883e-11
+    }
+  }
+}

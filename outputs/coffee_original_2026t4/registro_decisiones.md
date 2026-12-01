@@ -12,6 +12,8 @@ Al 30 de noviembre de 2026, el [núcleo dinámico](../../replication/coffee_dyna
 
 La aplicación vigente resuelve la ecuación 48 de balance primario junto con las decisiones de los hogares, los precios y los mercados. El [algoritmo](../../replication/coffee_primary_balance.py) usa las cantidades y los precios de cada iteración para calcular la base del IVA. El [módulo fiscal de un trimestre](../../replication/regla_fiscal_48.py) permite comprobar el resultado de forma separada. Se verificaron el programa completo, el recorte parcial y el agotamiento de inversión con aumento de IVA. La [verificación numérica](verificacion_balance_primario.json) usa estados de ensayo. La [solución de largo plazo](equilibrio_largo_plazo_2027.json) parte de los 28 estados colombianos y verifica el enlace con una continuación estacionaria. [Procedimiento y unidades](README.md#solución-y-verificación-del-recaudo)
 
+El 1 de diciembre de 2026 se conservó la prioridad de la inversión sobre el IVA en la aplicación colombiana. Un contrafactual con ambos instrumentos predeterminados durante diez años y con ajuste exclusivo del IVA desde 2037 conserva dos soluciones. El salario del empleador al cierre de 2026 figura como sensibilidad. Ambas trayectorias corresponden al mismo salario central y quedan documentadas a la espera de contrastar el costo laboral por hora y las expectativas de inflación. [Resultados y supuestos de la prueba](README.md#regla-fiscal-base) · [Cálculo reproducible](../../scripts/diagnosticar_multiplicidad.py)
+
 ## Crecimiento, inflación y tasas
 
 | Fecha y alcance | Decisión o dato | Fundamento y vigencia |
