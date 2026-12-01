@@ -13,15 +13,25 @@
         "residuo_maximo_cierre_completo_en_intento_directo": 0.11700678655381958,
         "fraccion_continuacion_alcanzada": 0.5308837890625,
         "fraccion_continuacion_intentada": 0.54571533203125,
-        "residuo_maximo_ultimo_problema_intermedio": 0.0038081128405700326
+        "residuo_maximo_ultimo_problema_intermedio": 0.0038081128405700326,
+        "enlace_entre_trimestres": {
+          "horizonte_resuelto": 4,
+          "horizonte_intentado": 8,
+          "peso_alcanzado": 0.002265625
+        }
       },
       {
         "horizonte": 128,
         "converge": false,
-        "residuo_maximo_cierre_completo_en_intento_directo": 0.25083870128868235,
+        "residuo_maximo_cierre_completo_en_intento_directo": 0.25270786320033833,
         "fraccion_continuacion_alcanzada": 0.5107421875,
         "fraccion_continuacion_intentada": 0.5206298828125,
-        "residuo_maximo_ultimo_problema_intermedio": 0.0002131630217494518
+        "residuo_maximo_ultimo_problema_intermedio": 0.0002131630217494518,
+        "enlace_entre_trimestres": {
+          "horizonte_resuelto": 4,
+          "horizonte_intentado": 8,
+          "peso_alcanzado": 0.002265625
+        }
       },
       {
         "horizonte": 256,
@@ -29,7 +39,12 @@
         "residuo_maximo_cierre_completo_en_intento_directo": 0.20804087095040846,
         "fraccion_continuacion_alcanzada": 0.0,
         "fraccion_continuacion_intentada": 0.0078125,
-        "residuo_maximo_ultimo_problema_intermedio": 0.00018849850511465835
+        "residuo_maximo_ultimo_problema_intermedio": 0.00018202421413644293,
+        "enlace_entre_trimestres": {
+          "horizonte_resuelto": 4,
+          "horizonte_intentado": 8,
+          "peso_alcanzado": 0.002265625
+        }
       }
     ],
     "comparaciones": [],
@@ -312,20 +327,20 @@
       {
         "ecuacion": "Phillips_domestic",
         "trimestre": "2027-T1",
-        "residuo_escalado_absoluto": 0.25083870128868235
+        "residuo_escalado_absoluto": 0.25270786320033833
       },
       {
         "ecuacion": "realized_primary_deficit",
         "trimestre": "2027-T1",
-        "residuo_escalado_absoluto": 0.1156840426503129
+        "residuo_escalado_absoluto": 0.11719020665684697
       },
       {
         "ecuacion": "primary_rule_investment",
         "trimestre": "2042-T2",
-        "residuo_escalado_absoluto": 0.10692833610364827
+        "residuo_escalado_absoluto": 0.10366921313124423
       }
     ],
-    "diferencia_absoluta_deficit_realizado_2027t1_pp": 0.3470521279509387
+    "diferencia_absoluta_deficit_realizado_2027t1_pp": 0.3515706199705409
   },
   "sensibilidad_velocidad_con_28_estados": [
     {
@@ -335,7 +350,12 @@
       "residuo_maximo_cierre_completo_en_intento_directo": 0.1689495442201997,
       "fraccion_continuacion_alcanzada": 0.5206298828125,
       "fraccion_continuacion_intentada": 0.53546142578125,
-      "residuo_maximo_ultimo_problema_intermedio": 0.0020461882077768
+      "residuo_maximo_ultimo_problema_intermedio": 0.0020461882077768,
+      "enlace_entre_trimestres": {
+        "horizonte_resuelto": 4,
+        "horizonte_intentado": 8,
+        "peso_alcanzado": 0.05177236328124999
+      }
     },
     {
       "velocidad_trimestral": 0.5,
@@ -344,7 +364,12 @@
       "residuo_maximo_cierre_completo_en_intento_directo": 0.20180035544865338,
       "fraccion_continuacion_alcanzada": 0.0,
       "fraccion_continuacion_intentada": 0.0078125,
-      "residuo_maximo_ultimo_problema_intermedio": 0.0011018070495497543
+      "residuo_maximo_ultimo_problema_intermedio": 0.0010757968597373733,
+      "enlace_entre_trimestres": {
+        "horizonte_resuelto": 2,
+        "horizonte_intentado": 4,
+        "peso_alcanzado": null
+      }
     }
   ]
 }
