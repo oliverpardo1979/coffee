@@ -59,8 +59,9 @@ def estacionario(modelo, final, inversion, aproximacion):
         curvatura_formacion_capital=controles["curvatura_maxima_formacion_capital"])
 
 
-def preparar_transicion(inversion, tarifa_referencia, horizonte, *, inversion_2027=None, mejora_balance_2027=0.):
-    modelo, estado, programa, _ = preparar(horizonte)
+def preparar_transicion(inversion, tarifa_referencia, horizonte, *, inversion_2027=None, mejora_balance_2027=0.,
+                        rebaja_iva_con_deuda_baja=False):
+    modelo, estado, programa, _ = preparar(horizonte, rebaja_iva_con_deuda_baja=rebaja_iva_con_deuda_baja)
     # Only the reference for VAT rebates changes. The inherited tariff comes from the measured state.
     modelo.s["tau_vat"] = tarifa_referencia
     apertura = programa.inversion_programada[0] if inversion_2027 is None else inversion_2027

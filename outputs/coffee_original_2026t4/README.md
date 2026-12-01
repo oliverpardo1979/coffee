@@ -2,7 +2,28 @@
 
 El [registro de decisiones e insumos](registro_decisiones.md) conserva el historial de crecimiento y tasas, el estado de los 16 asuntos y sus fuentes. El [corte del 30 de noviembre](fuentes_20261130/observaciones.csv) reúne los datos para medir el cierre. El [panel histórico de balances y PIB](fuentes_20261130/panel_fiscal_pib.csv) cubre 87 trimestres, desde 2005-T1 hasta 2026-T3.
 
-La aplicación usa la ecuación fiscal publicada y añade un orden de instrumentos para Colombia. El archivo de cierre registra las observaciones y estimaciones hasta 2026-T4 y las decisiones para 2027-T1 en adelante. El algoritmo ya recibe las 28 condiciones iniciales. Para resolver la trayectoria queda por especificar el programa de política fiscal y completar su calibración. [Estado de los 18 valores incorporados](estados_heredados.md) [Datos de partida](estado_2026t4.json)
+La aplicación usa la ecuación fiscal publicada y añade un orden de instrumentos para Colombia. El archivo de cierre registra las observaciones y estimaciones hasta 2026-T4 y las decisiones para 2027-T1 en adelante. El algoritmo parte de los 28 estados heredados y resuelve una trayectoria con continuación estacionaria. [Estado de los 18 valores incorporados](estados_heredados.md) [Datos de partida](estado_2026t4.json)
+
+## Equilibrio de largo plazo
+
+El ejercicio conserva los 28 estados estimados de 2026-T4, el pago íntegro y las sendas externas sin choques nuevos. Durante 2027 la meta de balance primario aumenta en cinco puntos del PIB trimestral dadas las mismas brechas y el mismo déficit rezagado. Ese suplemento se retira en cuatro pasos durante 2028. El programa de inversión pasa de 2,316 % del PIB en 2027 a 2,60 % en 2028-T4. La tarifa heredada es 5,71 % de las ventas gravadas antes del IVA.
+
+El cambio respecto al ejercicio anterior concierne al destino del excedente. Primero se financia toda la inversión programada. Si la deuda bruta heredada del GNC es inferior a su referencia de 57,5 % de cuatro veces el PIB del trimestre, el piso para calcular la rebaja de IVA pasa de 5,1302 % a cero. El Gobierno puede cerrar por trimestre hasta una cuarta parte de la distancia al piso aplicable y la pérdida de recaudo se limita al excedente sobre la meta. Si falta ajuste, se mantiene la secuencia de recorte de inversión hasta cero y aumento contemporáneo del IVA. El recaudo se calcula sobre los precios y las cantidades de equilibrio.
+
+En el largo plazo, la inversión ejecutada equivale a 2,5519 % del PIB, el IVA efectivo se estabiliza en 5,0559 % y la deuda bruta en 50,5836 %. El superávit primario de 0,2461 % del PIB financia exactamente la deuda estacionaria en unidades de tendencia. Los intereses son 3,0204 % del PIB y el balance total es −2,7744 %. La referencia de deuda entra en la ecuación 48 junto con la brecha del PIB nominal. El PIB nominal en el punto fijo es 5,59 % mayor que su referencia. En el modelo el PIB y el IPC crecen en la senda de largo plazo a tasas anuales de 2,6 % y 3,0 %.
+
+El [algoritmo](../../replication/coffee_long_run_equilibrium.py) resuelve simultáneamente las 41 ecuaciones de cada trimestre y amplía el horizonte. Vuelve a ejecutar Newton con una aproximación perturbada cuando se acerca al estacionario. Entre 1.536 y 2.048 trimestres, la mayor diferencia en cualquier variable del tramo común es inferior a 2 × 10⁻¹¹ en las coordenadas escaladas. El sistema estacionario tiene rango numérico 39. Seleccionamos el IVA y el nivel relativo del IPC alcanzados por la trayectoria y resolvemos desde otro punto inicial las 41 ecuaciones estacionarias con esas dos condiciones. El sistema aumentado tiene rango 41. El mayor residuo al enlazar el último trimestre con el punto fijo y repetirlo indefinidamente es inferior a 3 × 10⁻¹³. La deuda resultante se mantiene a menos de un punto del PIB de su límite desde 2052-T2.
+
+Se verifican las restricciones presupuestarias, la balanza de pagos, los instrumentos y el IVA por fuentes y usos. Los compuestos de utilidad del hogar con y sin acceso financiero son positivos. Se comprueba la concavidad local de los beneficios respecto de precios y salarios y de la formación de capital privado, y la convexidad local de los costos de ajuste de trabajo e insumos. En el punto fijo, las posiciones financieras por unidad de tendencia son finitas y el factor trimestral de descuento del patrimonio es 0,998785. Estos resultados caracterizan un equilibrio numérico de previsión perfecta en la rama examinada. La caída de 11,61 % del PIB deflactado por el IPC en 2027-T1 frente a 2026-T4 requiere validación empírica.
+
+Desde la raíz del repositorio, estos comandos regeneran la solución y las gráficas con Python, NumPy, SciPy y Matplotlib.
+
+```sh
+python scripts/resolver_equilibrio_largo_plazo.py
+python scripts/graficar_equilibrio_largo_plazo.py
+```
+
+La [tabla trimestral](trayectoria_equilibrio_2027.csv) incluye el cierre, 2027–2036 y el largo plazo. Los campos vacíos del cierre corresponden a variables que no se estimaron con esa definición. La [solución completa](solucion_equilibrio_2027.npz) contiene los nombres, los niveles de las 41 variables en unidades del modelo para los 2.048 trimestres y su valor estacionario. Los horizontes largos sirven para comprobar la convergencia. El [informe numérico](equilibrio_largo_plazo_2027.json) registra los parámetros, las tolerancias, los residuos y las huellas SHA-256 de ambos archivos. [Gráficas](equilibrio_2027.png)
 
 ## Qué se conoce del cierre
 
@@ -24,7 +45,7 @@ La aplicación usa la ecuación fiscal publicada y añade un orden de instrument
 | IPC | 7,10 % entre diciembres | 1,29 % entre septiembre y diciembre | IPC del DANE y proyección del Banco |
 | Tasa de política | | 12,25 % efectiva anual | Supuesto de mantener la tasa de octubre hasta diciembre |
 
-El cierre central del CARF ya contempla un recorte adicional de gasto antes de terminar 2026. Esto forma parte de la proyección de partida. La política fiscal de 2027 queda por determinar en el modelo. [CARF, primera página](https://www.carf.gov.co/documents/d/guest/pronunciamiento-ley-de-rescate-economico#page=1)
+El cierre central del CARF ya contempla un recorte adicional de gasto antes de terminar 2026. Esto forma parte de la proyección de partida. La política fiscal supuesta para 2027 se documenta en el ejercicio de equilibrio. [CARF, primera página](https://www.carf.gov.co/documents/d/guest/pronunciamiento-ley-de-rescate-economico#page=1)
 
 El ejercicio convierte los porcentajes anuales del CARF a pesos con su propia proyección de PIB nominal. Para el PIB de T4 mantiene el deflactor de T3 en la serie ajustada y obtiene el valor de T4 en la serie original restando al PIB anual los tres trimestres publicados por el DANE. [PIB nominal del DANE](https://www.dane.gov.co/files/operaciones/PIB/anex-GastoCorriente-IIItrim2026.xlsx) · [Historia trimestral utilizada](../equilibrio_base2026/historia.csv)
 
@@ -57,7 +78,7 @@ Para la aplicación colombiana se acordó el 30 de noviembre que la ecuación 48
 1. **Se aplaza inversión hasta un piso de cero.** Con la tarifa de IVA heredada del trimestre anterior se recorta solo la inversión pública bruta necesaria para alcanzar la meta. Si la meta ya se cumple, se ejecuta toda la inversión programada. Si aplazarla permite cumplir la meta, incluso cuando eso deja la inversión en cero, se conserva la tarifa heredada.
 2. **Desde 2027-T1, el IVA efectivo puede subir sin tope en el mismo trimestre.** Si después de agotar la inversión queda un faltante y hay base gravable positiva, el aumento de la tarifa es el faltante dividido por la base del IVA. Ambos se miden como fracción del mismo PIB nominal trimestral. La tarifa resultante se aplica a las compras gravadas de ese trimestre.
 3. **El recaudo entra al balance del mismo trimestre.** Si la base gravable es cero, se registra el faltante que persiste después del recorte de inversión. La restricción presupuestaria y la regla del trimestre siguiente utilizan el déficit efectivo. Durante el ajuste, cada trimestre hereda la tarifa aplicada en el anterior.
-4. **Con la inversión programada cubierta, puede bajar el IVA.** Si el balance con la tarifa heredada supera la meta, la reducción cierra hasta el 25 % de la distancia a la referencia de 5,3144 %. La pérdida de recaudo sobre las ventas del trimestre se limita al excedente disponible.
+4. **Con la inversión programada cubierta, puede bajar el IVA.** Si el balance con la tarifa heredada supera la meta, la reducción cierra hasta el 25 % de la distancia al piso de rebaja aplicable. La calibración anterior tenía una referencia fija de 5,3144 %. La corrida convergente usa 5,1302 % cuando la deuda heredada iguala o supera su referencia, y cero cuando es inferior. La pérdida de recaudo sobre las ventas del trimestre se limita al excedente disponible.
 
 En el artículo, la base del IVA es la suma del valor antes del impuesto de los bienes domésticos y de los importados, según la ecuación 43. El 5,7 % del PIB de la tabla 2 mide el recaudo calibrado. En un equilibrio, precios y cantidades responden a la tarifa. Por eso la tarifa, la base gravable, el PIB y el valor de la inversión deben ser coherentes entre sí. [Ecuación 43](https://repositorio.banrep.gov.co/server/api/core/bitstreams/55a2ff84-61be-4a3e-ad3d-7421b7dff87c/content#page=18) · [Tabla 2](https://repositorio.banrep.gov.co/server/api/core/bitstreams/55a2ff84-61be-4a3e-ad3d-7421b7dff87c/content#page=21)
 
@@ -185,7 +206,9 @@ Como referencia empírica se utilizaron los **87 trimestres observados de 2005-T
 
 La elección de 0,20 toma como referencia las estimaciones de la muestra completa y de la que comienza en 2012. Ambas usan el saldo primario efectivamente ejecutado. La ejecución recoge también los movimientos del PIB, la deuda, el petróleo y otras variaciones de ingresos y pagos. Para estimar la reacción propia de la meta de política hace falta aislar esos efectos. Como pruebas de sensibilidad se propusieron **0,00** y **0,67**. Este último valor proviene del caso ilustrativo en que la corrección proporcional del margen de escape empieza en 2027-T1. Los cuatro aportes iguales al cambio del piso anual ya se acordaron por separado. [Reparto de 2027](ajuste_uniforme_2027.csv)
 
-## Qué falta para resolver la trayectoria
+<a id="qué-falta-para-resolver-la-trayectoria"></a>
+
+## Condiciones iniciales
 
 El algoritmo recibe 28 valores heredados. Los 28 tienen valor en `estado_inicial`. El campo `estado_inicial_parcial` conserva las diez entradas de la revisión anterior. La medición de las 18 incorporadas incluye datos observados, proyecciones y precios implícitos del modelo. [Valores, supuestos y sensibilidades](estados_heredados.md) El consumo y la inversión efectiva de 2027-T1 se determinan en el equilibrio junto con el PIB, los precios y las demás variables del trimestre. [Estado al 30 de noviembre](estado_2026t4.json) · [Entrada del modelo](../../replication/coffee_primary_balance.py)
 

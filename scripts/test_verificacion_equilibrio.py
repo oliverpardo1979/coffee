@@ -1,10 +1,11 @@
 """Regressions for the quarter linkage and the stopping criteria of the primary-balance solver."""
 import unittest
+from dataclasses import fields, replace
 
 import numpy as np
 
 from programa_fiscal_2027 import preparar
-from coffee_primary_balance import comprobar_extension
+from coffee_primary_balance import ProgramaFiscal, comprobar_extension
 from news_path import solve
 
 
@@ -36,6 +37,27 @@ class VerificacionEquilibrio(unittest.TestCase):
         self.assertLess(max(controles["identidades"].values()),1e-8)
         self.assertTrue(controles["formacion_localmente_concava"])
         self.assertGreater(controles["residuo_estacionario_terminal"],1e-6)
+
+    def test_rebaja_financiada_segun_deuda_heredada(self):
+        modelo, _, programa, _ = preparar(12, rebaja_iva_con_deuda_baja=True)
+        final = ProgramaFiscal(**{f.name: float(getattr(programa, f.name)[-1]) for f in fields(programa)})
+        d = modelo.ss.copy()
+        tarifa = d["tau_vat"]
+        for deuda_relativa, deficit_tendencial, espera_rebaja in (
+                (.99, .10, True), (1., .10, False), (1.01, .10, False), (.99, -.10, False)):
+            lag = d | {"Z": 1., "y": 1., "bgf": 0., "b": deuda_relativa * final.deuda_pib_referencia_previa}
+            p = replace(final, deficit_tendencial=deficit_tendencial)
+            v = modelo.derive(d, lag)
+            filas = {}
+            def recoger(nombre, valor, *args):
+                filas[nombre] = float(valor)
+            modelo.fiscal_conditions(recoger, lag, d, v, p)
+            # At the reference VAT the residual is positive only if the rule calls for a reduction.
+            if espera_rebaja:
+                self.assertAlmostEqual(filas["primary_rule_vat"], .25*tarifa)
+                self.assertAlmostEqual(filas["primary_rule_investment"], 0.)
+            else:
+                self.assertLessEqual(filas["primary_rule_vat"], 0.)
 
 
 if __name__=="__main__":

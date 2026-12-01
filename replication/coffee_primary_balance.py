@@ -70,7 +70,7 @@ class PrimaryBalanceModel(BatchCore):
     )
 
     def __init__(self, *, rho_PIB, rho_B, rho_oil, solution=None,
-                 velocidad_retorno_iva=VELOCIDAD_RETORNO_IVA_COLOMBIA):
+                 velocidad_retorno_iva=VELOCIDAD_RETORNO_IVA_COLOMBIA, rebaja_iva_con_deuda_baja=False):
         super().__init__(solution=solution)
         self.coeficientes = dict(rho_PIB=rho_PIB, rho_B=rho_B, rho_oil=rho_oil)
         if not np.all(np.isfinite(list(self.coeficientes.values()))):
@@ -78,6 +78,9 @@ class PrimaryBalanceModel(BatchCore):
         if not np.isfinite(velocidad_retorno_iva) or not 0 <= velocidad_retorno_iva <= 1:
             raise ValueError("La velocidad de retorno del IVA debe estar entre cero y uno.")
         self.velocidad_retorno_iva = velocidad_retorno_iva
+        if not isinstance(rebaja_iva_con_deuda_baja, (bool, np.bool_)):
+            raise ValueError("La opción de rebaja con deuda baja debe ser booleana")
+        self.rebaja_iva_con_deuda_baja = rebaja_iva_con_deuda_baja
         nuevos = dict(tau_vat=self.s["tau_vat"], deficit_primario=self.s["dp"]/self.s["GDP"],
                       ipc_relativo=1.)
         self.ss.update(nuevos)
@@ -104,8 +107,16 @@ class PrimaryBalanceModel(BatchCore):
         # Only entries actually read as lags are required; the others merely fill the array.
         return self.pack(self.ss | heredados)
 
+    @staticmethod
+    def deuda_sobre_pib(lag):
+        return (lag["b"] + lag["Z"]*lag["bgf"]) / lag["y"]
+
+    def piso_rebaja_iva(self, lag, programa):
+        deuda_baja = self.deuda_sobre_pib(lag).real < programa.deuda_pib_referencia_previa
+        return np.where(self.rebaja_iva_con_deuda_baja & deuda_baja, 0., self.s["tau_vat"])
+
     def meta(self, lag, d, programa):
-        deuda = (lag["b"] + lag["Z"]*lag["bgf"]) / lag["y"]
+        deuda = self.deuda_sobre_pib(lag)
         return deficit_objetivo_colombia(
             deficit_tendencial=programa.deficit_tendencial,
             deficit_previo=lag["deficit_primario"],
@@ -135,7 +146,7 @@ class PrimaryBalanceModel(BatchCore):
         divisor = np.where(base_positiva, base_iva, 1.)
         incremento = np.where(agota & base_positiva, (brecha-programada)/divisor, 0.)
         margen = np.where((brecha.real < 0) & base_positiva, -brecha/divisor, 0.)
-        distancia = heredada - self.s["tau_vat"]
+        distancia = heredada - self.piso_rebaja_iva(lag, program)
         gradual = self.velocidad_retorno_iva*np.where(distancia.real > 0, distancia, 0.)
         rebaja = np.where(gradual.real <= margen.real, gradual, margen)
         add("primary_rule_investment", inversion-inversion_regla, .03, "48_CO")
@@ -280,6 +291,7 @@ class PrimaryBalanceModel(BatchCore):
         iva_en_presupuesto = (v["rec"]-otros)/pib
 
         sin_iva = (v["pdF"]*s["cg"] + s["tl"]-otros)/pib + programa.inversion_programada
+        pisos_rebaja = self.piso_rebaja_iva(lag, programa)
         regla_inversion, regla_iva = [], []
         for t in range(horizonte):
             presupuesto = PresupuestoPrimarioTrimestral.para_colombia(
@@ -287,7 +299,7 @@ class PrimaryBalanceModel(BatchCore):
                 inversion_programada=programa.inversion_programada[t], base_iva=base_usos[t]/pib[t])
             instr = aplicar_ajuste_colombia(presupuesto, anio=2027+t//4, trimestre=1+t%4,
                                            tarifa_iva_heredada=max(0., lag["tau_vat"][t]),
-                                           tarifa_iva_referencia=s["tau_vat"],
+                                           tarifa_iva_referencia=pisos_rebaja[t],
                                            velocidad_retorno_iva=self.velocidad_retorno_iva)
             regla_inversion.append(instr["inversion_ejecutada_sobre_pib"])
             regla_iva.append(instr["tarifa_iva_vigente"])
@@ -316,7 +328,7 @@ class PrimaryBalanceModel(BatchCore):
             raise ValueError("La verificación de la trayectoria produjo valores no finitos")
         if max(*maximos.values(), *por_ecuacion.values()) > tolerancia:
             raise ValueError(f"La trayectoria incumple una ecuación o una identidad: {maximos}")
-        piso_tarifa = np.minimum(lag["tau_vat"], s["tau_vat"])
+        piso_tarifa = np.minimum(lag["tau_vat"], pisos_rebaja)
         if min(minimos.values()) <= 0 or min(inversion.min(), iva.min(), (iva-piso_tarifa).min()) < -tolerancia:
             raise ValueError("La trayectoria incumple el dominio de los agentes o el piso de los instrumentos")
         # On this branch the perspective of the investment technology is locally concave.
