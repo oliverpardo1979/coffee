@@ -12,7 +12,7 @@ TOL_COLA = 1e-6
 
 def evaluar_caso(modelo, estado, programa, horizontes):
     ensayos, comparaciones = [], []
-    sol_anterior = candidato = None
+    sol_anterior = series_anteriores = candidato = None
     for h in horizontes:
         pr = programa.hasta(h)
         guess = None
@@ -27,25 +27,35 @@ def evaluar_caso(modelo, estado, programa, horizontes):
                                 fraccion_continuacion_alcanzada=fallo.fraccion_completada,
                                 fraccion_continuacion_intentada=fallo.fraccion_intentada,
                                 residuo_maximo_ultimo_problema_intermedio=float(abs(fallo.residual).max())))
-            sol_anterior = candidato = None
+            sol_anterior = series_anteriores = candidato = None
             continue
+        cola_repetida = modelo.accounting(x[-1], x[-1], oil_factor=pr.dotacion_petrolera_relativa[-1])
         ensayos.append(dict(horizonte=h, converge=True,
                             residuo_maximo=max(control["residuos_por_ecuacion"].values()),
                             error_maximo_identidades=max(control["identidades"].values()),
                             curvatura_maxima_capital=control["curvatura_maxima_formacion_capital"],
-                            residuo_estacionario_terminal=control["residuo_estacionario_terminal"]))
+                            residuo_estacionario_terminal=control["residuo_estacionario_terminal"],
+                            presupuesto_si_se_repite_el_ultimo_trimestre_pct_pib=float(
+                                100*cola_repetida["government_budget"]/cola_repetida["Y"])))
         if sol_anterior is not None:
-            dif = float(np.max(np.abs(x[:VENTANA]-sol_anterior[:VENTANA])))
+            distancias = np.abs(x[:VENTANA]-sol_anterior[:VENTANA])
+            t_max, j_max = np.unravel_index(np.argmax(distancias), distancias.shape)
+            dif = float(distancias[t_max, j_max])
+            cambios_2027 = {k: float(100*np.max(np.abs(series[k][:4]/series_anteriores[k][:4]-1)))
+                            for k in ("pib", "consumo")}
             estable = dif <= TOL_VENTANA
             cola = control["residuo_estacionario_terminal"] <= TOL_COLA
             comparaciones.append(dict(horizontes=[len(sol_anterior),h], diferencia_maxima=dif,
+                                      variable_diferencia_maxima=modelo.names[j_max],
+                                      periodo_diferencia_maxima=f"{2027+t_max//4}-T{1+t_max%4}",
+                                      diferencia_relativa_maxima_en_2027_pct=cambios_2027,
                                       estable_en_ventana=estable, cola_estacionaria=cola))
             if estable and cola and control["formacion_localmente_concava"]:
                 candidato = [dict(periodo=f"{2027+t//4}-T{1+t%4}", **{k:float(v[t]) for k,v in series.items()})
                              for t in range(VENTANA)]
             else:
                 candidato = None
-        sol_anterior = x
+        sol_anterior, series_anteriores = x, series
     salida = dict(salario_firmas_heredado=estado["w"], salario_hogares_heredado=estado["v"],
                   ensayos=ensayos, comparaciones=comparaciones, ventana_verificada=candidato is not None)
     if candidato is not None:

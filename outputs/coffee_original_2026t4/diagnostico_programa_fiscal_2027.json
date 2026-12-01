@@ -45,7 +45,8 @@
         "residuo_maximo": 4.0245584642661925e-14,
         "error_maximo_identidades": 1.2338559806145487e-15,
         "curvatura_maxima_capital": -0.9173550309356375,
-        "residuo_estacionario_terminal": 0.007960316087527008
+        "residuo_estacionario_terminal": 0.007960316087527008,
+        "presupuesto_si_se_repite_el_ultimo_trimestre_pct_pib": -0.4201395258946714
       },
       {
         "horizonte": 256,
@@ -53,7 +54,8 @@
         "residuo_maximo": 3.8395212934953335e-14,
         "error_maximo_identidades": 1.4143395293303004e-15,
         "curvatura_maxima_capital": -0.9185986461983606,
-        "residuo_estacionario_terminal": 0.009135031103360225
+        "residuo_estacionario_terminal": 0.009135031103360225,
+        "presupuesto_si_se_repite_el_ultimo_trimestre_pct_pib": -0.5288130427425067
       },
       {
         "horizonte": 512,
@@ -72,7 +74,13 @@
         ],
         "diferencia_maxima": 0.004578572169673167,
         "estable_en_ventana": false,
-        "cola_estacionaria": false
+        "cola_estacionaria": false,
+        "variable_diferencia_maxima": "ig",
+        "periodo_diferencia_maxima": "2029-T1",
+        "diferencia_relativa_maxima_en_2027_pct": {
+          "pib": 0.06531681051338278,
+          "consumo": 0.0752583410379204
+        }
       }
     ],
     "ventana_verificada": false
