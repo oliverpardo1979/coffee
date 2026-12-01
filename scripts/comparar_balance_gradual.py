@@ -8,56 +8,13 @@ from tempfile import TemporaryDirectory
 
 import numpy as np
 
-from coffee_long_run_equilibrium import HORIZONTES, TOL_ECUACIONES, TOL_SENDA, resolver_largo_plazo
-from diagnosticar_cierre_fiscal import presupuesto_terminal
+from coffee_long_run_equilibrium import TOL_SENDA
 from programa_fiscal_2027 import CARPETA, guardar_json, leer_json
-from resolver_equilibrio_largo_plazo import insumos, observables, trimestre
+from resolver_equilibrio_largo_plazo import calendario, insumos, trimestre
 
 
 PASOS = (.0125, .025, .0375, .05)
 CASOS = ("anterior", "gradual_A", "gradual_B")
-
-
-def aproximacion(modelo, referencia, fechas):
-    """Starting iterates for two roots. No equation, exogenous input or initial state changes."""
-    guess = np.tile(referencia, (HORIZONTES[0], 1))
-    def desplazar(t, nombre, variacion_log):
-        j = modelo.index[nombre]
-        nivel = modelo.base[j] + modelo.scales[j]*guess[t, j]
-        guess[t, j] = (nivel*np.exp(variacion_log) - modelo.base[j])/modelo.scales[j]
-
-    for t in fechas:
-        for nombre, amplitud in (("mc", .5), ("yd", .08), ("v", .05), ("md", .10), ("Pi", .06), ("pid", .06)):
-            desplazar(t, nombre, amplitud)
-        if t > 0:
-            desplazar(t-1, "mc", -.65)
-    return guess
-
-
-def calendario(modelo, estado, programa, referencia, fechas=()):
-    guess = aproximacion(modelo, referencia, fechas) if fechas else None
-    x, fijo, _, control, extension, prueba = resolver_largo_plazo(
-        modelo, estado, programa, referencia, aproximacion_inicial=guess)
-    p = programa.hasta(len(x))
-    final = type(p)(**{f.name: getattr(p, f.name)[-1] for f in fields(p)})
-    previo = modelo.unpack(np.vstack((modelo.estado_inicial(estado), x[:-1])))
-    d, s = modelo.unpack(x), modelo.unpack(fijo)
-    series = observables(modelo, previo, d, modelo.derive(d, previo, oil_factor=p.dotacion_petrolera_relativa), p, estado)
-    largo = observables(modelo, s, s, modelo.derive(s, s, oil_factor=final.dotacion_petrolera_relativa), final, estado)
-    presupuesto = presupuesto_terminal(modelo, fijo[None, :], final)
-    if abs(presupuesto["excedente_para_amortizar_deuda_pp"]) > 100*TOL_ECUACIONES:
-        raise ValueError("El balance primario terminal no estabiliza las deudas")
-    # y is real GDP in CPI units per unit of trend. Restore trend and actual CPI to sum nominal flows.
-    pib_2027 = d["y"][:4] * modelo.s["G"]**np.arange(1, 5) * np.cumprod(d["Pi"][:4])
-    pesos = pib_2027 / pib_2027.sum()
-    informe = dict(balance_primario_anual_2027_pct_pib=float(pesos @ series["balance_primario_pct_pib"][:4]),
-                   ponderaciones_pib_nominal_2027=pesos.tolist(),
-                   trimestres_2027=[{k: float(v[t]) for k, v in series.items()} for t in range(4)],
-                   estacionario=largo, presupuesto_estacionario=presupuesto, comparacion_horizontes=extension,
-                   verificacion_del_fijo_y_del_enlace=prueba, residuos_por_ecuacion=control["residuos_por_ecuacion"],
-                   identidades=control["identidades"], minimos_de_dominio=control["minimos"])
-    return dict(datos=informe, niveles=np.column_stack([d[k] for k in modelo.names]),
-                fijo=np.array([s[k] for k in modelo.names]), series=series)
 
 
 def graficar(filas, destino):
@@ -87,7 +44,7 @@ def graficar(filas, destino):
 
 
 def ejecutar(destino):
-    modelo, estado, inmediato, referencia, _ = insumos()
+    modelo, estado, inmediato, referencia, _ = insumos(mejora_balance_2027=.05)
     _, estado_gradual, gradual, referencia_gradual, _ = insumos(mejora_balance_2027=PASOS)
     if estado != estado_gradual or not np.array_equal(referencia, referencia_gradual):
         raise ValueError("La comparación requiere el mismo cierre y la misma calibración")

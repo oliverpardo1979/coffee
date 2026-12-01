@@ -4,6 +4,24 @@ El [registro de decisiones e insumos](registro_decisiones.md) conserva el histor
 
 La aplicación usa la ecuación fiscal publicada y añade un orden de instrumentos para Colombia. El archivo de cierre registra las observaciones y estimaciones hasta 2026-T4 y las decisiones para 2027-T1 en adelante. El algoritmo parte de los 28 estados heredados y resuelve una trayectoria con continuación estacionaria. [Estado de los 18 valores incorporados](estados_heredados.md) [Datos de partida](estado_2026t4.json)
 
+## Regla fiscal base
+
+Desde la raíz del repositorio, `python scripts/resolver_equilibrio_largo_plazo.py` resuelve la regla base y guarda los resultados en `regla_base/`. El suplemento a la ecuación 48 es cero en todas las fechas. La referencia de balance de 2027 sigue en −2,70 % del PIB. Parte del balance anual de −3,90 % proyectado por el CARF para 2026 y del supuesto de trasladar 1,20 puntos de reducción del margen de escape a la referencia contable. El balance primario del cierre, estimado con ajuste estacional, es −4,6570 % del PIB de 2026-T4.
+
+| Medida | Equilibrio A | Equilibrio B |
+|---|---:|---:|
+| Balance mínimo de 2027-T1, % del PIB trimestral | −3,75 | −3,30 |
+| Mejora mínima frente a 2026-T4, puntos del PIB trimestral | 0,90 | 1,36 |
+| Balance realizado en 2027-T1, % del PIB trimestral | −1,41 | −1,22 |
+| Mejora realizada frente a 2026-T4, puntos del PIB trimestral | 3,25 | 3,43 |
+| Balance realizado en el año 2027, % del PIB anual | −0,75 | −0,67 |
+
+Las dos trayectorias usan los mismos 28 estados iniciales y las mismas reglas de política. En 2027-T1 el Gobierno financia toda la inversión prevista, 2,316 % del PIB trimestral, y reduce el IVA efectivo de 5,71 % a 5,5651 %. Los ingresos y el gasto primario equivalen a 16,45 % y 17,85 % del PIB en A, y a 16,46 % y 17,68 % en B. La diferencia da el balance realizado. El límite a la rebaja del IVA permite un balance superior al mínimo. El saldo inicial es un dato fiscal estimado y en T1 se calculan los flujos a los precios y cantidades de equilibrio.
+
+El algoritmo inicia Newton desde dos aproximaciones numéricas distintas y amplía el horizonte hasta 2.048 trimestres. Las expectativas de cada equilibrio coinciden con la trayectoria que se realiza. El máximo residuo de las ecuaciones trimestrales es inferior a 6 × 10⁻¹⁴ y el del enlace con el punto fijo es inferior a 3 × 10⁻¹³ en ambas ramas. Se comprueban presupuestos, IVA, factibilidad, optimalidad local y transversalidad. En el largo plazo, la deuda bruta se estabiliza en 44,25 % o 42,31 % de cuatro veces el PIB trimestral. Son las dos soluciones verificadas en esta búsqueda.
+
+El [CSV](regla_base/trayectorias.csv) contiene el cierre, los trimestres 2027–2036 y el punto fijo de cada rama. El [archivo de solución](regla_base/soluciones.npz) contiene los 2.048 trimestres de las 41 variables en niveles y su valor estacionario. La [verificación](regla_base/verificacion.json) permite reproducir la descomposición del ajuste inicial, las sumas anuales de los flujos nominales y la comparación de horizontes.
+
 ## Balance primario con ajuste gradual
 
 Ambos calendarios parten de los mismos 28 estados de 2026-T4, con pago íntegro, sin choques nuevos y con inversión programada de 2,316 % del PIB trimestral en 2027. El suplemento a la meta es la mejora en el balance que exige la ecuación 48 para un mismo balance heredado y las mismas brechas. Con persistencia de 0,20, para subir la meta en un punto hay que bajar el déficit de referencia en 1/0,80 puntos. En el calendario anterior el suplemento es 5 puntos desde T1. En el gradual es 1,25, 2,50, 3,75 y 5,00 puntos. En los dos calendarios pasa a 3,75, 2,50, 1,25 y cero durante 2028.
@@ -40,7 +58,7 @@ Se verifican las restricciones presupuestarias, la balanza de pagos, los instrum
 Desde la raíz del repositorio, estos comandos regeneran la solución y las gráficas con Python, NumPy, SciPy y Matplotlib.
 
 ```sh
-python scripts/resolver_equilibrio_largo_plazo.py
+python scripts/resolver_equilibrio_largo_plazo.py --ajuste-inmediato
 python scripts/graficar_equilibrio_largo_plazo.py
 ```
 

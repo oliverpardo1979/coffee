@@ -14,7 +14,9 @@ from resolver_equilibrio_largo_plazo import insumos
 
 class VerificacionEquilibrio(unittest.TestCase):
     def test_suplemento_de_la_meta_a_brechas_constantes(self):
-        m, estado, base, _, _ = insumos(mejora_balance_2027=0.)
+        m, estado, base, _, _ = insumos()
+        _, _, programa_sin_suplemento, _ = preparar(len(base.deficit_tendencial))
+        np.testing.assert_array_equal(base.deficit_tendencial, programa_sin_suplemento.deficit_tendencial)
         perfiles = ((.05, [5., 5., 5., 5.]), ((.0125, .025, .0375, .05), [1.25, 2.5, 3.75, 5.]))
         for perfil, esperado in perfiles:
             _, otro_estado, p, _, _ = insumos(mejora_balance_2027=perfil)
