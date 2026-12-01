@@ -1,0 +1,45 @@
+{
+  "corte": "2026-11-30",
+  "remuneracion": {
+    "fuente": "DANE, Cuentas nacionales trimestrales por sector institucional, 2026-T2. Último trimestre de remuneración disponible al corte.",
+    "serie": "D.1, empleos de S.1. Remuneración total de asalariados, incluidas las contribuciones sociales del empleador, en miles de millones de pesos.",
+    "archivo_con_serie": "series_estados_heredados.json",
+    "url": "https://www.dane.gov.co/files/operaciones/CNTSI/anex-CNTSI-Serie-IItrim2026.xlsx"
+  },
+  "horas": {
+    "fuente": "GEIH del DANE armonizada por ILOSTAT. Colombia, fuente BA:358, ambos sexos (SEX_T). Se congelan sólo los 93 pares de observaciones empleados.",
+    "asalariados": "EMP_TEMP_SEX_STE_NB, STE_AGGREGATE_EES, miles de personas",
+    "horas_semanales": "HOW_XEES_SEX_ECO_NB, ECO_SECTOR_TOTAL, horas efectivamente trabajadas por asalariado",
+    "marca_2022_01": "B en ambas series (ruptura). Se conserva en el extracto. Se calcula por separado la normalización con datos de 2022–2025.",
+    "metodologia_geih": "https://www.dane.gov.co/files/operaciones/GEIH/met-GEIH.pdf",
+    "url_asalariados": "https://rplumber.ilo.org/data/indicator/?id=EMP_TEMP_SEX_STE_NB_M&ref_area=COL",
+    "url_horas": "https://rplumber.ilo.org/data/indicator/?id=HOW_XEES_SEX_ECO_NB_M&ref_area=COL",
+    "sha256_csv_asalariados_al_descargar": "4ff0ed86013a0759201d9e186bca8d3e6b64953a34de782eead6ef8b8dab8419",
+    "sha256_csv_horas_al_descargar": "142f9aca4f8719cbabccced95e191d11e6518413dda6bb29f51259e85622b300"
+  },
+  "pronosticos": {
+    "fmi": {
+      "titulo": "FMI, World Economic Outlook, octubre de 2026, cuadro del anexo 1.1.3, Colombia, nota 1. IPC promedio de 2027 respecto al promedio de 2026.",
+      "url": "https://www.imf.org/-/media/files/publications/weo/2026/october/english/text.pdf#page=57"
+    },
+    "eof": {
+      "titulo": "Fedesarrollo y bvc, Encuesta de Opinión Financiera, noviembre de 2026, p. 3. Mediana a doce meses, noviembre de 2027 respecto a noviembre de 2026.",
+      "url": "https://repository.fedesarrollo.org.co/server/api/core/bitstreams/03492cf3-f211-4f20-b1f5-3851ac2963ba/content#page=3",
+      "sha256_pdf": "0b9474e69f695f240534da06c487a943a5656fc1e934d5e5a5f2d47b300bcadc"
+    },
+    "banco": {
+      "titulo": "Banco de la República, Informe de Política Monetaria de octubre de 2026. Anexo Quarterly, AY15:BB15, inflación anual del último mes del trimestre.",
+      "url": "https://repositorio.banrep.gov.co/bitstream/handle/20.500.12134/11459/main-macroeco-forecast-variables-oct2026.xlsx",
+      "informe": "https://www.banrep.gov.co/es/publicaciones-investigaciones/informe-politica-monetaria/octubre-2026",
+      "sha256_xlsx": "92d224db9378630e17945ea7728a97a7ab4dc7d7c5071ae6667210e691c06554"
+    }
+  },
+  "horizontes_2027": {
+    "marzo_banco": {"mes": 3, "valor_pct": 7.0},
+    "junio_banco": {"mes": 6, "valor_pct": 6.4},
+    "septiembre_banco": {"mes": 9, "valor_pct": 5.8},
+    "noviembre_eof": {"mes": 11, "valor_pct": 5.43},
+    "diciembre_banco": {"mes": 12, "valor_pct": 4.8},
+    "promedio_fmi": {"mes": null, "valor_pct": 5.7}
+  }
+}

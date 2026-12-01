@@ -14,6 +14,8 @@ La aplicación vigente resuelve la ecuación 48 de balance primario junto con la
 
 El 1 de diciembre de 2026 se conservó la prioridad de la inversión sobre el IVA en la aplicación colombiana. Un contrafactual con ambos instrumentos predeterminados durante diez años y con ajuste exclusivo del IVA desde 2037 conserva dos soluciones. El salario del empleador al cierre de 2026 figura como sensibilidad. Ambas trayectorias corresponden al mismo salario central y quedan documentadas a la espera de contrastar el costo laboral por hora y las expectativas de inflación. [Resultados y supuestos de la prueba](README.md#regla-fiscal-base) · [Cálculo reproducible](../../scripts/diagnosticar_multiplicidad.py)
 
+El 1 de diciembre de 2026 se reemplazó en la corrida de referencia la medición del salario de las firmas por la remuneración D.1 por hora asalariada. Se conservó la base 2017–2019, con sensibilidades para 2019 y para el período posterior al quiebre de la GEIH. El criterio de selección es la menor discrepancia con la mediana a doce meses de la Encuesta de Opinión Financiera de noviembre de 2026. La regla fiscal y sus instrumentos son comunes a las nueve trayectorias verificadas. La selección tiene alcance empírico, condicionado a esa medición y a ese horizonte. [Procedimiento y sensibilidades](README.md#costo-laboral-por-hora) · [Contraste de inflación](salario_por_hora/contraste.csv)
+
 ## Crecimiento, inflación y tasas
 
 | Fecha y alcance | Decisión o dato | Fundamento y vigencia |
