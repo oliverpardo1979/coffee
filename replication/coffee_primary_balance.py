@@ -19,6 +19,8 @@ class ProgramaFiscal:
     deuda_pib_referencia_previa: ArrayLike  # gross public debt / quarterly GDP at t-1
     factor_petroleo_previo: ArrayLike     # foreign real oil price / reference real COP oil price at t-1
     inflacion_referencia_bruta: ArrayLike  # reference CPI(t) / reference CPI(t-1)
+    dotacion_petrolera_relativa: ArrayLike = 1.  # external oil income at t / its trend
+    dotacion_petrolera_relativa_previa: ArrayLike = 1.  # same measure at t-1, including the opening quarter
 
     def por_trimestre(self, horizonte):
         valores = {}
@@ -34,6 +36,9 @@ class ProgramaFiscal:
             elif campo.name != "deficit_tendencial" and np.any(dato <= 0):
                 raise ValueError(f"{campo.name}: la referencia debe ser positiva")
             valores[campo.name] = dato
+        if not np.allclose(valores["dotacion_petrolera_relativa"][:-1],
+                           valores["dotacion_petrolera_relativa_previa"][1:], atol=1e-12, rtol=0.):
+            raise ValueError("La dotación petrolera rezagada debe coincidir con la dotación del trimestre anterior")
         return ProgramaFiscal(**valores)
 
     def hasta(self, fin):
@@ -128,7 +133,7 @@ class PrimaryBalanceModel(BatchCore):
         etapas = []
         try:
             senda, pasos = solve(self, terminal, guess, inicial, program=programa, tol=tolerancia)
-        except PathFailure:
+        except PathFailure as directo:
             # Move the numerical problem away from a known stationary solution in smaller steps.
             ref = ProgramaFiscal(
                 np.maximum(programa.inversion_programada, self.s["ig"]*self.steady_derived["pdF"]/self.s["GDP"]),
@@ -146,7 +151,11 @@ class PrimaryBalanceModel(BatchCore):
                     paso /= 2
                     if paso < 1/128:
                         mensaje = f"Sin convergencia al completar la continuación. Fracción alcanzada {avance:.4f}."
-                        raise PathFailure(mensaje, exc.x, exc.logs, exc.residual) from exc
+                        fallo = PathFailure(mensaje, exc.x, exc.logs, exc.residual)
+                        fallo.fraccion_completada = avance
+                        fallo.fraccion_intentada = siguiente
+                        fallo.error_directo_cierre_completo = directo.logs[-1]["max_scaled_residual"]
+                        raise fallo from exc
                     continue
                 avance = siguiente
                 etapas.append(avance)
@@ -199,7 +208,7 @@ class PrimaryBalanceModel(BatchCore):
             regla_inversion.append(instr["inversion_ejecutada_sobre_pib"])
             regla_iva.append(instr["tarifa_iva_vigente"])
 
-        cuentas = self.accounting(lags, senda)
+        cuentas = self.accounting(lags, senda, oil_factor=programa.dotacion_petrolera_relativa)
         errores = {
             "consumo_agregado": consumo-v["c"],
             "base_iva_ventas_y_usos_sobre_pib": (v["vat_base"]-base_usos)/pib,

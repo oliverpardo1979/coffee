@@ -1,0 +1,80 @@
+{
+  "trimestres_a_comparar": 12,
+  "tolerancia_entre_horizontes": 1e-05,
+  "tolerancia_residuo_estacionario_terminal": 1e-06,
+  "prueba_cuatro_pagos_petroleros": true,
+  "central": {
+    "salario_firmas_heredado": 1.6970471549435309,
+    "salario_hogares_heredado": 1.13348978932974,
+    "ensayos": [
+      {
+        "horizonte": 64,
+        "converge": false,
+        "residuo_maximo_cierre_completo_en_intento_directo": 0.18926314602324612,
+        "fraccion_continuacion_alcanzada": 0.560546875,
+        "fraccion_continuacion_intentada": 0.5704345703125,
+        "residuo_maximo_ultimo_problema_intermedio": 0.00114026166812764
+      },
+      {
+        "horizonte": 128,
+        "converge": false,
+        "residuo_maximo_cierre_completo_en_intento_directo": 0.16098675236777799,
+        "fraccion_continuacion_alcanzada": 0.5440673828125,
+        "fraccion_continuacion_intentada": 0.55889892578125,
+        "residuo_maximo_ultimo_problema_intermedio": 0.0033613435203864173
+      },
+      {
+        "horizonte": 256,
+        "converge": false,
+        "residuo_maximo_cierre_completo_en_intento_directo": 0.272933878500747,
+        "fraccion_continuacion_alcanzada": 0.5440673828125,
+        "fraccion_continuacion_intentada": 0.55889892578125,
+        "residuo_maximo_ultimo_problema_intermedio": 0.003764414340824196
+      }
+    ],
+    "comparaciones": [],
+    "ventana_verificada": false
+  },
+  "sensibilidad_margen_salarial": {
+    "salario_firmas_heredado": 1.416862236662175,
+    "salario_hogares_heredado": 1.13348978932974,
+    "ensayos": [
+      {
+        "horizonte": 128,
+        "converge": true,
+        "residuo_maximo": 4.0245584642661925e-14,
+        "error_maximo_identidades": 1.2338559806145487e-15,
+        "curvatura_maxima_capital": -0.9173550309356375,
+        "residuo_estacionario_terminal": 0.007960316087527008
+      },
+      {
+        "horizonte": 256,
+        "converge": true,
+        "residuo_maximo": 3.8395212934953335e-14,
+        "error_maximo_identidades": 1.4143395293303004e-15,
+        "curvatura_maxima_capital": -0.9185986461983606,
+        "residuo_estacionario_terminal": 0.009135031103360225
+      },
+      {
+        "horizonte": 512,
+        "converge": false,
+        "residuo_maximo_cierre_completo_en_intento_directo": 0.019000638211678522,
+        "fraccion_continuacion_alcanzada": 0.958984375,
+        "fraccion_continuacion_intentada": 0.9688720703125,
+        "residuo_maximo_ultimo_problema_intermedio": 0.0056553975748059315
+      }
+    ],
+    "comparaciones": [
+      {
+        "horizontes": [
+          128,
+          256
+        ],
+        "diferencia_maxima": 0.004578572169673167,
+        "estable_en_ventana": false,
+        "cola_estacionaria": false
+      }
+    ],
+    "ventana_verificada": false
+  }
+}

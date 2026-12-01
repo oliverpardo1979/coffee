@@ -28,7 +28,7 @@ class Model:
   self.steady_derived=self.derive(self.ss,self.ss)
  def unpack(self,x):return dict(zip(self.names,self.base+self.scales*np.asarray(x)))
  def pack(self,values):return np.array([(values[k]-self.ss[k])/self.scales[j] for j,k in enumerate(self.names)])
- def derive(self,d,lag):
+ def derive(self,d,lag,*,oil_factor=1.):
   p=self.p;s=self.s;f=p['f'];G=s['G'];sig=p['sigma'];tc=s['tau_c'];tk=s['tau_k'];tv=d.get('tau_vat',s['tau_vat']);ta=s['tau_a']
   no=((1-s['tau_N_o'])*d['v']/((1+tc)*s['zN']))**(1/p['eta_o'])
   nl=((1-s['tau_N_l'])*d['v']/((1+tc)*s['zN']))**(1/p['eta_l'])
@@ -57,7 +57,7 @@ class Model:
   vat_base=d['pd']*d['yd']+d['pf']*yf
   vat_revenue=tv*vat_base
   tax=tc*c+(1-f)*s['tau_N_o']*d['v']*no+f*s['tau_N_l']*d['v']*nl+tk*(ddb+d['rk']*klag-p['delta']*d['q']*klag)+ta*mcf*yf+vat_revenue+s['tau_D']*div
-  oil=d['Z']*s['oil'];recoil=p['omega_oil']*p['psi_oil']*d['oil4'];privateoil=(1-p['psi_oil'])*p['omega_oil']*d['oil4']
+  oil=d['Z']*s['oil']*oil_factor;recoil=p['omega_oil']*p['psi_oil']*d['oil4'];privateoil=(1-p['psi_oil'])*p['omega_oil']*d['oil4']
   rec=tax+recoil+s['to'];gp=pdF*(s['cg']+d['ig'])+s['tl']
   gb=(lag['R']-1)*lag['b']/(d['Pi']*G)+(lag['Rf']-1)*d['Z']*lag['bgf']/(s['Pistar']*G)
   dp=gp-rec;dt=dp+gb;x=(pdF/d['Z'])**(-p['theta_x'])*s['Ystar'];exports=pdF*x+oil;imports=mcf*yf+pm*d['md']
@@ -67,7 +67,7 @@ class Model:
   add('fiscal_total_deficit_rule',v['dt']/d['y']-self.s['fiscal_target'],.03,'48_specialization')
  def residual(self,xlag,x,xlead,innovation=0.,details=False,*,program=None):
   lag=self.unpack(xlag);d=self.unpack(x);lead=self.unpack(xlead);p=self.p;s=self.s;G=s['G'];f=p['f']
-  v=self.derive(d,lag);vn=self.derive(lead,d)
+  v=self.derive(d,lag,oil_factor=getattr(program,'dotacion_petrolera_relativa',1.));vn=self.derive(lead,d)
   M=s['beta']*vn['lam']/(v['lam']*lead['Pi']*G**p['sigma'])
   eq=[];labels=[];sources=[]
   def add(label,value,scale=1.,source='own_auxiliary'):
@@ -107,7 +107,8 @@ class Model:
   outputgrowth=np.log(d['y']/d['y4']) if self.growth_bridge=='year_on_year' else 4*np.log(d['y']/d['y1'])
   rule=4*p['phi_i']*np.log(lag['R'])+(1-p['phi_i'])*(4*np.log(s['R'])+p['phi_pi']*np.log(futurepi/s['Pi']**4)+p['phi_y']*outputgrowth)
   add('Taylor_annual',4*np.log(d['R'])-rule,.03,'36')
-  add('oil_nominal_lag1',d['oil1']-lag['Z']*s['oil']/(d['Pi']*G),self.ss['oil1'],'42_aux')
+  oil_previo=lag['Z']*s['oil']*getattr(program,'dotacion_petrolera_relativa_previa',1.)
+  add('oil_nominal_lag1',d['oil1']-oil_previo/(d['Pi']*G),self.ss['oil1'],'42_aux')
   for j in range(2,5):add('oil_nominal_lag'+str(j),d['oil'+str(j)]-lag['oil'+str(j-1)]/(d['Pi']*G),self.ss['oil'+str(j)],'42_aux')
   add('GDP_expenditure',d['y']-v['yexp'],1.,'own_GDP_closure')
   add('GDP_lag1',d['y1']-lag['y'])
@@ -136,8 +137,8 @@ class Model:
   D=((self.residual(zero,zero,zero,1j*step)).imag/step)[:,None] if method=='complex' else ((self.residual(zero,zero,zero,step)-self.residual(zero,zero,zero,-step))/(2*step))[:,None]
   C,B,A=mats
   return A,B,C,D
- def accounting(self,lagvec,vec):
-  lag=self.unpack(lagvec);d=self.unpack(vec);v=self.derive(d,lag);s=self.s;G=s['G'];p=self.p
+ def accounting(self,lagvec,vec,*,oil_factor=1.):
+  lag=self.unpack(lagvec);d=self.unpack(vec);v=self.derive(d,lag,oil_factor=oil_factor);s=self.s;G=s['G'];p=self.p
   gov=v['gp']+lag['R']*lag['b']/(d['Pi']*G)+lag['Rf']*d['Z']*lag['bgf']/(s['Pistar']*G)-v['rec']-d['b']-d['Z']*d['bgf']
   cc=v['tb']+s['rem']-v['remutil']+(lag['Rf']-1)*d['Z']*(lag['bf']-lag['bgf'])/(s['Pistar']*G)
   bop=d['Z']*(d['bf']-lag['bf']/(s['Pistar']*G))-d['Z']*(d['bgf']-lag['bgf']/(s['Pistar']*G))-cc

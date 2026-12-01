@@ -1,0 +1,151 @@
+{
+  "corte": "2026-11-30",
+  "primer_trimestre": "2027-T1",
+  "estados_heredados": 28,
+  "inversion_2027_sobre_pib": 0.02316042187907465,
+  "inversion_tendencial_sobre_pib": 0.028,
+  "deficit_primario_tendencial_sobre_pib": -0.0027970378806689176,
+  "deficit_primario_referencia_2027_sobre_pib": 0.027,
+  "deficit_primario_anual_2026_sobre_pib": 0.039,
+  "reduccion_margen_2027": 0.012,
+  "pib_referencia_en_unidades_del_modelo": 1.0619426890435988,
+  "brecha_pib_volumen_inicial": -0.00100520489996625,
+  "crecimiento_real_anual": 0.0259999999999998,
+  "inflacion_referencia_anual": 0.029999999999999583,
+  "deuda_bruta_referencia_sobre_pib_trimestral": 2.3,
+  "petroleo_2026t4": {
+    "barriles_diarios": 730081.8429891305,
+    "dias": 92,
+    "usd_por_barril": 82.2,
+    "cop_por_usd": 3498.46,
+    "valor_bruto_billones_cop": 19.315595649742196,
+    "valor_bruto_modelo": 0.03910374252008051,
+    "dotacion_en_divisa_sobre_tendencia": 0.6806420574342151,
+    "fraccion_del_valor_bruto_para_gobierno": 0.336
+  },
+  "coeficientes": {
+    "rho_D": 0.2,
+    "rho_PIB": 0.11900296211933109,
+    "rho_B": 0.0575,
+    "rho_oil": 0.0
+  },
+  "recaudo_contemporaneo_sobre_pib": 0.1218,
+  "otros_parametros": {
+    "tau_c": 0.0014234634327903314,
+    "tau_N_o": 0.052070377823182995,
+    "tau_N_l": 0,
+    "tau_k": 0.18708193923240882,
+    "tau_a": 0.04260631171225123,
+    "tau_D": 0.0010358146050475944,
+    "tl": 0,
+    "to": 0.028388359832272055,
+    "cg": 0.12533463528901828,
+    "Rstar": 1.0113639331399655,
+    "beta": 0.9994264936148445,
+    "Pistar": 1.0074170717777329
+  },
+  "tarifa_iva_heredada": 0.0571,
+  "interes_externo_heredado": 0.01540000000000008,
+  "programa": [
+    {
+      "trimestre": "2027-T1",
+      "inversion_programada": 0.02316042187907465,
+      "deficit_tendencial": 0.027,
+      "pib_referencia": 1.0619426890435988,
+      "deuda_pib_referencia_previa": 2.3,
+      "factor_petroleo_previo": 1.0,
+      "inflacion_referencia_bruta": 1.0074170717777329,
+      "dotacion_petrolera_relativa": 0.6806420574342151,
+      "dotacion_petrolera_relativa_previa": 0.6806420574342151
+    },
+    {
+      "trimestre": "2027-T2",
+      "inversion_programada": 0.02316042187907465,
+      "deficit_tendencial": 0.027,
+      "pib_referencia": 1.0619426890435988,
+      "deuda_pib_referencia_previa": 2.3,
+      "factor_petroleo_previo": 1.0,
+      "inflacion_referencia_bruta": 1.0074170717777329,
+      "dotacion_petrolera_relativa": 0.6806420574342151,
+      "dotacion_petrolera_relativa_previa": 0.6806420574342151
+    },
+    {
+      "trimestre": "2027-T3",
+      "inversion_programada": 0.02316042187907465,
+      "deficit_tendencial": 0.027,
+      "pib_referencia": 1.0619426890435988,
+      "deuda_pib_referencia_previa": 2.3,
+      "factor_petroleo_previo": 1.0,
+      "inflacion_referencia_bruta": 1.0074170717777329,
+      "dotacion_petrolera_relativa": 0.6806420574342151,
+      "dotacion_petrolera_relativa_previa": 0.6806420574342151
+    },
+    {
+      "trimestre": "2027-T4",
+      "inversion_programada": 0.02316042187907465,
+      "deficit_tendencial": 0.027,
+      "pib_referencia": 1.0619426890435988,
+      "deuda_pib_referencia_previa": 2.3,
+      "factor_petroleo_previo": 1.0,
+      "inflacion_referencia_bruta": 1.0074170717777329,
+      "dotacion_petrolera_relativa": 0.6806420574342151,
+      "dotacion_petrolera_relativa_previa": 0.6806420574342151
+    },
+    {
+      "trimestre": "2028-T1",
+      "inversion_programada": 0.024370316409305988,
+      "deficit_tendencial": 0.019550740529832772,
+      "pib_referencia": 1.0619426890435988,
+      "deuda_pib_referencia_previa": 2.3,
+      "factor_petroleo_previo": 1.0,
+      "inflacion_referencia_bruta": 1.0074170717777329,
+      "dotacion_petrolera_relativa": 0.7604815430756613,
+      "dotacion_petrolera_relativa_previa": 0.6806420574342151
+    },
+    {
+      "trimestre": "2028-T2",
+      "inversion_programada": 0.025580210939537325,
+      "deficit_tendencial": 0.01210148105966554,
+      "pib_referencia": 1.0619426890435988,
+      "deuda_pib_referencia_previa": 2.3,
+      "factor_petroleo_previo": 1.0,
+      "inflacion_referencia_bruta": 1.0074170717777329,
+      "dotacion_petrolera_relativa": 0.8403210287171076,
+      "dotacion_petrolera_relativa_previa": 0.7604815430756613
+    },
+    {
+      "trimestre": "2028-T3",
+      "inversion_programada": 0.026790105469768663,
+      "deficit_tendencial": 0.004652221589498313,
+      "pib_referencia": 1.0619426890435988,
+      "deuda_pib_referencia_previa": 2.3,
+      "factor_petroleo_previo": 1.0,
+      "inflacion_referencia_bruta": 1.0074170717777329,
+      "dotacion_petrolera_relativa": 0.9201605143585538,
+      "dotacion_petrolera_relativa_previa": 0.8403210287171076
+    },
+    {
+      "trimestre": "2028-T4",
+      "inversion_programada": 0.028,
+      "deficit_tendencial": -0.0027970378806689185,
+      "pib_referencia": 1.0619426890435988,
+      "deuda_pib_referencia_previa": 2.3,
+      "factor_petroleo_previo": 1.0,
+      "inflacion_referencia_bruta": 1.0074170717777329,
+      "dotacion_petrolera_relativa": 1.0,
+      "dotacion_petrolera_relativa_previa": 0.9201605143585538
+    },
+    {
+      "trimestre": "2029-T1",
+      "inversion_programada": 0.028,
+      "deficit_tendencial": -0.0027970378806689185,
+      "pib_referencia": 1.0619426890435988,
+      "deuda_pib_referencia_previa": 2.3,
+      "factor_petroleo_previo": 1.0,
+      "inflacion_referencia_bruta": 1.0074170717777329,
+      "dotacion_petrolera_relativa": 1.0,
+      "dotacion_petrolera_relativa_previa": 1.0
+    }
+  ],
+  "desde_2029": "Se repiten las referencias de 2029-T1. Inversión ejecutada, precios y balances son endógenos."
+}
