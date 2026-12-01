@@ -6,7 +6,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "replication"))
-from coffee_primary_balance import PrimaryBalanceModel, ProgramaFiscal
+from coffee_primary_balance import PrimaryBalanceModel, ProgramaFiscal, TOLERANCIA_ESTACIONARIA
 
 
 def ejecutar(insumos, calibracion=None, *, cierre=None):
@@ -20,7 +20,8 @@ def ejecutar(insumos, calibracion=None, *, cierre=None):
     modelo = PrimaryBalanceModel(**insumos["coeficientes"], solution=calibracion)
     series, verificacion = modelo.comparar_horizontes(
         estado, ProgramaFiscal(**insumos["programa"]),
-        insumos["horizonte_corto"], insumos["trimestres_a_informar"], insumos["tolerancia_horizonte"])
+        insumos["horizonte_corto"], insumos["trimestres_a_informar"], insumos["tolerancia_horizonte"],
+        insumos.get("tolerancia_residuo_estacionario_terminal", TOLERANCIA_ESTACIONARIA))
     filas = [
         {"periodo": f"{2027+t//4}-T{1+t%4}", **{k: float(v[t]) for k, v in series.items()}}
         for t in range(insumos["trimestres_a_informar"])
@@ -45,8 +46,8 @@ def main():
     else:
         print(texto)
     control = resultado["verificacion"]
-    if not control["estable_en_ventana"] or not control["horizonte_largo"]["formacion_localmente_concava"]:
-        parser.exit(2, "Trayectoria candidata. Revise la sensibilidad terminal y la optimalidad de la inversión.\n")
+    if not control["ventana_verificada"]:
+        parser.exit(2, "Trayectoria candidata. Revise las diferencias entre horizontes, la continuación estacionaria y la curvatura de la inversión.\n")
 
 
 if __name__ == "__main__":

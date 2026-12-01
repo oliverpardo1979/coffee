@@ -5,6 +5,7 @@ from dataclasses import fields
 import numpy as np
 
 from programa_fiscal_2027 import CARPETA, ProgramaFiscal, guardar_json, preparar
+from coffee_primary_balance import TOLERANCIA_ESTACIONARIA, comprobar_extension
 from diagnosticar_cierre_fiscal import intento_central
 from long_debt_path import PathFailure
 from regla_fiscal_48 import VELOCIDAD_RETORNO_IVA_COLOMBIA
@@ -12,7 +13,7 @@ from regla_fiscal_48 import VELOCIDAD_RETORNO_IVA_COLOMBIA
 
 VENTANA = 12
 TOL_VENTANA = 1e-5
-TOL_COLA = 1e-6
+TOL_COLA = TOLERANCIA_ESTACIONARIA
 
 
 def evaluar_caso(modelo, estado, programa, horizontes):
@@ -32,6 +33,8 @@ def evaluar_caso(modelo, estado, programa, horizontes):
                                 fraccion_continuacion_alcanzada=fallo.fraccion_completada,
                                 fraccion_continuacion_intentada=fallo.fraccion_intentada,
                                 residuo_maximo_ultimo_problema_intermedio=float(abs(fallo.residual).max())))
+            if modelo.velocidad_retorno_iva > 0:
+                ensayos[-1]["enlace_entre_trimestres"] = fallo.enlace_entre_trimestres
             sol_anterior = series_anteriores = candidato = None
             continue
         cola_repetida = modelo.accounting(x[-1], x[-1], oil_factor=pr.dotacion_petrolera_relativa[-1])
@@ -56,14 +59,14 @@ def evaluar_caso(modelo, estado, programa, horizontes):
             dif = float(distancias[t_max, j_max])
             cambios_2027 = {k: float(100*np.max(np.abs(series[k][:4]/series_anteriores[k][:4]-1)))
                             for k in ("pib", "consumo")}
-            estable = dif <= TOL_VENTANA
-            cola = control["residuo_estacionario_terminal"] <= TOL_COLA
+            extension = comprobar_extension(dif, TOL_VENTANA, control, TOL_COLA)
             comparaciones.append(dict(horizontes=[len(sol_anterior),h], diferencia_maxima=dif,
                                       variable_diferencia_maxima=modelo.names[j_max],
                                       periodo_diferencia_maxima=f"{2027+t_max//4}-T{1+t_max%4}",
                                       diferencia_relativa_maxima_en_2027_pct=cambios_2027,
-                                      estable_en_ventana=estable, cola_estacionaria=cola))
-            if estable and cola and control["formacion_localmente_concava"]:
+                                      estable_en_ventana=extension["estable_en_ventana"],
+                                      cola_estacionaria=extension["cola_estacionaria"]))
+            if extension["ventana_verificada"]:
                 candidato = [dict(periodo=f"{2027+t//4}-T{1+t%4}", **{k:float(v[t]) for k,v in series.items()})
                              for t in range(VENTANA)]
             else:

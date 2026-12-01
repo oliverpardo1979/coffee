@@ -1,0 +1,254 @@
+{
+  "estados_iniciales": {
+    "y": 1.023763364558041,
+    "pd": 1.0618133284699354,
+    "pf": 0.41761597281412366,
+    "k": 11.396280563137974,
+    "kg": 0.4871191709710813,
+    "I": 0.20675078173179742,
+    "deficit_primario": 0.04657032208241584,
+    "tau_vat": 0.0571,
+    "R": 1.0293109369966174,
+    "Rf": 1.0154,
+    "y1": 1.0305822399720546,
+    "y2": 1.0455613977241047,
+    "y3": 1.0376641467878087,
+    "ipc_relativo": 1.0362504224861269,
+    "pid": 1.0148452342482093,
+    "pif": 0.9907457687534497,
+    "Z": 0.9411487711300012,
+    "b": 1.9291268911018897,
+    "bgf": 0.6074238199413835,
+    "bf": -0.06527521284382737,
+    "u": -0.0010384799636895584,
+    "md": 0.07715682256437166,
+    "v": 1.13348978932974,
+    "w": 1.6970471549435309,
+    "piw": 1.0095733503464663,
+    "oil3": 0.03405617669740279,
+    "oil2": 0.043311980787294466,
+    "oil1": 0.03569170634635414
+  },
+  "indice_precios_heredados": 1.0,
+  "comprobacion_jacobiano": {
+    "ecuaciones": [
+      "Euler_domestic",
+      "Euler_foreign",
+      "Ricardian_budget",
+      "CPI",
+      "inflation_domestic",
+      "inflation_imported",
+      "inflation_wage",
+      "Phillips_wage",
+      "Phillips_domestic",
+      "Phillips_imported",
+      "production",
+      "capital_rent",
+      "labor_input_FOC",
+      "materials_FOC",
+      "private_capital",
+      "capital_Euler",
+      "investment_FOC",
+      "public_capital",
+      "domestic_goods",
+      "primary_rule_investment",
+      "primary_rule_vat",
+      "realized_primary_deficit",
+      "relative_CPI_level",
+      "domestic_debt_flow",
+      "foreign_public_debt_flow",
+      "foreign_financing_cost",
+      "sovereign_premium",
+      "Taylor_annual",
+      "oil_nominal_lag1",
+      "oil_nominal_lag2",
+      "oil_nominal_lag3",
+      "oil_nominal_lag4",
+      "GDP_expenditure",
+      "GDP_lag1",
+      "GDP_lag2",
+      "GDP_lag3",
+      "GDP_lag4",
+      "expected_inflation1",
+      "expected_inflation2",
+      "expected_inflation3",
+      "risk_shock_AR1"
+    ],
+    "coordenadas_rezagadas": [
+      "I",
+      "R",
+      "Rf",
+      "Z",
+      "b",
+      "bf",
+      "bgf",
+      "deficit_primario",
+      "ipc_relativo",
+      "k",
+      "kg",
+      "md",
+      "oil1",
+      "oil2",
+      "oil3",
+      "pd",
+      "pf",
+      "pid",
+      "pif",
+      "piw",
+      "tau_vat",
+      "u",
+      "v",
+      "w",
+      "y",
+      "y1",
+      "y2",
+      "y3"
+    ],
+    "paso_diferencia_central": 1e-06,
+    "error_relativo_maximo_por_columna": {
+      "inversion_parcial": 7.706976772685466e-10,
+      "enlace_parcial": 7.706976772685466e-10,
+      "iva_al_alza": 7.430050855363877e-10,
+      "rebaja_limitada_por_excedente": 7.430050855363877e-10,
+      "rebaja_plena": 7.430050855363877e-10
+    }
+  },
+  "derivada_beneficio_por_variedad": {
+    "Phillips_wage": 9.769962616701378e-13,
+    "Phillips_domestic": 3.1182695314768694e-13,
+    "Phillips_imported": 2.513267371995198e-14
+  },
+  "un_trimestre_condicional": {
+    "adelanto_igual_a_T1": {
+      "residuo_maximo_41_ecuaciones": 3.689271110829395e-13,
+      "presupuesto_publico_sobre_pib": 2.657808747149402e-15,
+      "balanza_pagos_sobre_pib": 2.359158695109343e-15,
+      "iva_presupuesto_y_compras_sobre_pib": 4.579669976578771e-16,
+      "formacion_localmente_concava": true,
+      "curvatura_maxima_formacion_capital": -1.5828191714456845,
+      "residuo_si_se_repite_ultimo_trimestre": 1.0866003235647368,
+      "balance_primario_pct_pib": [
+        -1.056401768617108
+      ],
+      "meta_balance_primario_pct_pib": [
+        -2.9410460872848687
+      ]
+    },
+    "adelanto_de_referencia": {
+      "residuo_maximo_41_ecuaciones": 1.1102230246251565e-14,
+      "presupuesto_publico_sobre_pib": 3.5501459716339797e-16,
+      "balanza_pagos_sobre_pib": 3.993914218088227e-16,
+      "iva_presupuesto_y_compras_sobre_pib": 2.7755575615628914e-17,
+      "formacion_localmente_concava": true,
+      "curvatura_maxima_formacion_capital": -1.1449424094219935,
+      "residuo_si_se_repite_ultimo_trimestre": 0.5551660067755946,
+      "balance_primario_pct_pib": [
+        -1.2811654642064259
+      ],
+      "meta_balance_primario_pct_pib": [
+        -3.5615277457571004
+      ]
+    }
+  },
+  "dos_trimestres": {
+    "newton_desde_estacionario": {
+      "converge": false,
+      "residuo_maximo": 0.3759811127000512,
+      "diferencia_identidad_deficit_T1_pp": 0.4436670003462111,
+      "residuo_presupuesto_publico_T1_pp": 0.38774709504017424
+    },
+    "valor_final_del_enlace": 1.0,
+    "etapas_enlace": [
+      0.0,
+      0.29,
+      0.59,
+      0.8899999999999999,
+      1.0
+    ],
+    "controles": {
+      "residuo_maximo_41_ecuaciones": 2.683038976177462e-14,
+      "presupuesto_publico_sobre_pib": 5.374789612581273e-16,
+      "balanza_pagos_sobre_pib": 1.0450979802241365e-16,
+      "iva_presupuesto_y_compras_sobre_pib": 2.7755575615628914e-17,
+      "formacion_localmente_concava": true,
+      "curvatura_maxima_formacion_capital": -2.1723917608687704,
+      "residuo_si_se_repite_ultimo_trimestre": 2.3796723636354997,
+      "balance_primario_pct_pib": [
+        3.295216224504823,
+        0.1354212950060387
+      ],
+      "meta_balance_primario_pct_pib": [
+        -5.612819399647954,
+        -1.6951370112313264
+      ]
+    }
+  },
+  "cuatro_trimestres": {
+    "enlaces": [
+      {
+        "horizonte": 2,
+        "pesos": [
+          0.0,
+          0.29,
+          0.59,
+          0.8899999999999999,
+          1.0
+        ]
+      },
+      {
+        "horizonte": 4,
+        "pesos": [
+          1.0
+        ]
+      }
+    ],
+    "controles": {
+      "residuo_maximo_41_ecuaciones": 2.1741867565575983e-14,
+      "presupuesto_publico_sobre_pib": 9.041631445072569e-16,
+      "balanza_pagos_sobre_pib": 1.0745767059231753e-15,
+      "iva_presupuesto_y_compras_sobre_pib": 2.7755575615628914e-17,
+      "formacion_localmente_concava": false,
+      "curvatura_maxima_formacion_capital": 1.2452883555337662,
+      "residuo_si_se_repite_ultimo_trimestre": 3.8101371403741853,
+      "balance_primario_pct_pib": [
+        -0.15569586730824336,
+        -0.3050217576996953,
+        2.6981667381555456,
+        -2.934759388389911
+      ],
+      "meta_balance_primario_pct_pib": [
+        -2.82958373072794,
+        -0.5091078452808702,
+        2.6981667381555443,
+        -2.9347593883899155
+      ]
+    }
+  },
+  "intento_central_128": {
+    "converge": false,
+    "residuo_maximo": 0.25270786320033833,
+    "diferencia_identidad_deficit_T1_pp": 0.3515706199705409,
+    "residuo_presupuesto_publico_T1_pp": 0.7741135901260094
+  },
+  "identidad_deficit_eliminada": {
+    "horizonte": 128,
+    "converge": false,
+    "iteraciones": 50,
+    "error_maximo_identidad_deficit_pp": 1.734723475976807e-16,
+    "mayor_residuo_escalado": 0.24880173505181657,
+    "ecuacion": "Phillips_domestic",
+    "periodo": "2027-T1"
+  },
+  "verificacion_sensibilidad_salarial": {
+    "horizontes": [
+      512,
+      1024
+    ],
+    "formacion_localmente_concava": true,
+    "residuo_estacionario_terminal": 0.0014585859135454182,
+    "estable_en_ventana": true,
+    "cola_estacionaria": false,
+    "ventana_verificada": false
+  },
+  "factor_de_descuento_de_patrimonio_acotado": 0.9987853736848459
+}

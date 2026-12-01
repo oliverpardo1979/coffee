@@ -9,13 +9,13 @@ from lxml import html
 
 
 ROOT = Path(__file__).resolve().parents[1]
-SIMBOLOS = dict(zip("ΓΛΠΦαβδζθπρτφℓ−×ᵢ", (
+SIMBOLOS = dict(zip("ΓΛΠΦαβδζθπρστφℓ−×ᵢ", (
     r"\Gamma", r"\Lambda", r"\Pi", r"\Phi", r"\alpha", r"\beta", r"\delta", r"\zeta", r"\theta",
-    r"\pi", r"\rho", r"\tau", r"\phi", r"\ell", "-", r"\times", "_{i}",
+    r"\pi", r"\rho", r"\sigma", r"\tau", r"\phi", r"\ell", "-", r"\times", "_{i}",
 )))
 ESCAPES = {"\\": r"\textbackslash{}", "&": r"\&", "%": r"\%", "$": r"\$", "#": r"\#", "_": r"\_",
            "{": r"\{", "}": r"\}", "~": r"\textasciitilde{}", "^": r"\textasciicircum{}"}
-SIGNO = re.compile(r"[A-Za-zΓΛΠΦαβδζθπρτφℓ][\u0303\u0304]|[ΓΛΠΦαβδζθπρτφℓ−×ᵢ]")
+SIGNO = re.compile(r"[A-Za-zΓΛΠΦαβδζθπρστφℓ][\u0303\u0304]|[ΓΛΠΦαβδζθπρστφℓ−×ᵢ]")
 
 
 def matematica(cadena):
@@ -134,7 +134,7 @@ def exportar(origen):
 \usepackage{iftex}
 \ifPDFTeX\usepackage[utf8]{inputenc}\usepackage[T1]{fontenc}\fi
 \usepackage[spanish,es-nodecimaldot]{babel}
-\usepackage[margin=2.7cm]{geometry}
+\usepackage[margin=2.54cm]{geometry}
 \usepackage{amsmath,amssymb,booktabs,tabularx}
 \usepackage[hidelinks,unicode]{hyperref}
 \setlength{\emergencystretch}{2em}

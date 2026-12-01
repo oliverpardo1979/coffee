@@ -11,6 +11,19 @@ from regla_fiscal_48 import (VELOCIDAD_RETORNO_IVA_COLOMBIA, PresupuestoPrimario
                             aplicar_ajuste_colombia, deficit_objetivo_colombia)
 
 
+TOLERANCIA_ESTACIONARIA = 1e-6
+
+
+def comprobar_extension(diferencia, tolerancia_ventana, controles, tolerancia_cola=TOLERANCIA_ESTACIONARIA):
+    """Checks for an extension that repeats its final detrended allocation and fiscal program."""
+    if not np.isfinite(tolerancia_cola) or tolerancia_cola <= 0:
+        raise ValueError("La tolerancia para la continuación estacionaria debe ser positiva y finita")
+    estable = diferencia <= tolerancia_ventana
+    cola = controles["residuo_estacionario_terminal"] <= tolerancia_cola
+    return dict(estable_en_ventana=bool(estable), cola_estacionaria=bool(cola),
+                ventana_verificada=bool(estable and cola and controles["formacion_localmente_concava"]))
+
+
 @dataclass(frozen=True)
 class ProgramaFiscal:
     """Scalars apply to every quarter. Arrays have one value per quarter."""
@@ -130,6 +143,51 @@ class PrimaryBalanceModel(BatchCore):
         add("realized_primary_deficit", d["deficit_primario"]-deficit, .03, "46")
         add("relative_CPI_level", d["ipc_relativo"]-lag["ipc_relativo"]*d["Pi"]/program.inflacion_referencia_bruta)
 
+    def resolver_por_enlace(self, estado_inicial, programa, horizonte, *, tolerancia=1e-10):
+        """Extend a short solution with fixed initial states; weights of one recover the exact dated equations."""
+        if not isinstance(horizonte,int) or horizonte < 1:
+            raise ValueError("Se requiere un horizonte entero positivo")
+        programa = programa.por_trimestre(horizonte)
+        inicial, terminal = self.estado_inicial(estado_inicial), np.eye(self.n)
+        senda, pasos = solve(self,terminal,np.zeros((1,self.n)),inicial,program=programa.hasta(1),tol=tolerancia)
+        enlaces = []
+        while len(senda) < horizonte:
+            anterior = len(senda)
+            h = min(2*anterior,horizonte)
+            tramo = programa.hasta(h)
+            tentativa = np.vstack((senda,np.repeat(senda[-1:],h-anterior,axis=0)))
+            try:
+                senda_directa,pasos = solve(self,terminal,tentativa,inicial,program=tramo,tol=tolerancia)
+            except PathFailure:
+                pass
+            else:
+                senda = senda_directa
+                enlaces.append(dict(horizonte=h,pesos=[1.]))
+                continue
+            completado, proximo, paso = None, 0., .2
+            etapas = []
+            while True:
+                try:
+                    nueva, pasos = solve(self,terminal,tentativa,inicial,program=tramo,
+                                         link=(anterior-1,proximo),tol=tolerancia)
+                except PathFailure as exc:
+                    paso /= 2
+                    if completado is None or paso<1/1024:
+                        exc.horizonte_resuelto = anterior
+                        exc.horizonte_intentado = h
+                        exc.peso_enlace_alcanzado = completado
+                        raise
+                else:
+                    tentativa, completado = nueva, proximo
+                    etapas.append(completado)
+                    if completado == 1.:
+                        break
+                    paso = min(.3,1.45*paso)
+                proximo = min(1.,completado+paso)
+            senda = tentativa
+            enlaces.append(dict(horizonte=h,pesos=etapas))
+        return senda, pasos, enlaces
+
     def resolver(self, estado_inicial, programa, horizonte, *, aproximacion=None, tolerancia=1e-10):
         if not isinstance(horizonte, int) or horizonte < 2:
             raise ValueError("El horizonte debe ser de al menos dos trimestres")
@@ -140,7 +198,7 @@ class PrimaryBalanceModel(BatchCore):
             raise ValueError("La aproximación debe contener un vector finito por trimestre")
         # Flat continuation in detrended variables lets the final VAT and price level be endogenous.
         terminal = np.eye(self.n)
-        etapas = []
+        etapas, enlaces = [], []
         try:
             senda, pasos = solve(self, terminal, guess, inicial, program=programa, tol=tolerancia)
         except PathFailure as directo:
@@ -160,8 +218,18 @@ class PrimaryBalanceModel(BatchCore):
                 except PathFailure as exc:
                     paso /= 2
                     if paso < 1/128:
+                        try:
+                            senda, pasos, enlaces = self.resolver_por_enlace(
+                                estado_inicial,programa,horizonte,tolerancia=tolerancia)
+                        except PathFailure as enlace:
+                            cierre_enlace = dict(horizonte_resuelto=getattr(enlace,"horizonte_resuelto",0),
+                                                 horizonte_intentado=getattr(enlace,"horizonte_intentado",1),
+                                                 peso_alcanzado=getattr(enlace,"peso_enlace_alcanzado",None))
+                        else:
+                            break
                         mensaje = f"Sin convergencia al completar la continuación. Fracción alcanzada {avance:.4f}."
                         fallo = PathFailure(mensaje, exc.x, exc.logs, exc.residual)
+                        fallo.enlace_entre_trimestres = cierre_enlace
                         fallo.fraccion_completada = avance
                         fallo.fraccion_intentada = siguiente
                         fallo.error_directo_cierre_completo = directo.logs[-1]["max_scaled_residual"]
@@ -173,14 +241,18 @@ class PrimaryBalanceModel(BatchCore):
         series, controles = self.verificar(estado_inicial, programa, senda)
         controles["iteraciones_newton"] = len(pasos)-1
         controles["etapas_continuacion"] = etapas
+        controles["enlaces_entre_trimestres"] = enlaces
         return senda, series, controles
 
-    def verificar(self, estado_inicial, programa, senda, *, tolerancia=1e-8):
+    def verificar(self, estado_inicial, programa, senda, *, tolerancia=1e-8, adelanto_terminal=None):
         """Audit both sides of the VAT account and the actual instruments in every quarter."""
         horizonte = len(senda)
         programa = programa.por_trimestre(horizonte)
         lags = np.vstack([self.estado_inicial(estado_inicial), senda[:-1]])
-        leads = np.vstack([senda[1:], senda[-1]])
+        ultimo_adelanto = senda[-1] if adelanto_terminal is None else np.asarray(adelanto_terminal)
+        if ultimo_adelanto.shape != (self.n,) or not np.all(np.isfinite(ultimo_adelanto)):
+            raise ValueError("El adelanto terminal debe tener una coordenada finita por variable")
+        leads = np.vstack([senda[1:], ultimo_adelanto])
         residuo, nombres, _, v = self.residual(lags, senda, leads, details=True, program=programa)
         lag, d = self.unpack(lags), self.unpack(senda)
         s, p = self.s, self.p
@@ -238,7 +310,7 @@ class PrimaryBalanceModel(BatchCore):
             "consumo_con_acceso": d["co"], "consumo_sin_acceso": v["cl"],
             "compuesto_utilidad_con_acceso": v["H"], "compuesto_utilidad_sin_acceso": v["Hl"],
             "base_iva": base_usos, "pib": pib, "Q": d["q"],
-            "inversion_privada": d["I"], "capital_publico": d["kg"],
+            "inversion_privada": d["I"], "capital_publico": d["kg"], "producto_importado": v["yf"],
         }.items()}
         if not np.all(np.isfinite(list(maximos.values())+list(por_ecuacion.values())+list(minimos.values()))):
             raise ValueError("La verificación de la trayectoria produjo valores no finitos")
@@ -254,7 +326,7 @@ class PrimaryBalanceModel(BatchCore):
         controles = dict(residuos_por_ecuacion=por_ecuacion, identidades=maximos, minimos=minimos,
                          curvatura_maxima_formacion_capital=curvatura,
                          formacion_localmente_concava=curvatura <= 0,
-                         cambio_terminal_coordenadas=float(np.max(np.abs(senda[-1]-senda[-2]))),
+                         cambio_terminal_coordenadas=float(np.max(np.abs(senda[-1]-senda[-2]))) if horizonte>1 else None,
                          residuo_estacionario_terminal=float(np.max(np.abs(residuo_cola))))
         series = dict(consumo=consumo, pib=pib, inversion_publica_sobre_pib=inversion,
                       inversion_programada_sobre_pib=programa.inversion_programada, tarifa_iva=iva,
@@ -264,7 +336,8 @@ class PrimaryBalanceModel(BatchCore):
                       balance_total_sobre_pib=-v["dt"]/pib)
         return series, controles
 
-    def comparar_horizontes(self, estado, programa, horizonte, trimestres, tolerancia_horizonte):
+    def comparar_horizontes(self, estado, programa, horizonte, trimestres, tolerancia_horizonte,
+                            tolerancia_cola=TOLERANCIA_ESTACIONARIA):
         """Use the same exogenous history in the reported window and extend the continuation."""
         if not 1 <= trimestres < horizonte or not np.isfinite(tolerancia_horizonte) or tolerancia_horizonte <= 0:
             raise ValueError("Revise la ventana de comparación y la tolerancia entre horizontes")
@@ -276,5 +349,6 @@ class PrimaryBalanceModel(BatchCore):
         return {key: valor[:trimestres] for key, valor in series.items()}, dict(
             horizontes=[horizonte, 2*horizonte], trimestres_comparados=trimestres,
             diferencia_maxima_coordenadas=diferencia, tolerancia_horizonte=tolerancia_horizonte,
-            estable_en_ventana=diferencia <= tolerancia_horizonte,
+            tolerancia_residuo_estacionario_terminal=tolerancia_cola,
+            **comprobar_extension(diferencia, tolerancia_horizonte, control_largo, tolerancia_cola),
             horizonte_corto=control_corto, horizonte_largo=control_largo)
