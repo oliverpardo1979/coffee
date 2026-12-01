@@ -5,7 +5,7 @@
 | Stock al terminar 2026-T4 | Billones de pesos de 2015 | % del PIB real anual de 2026 |
 |---|---:|---:|
 | Capital privado productivo, ecuación 26 | 2.075,81 | 199,31 |
-| Capital público productivo, eficiencia de 50 % sobre el inventario inicial y la inversión posterior | 149,32 | 14,34 |
+| Capital público productivo, eficiencia acordada de 50 % sobre el inventario inicial y la inversión posterior | 149,32 | 14,34 |
 | Capital público productivo si se reconoce íntegro el inventario inicial | 224,14 | 21,52 |
 | Inventario neto privado antes de costos de ajuste, con depreciación de COFFEE | 2.079,68 | 199,68 |
 | Inventario neto del gobierno general antes de eficiencia, con depreciación de COFFEE | 298,64 | 28,67 |
@@ -34,7 +34,7 @@ $$K_t=(1-\delta)K_{t-1}+I_t\left[1-\frac{\zeta_I}{2}\left(\frac{I_t}{G I_{t-1}}-
 
 Usamos la calibración del artículo, $\delta=0{,}011$, $\delta_g=0{,}025$, $\zeta_I=1{,}05$ y $\phi=0{,}5$. Las depreciaciones equivalen a 4,33 % y 9,63 % anuales. La tendencia acordada, $G=1{,}026^{1/4}$, entra en el costo de cambiar el ritmo de inversión. Se utiliza la inversión privada de 2018-T4 como primer rezago. La depreciación actúa sobre el capital existente y la inversión del trimestre entra al cierre. [COFFEE, ecuación 26](https://repositorio.banrep.gov.co/server/api/core/bitstreams/55a2ff84-61be-4a3e-ad3d-7421b7dff87c/content#page=14) · [Ecuación 38](https://repositorio.banrep.gov.co/server/api/core/bitstreams/55a2ff84-61be-4a3e-ad3d-7421b7dff87c/content#page=17) · [Calibración del repositorio](../steady_state_g26_r31/solution.json)
 
-Medir la eficiencia del inventario inicial requiere un supuesto adicional. Si los proyectos anteriores a 2019 tenían la misma eficiencia que los posteriores, el saldo efectivo en 2026 es la mitad del inventario público neto. Si el stock público de 2019 ya representaba en su totalidad capacidad productiva utilizable y solo los flujos posteriores tenían eficiencia de 50 %, quedan 74,82 billones adicionales de capital público en 2026. Esta diferencia es exactamente el 50 % del inventario inicial que sobrevive los 32 trimestres.
+Para la primera corrida se acordó aplicar el 50 % también al inventario público de 2019. Así, el capital productivo heredado en 2027 es la mitad del inventario público neto. Como sensibilidad, si el stock público inicial ya representaba íntegramente capacidad productiva utilizable y solo los flujos posteriores tenían eficiencia de 50 %, quedan 74,82 billones adicionales de capital público en 2026. Esta diferencia es exactamente el 50 % del inventario inicial que sobrevive los 32 trimestres.
 
 Para el algoritmo se requieren $k=K/A$, $k^g=K^g/A$ e $i=I/A$, con una escala y precios coherentes con el PIB del modelo. El deflactor agregado de la FBCF de T3 es 1,8087. Al mantenerlo en T4 y aplicarlo también a los bienes públicos, los valores de reposición sobre el PIB nominal trimestral de COFFEE (522,60 billones) dan $p^I k/y=7{,}18430$, $p^{d,F}k^g/y=0{,}51679$ y $p^I i/y=0{,}13034$. Estos cocientes permiten recuperar los tres niveles una vez fijados $y$, $p^I$ y $p^{d,F}$ de T4 con la normalización común. [DANE, FBCF a precios corrientes](https://www.dane.gov.co/files/operaciones/PIB/anex-GastoCorriente-IIItrim2026.xlsx) · [Cálculo del denominador nominal](estimacion_deuda_gnc.json)
 

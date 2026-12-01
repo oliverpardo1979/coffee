@@ -20,7 +20,7 @@ La aplicación usa la ecuación fiscal publicada y añade un orden de instrument
 | Costo marginal común en dólares | 6,25 % anual simple estimado | 1,54 % trimestral adoptado para el pago de 2027-T1 | Factor bruto heredado de 1,0154. [Cotizaciones y decisión](posicion_externa.md#costo-del-financiamiento) |
 | PIB real | Crecimiento de 2,00 % | Crecimiento trimestral de 0,92 % | DANE hasta T3 y proyección anual del Banco |
 | Capital privado productivo | 199,31 % del PIB real anual | 2.075,81 billones de pesos de 2015 | Capital de apertura de 2019 y 32 trimestres de inversión, ecuación 26. [Medición y fuentes](capital_productivo.md) |
-| Capital público productivo | 14,34 % del PIB real anual | 149,32 billones de pesos de 2015 | Referencia que aplica eficiencia de 50 % también al stock inicial. Con reconocimiento inicial íntegro, 21,52 % del PIB. [Supuestos y sensibilidad](capital_productivo.md#sensibilidad) |
+| Capital público productivo | 14,34 % del PIB real anual | 149,32 billones de pesos de 2015 | Se acordó aplicar la eficiencia de 50 % también al stock inicial. El reconocimiento inicial íntegro se conserva para sensibilidad. [Supuestos y sensibilidad](capital_productivo.md#sensibilidad) |
 | IPC | 7,10 % entre diciembres | 1,29 % entre septiembre y diciembre | IPC del DANE y proyección del Banco |
 | Tasa de política | | 12,25 % efectiva anual | Supuesto de mantener la tasa de octubre hasta diciembre |
 

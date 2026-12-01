@@ -188,6 +188,9 @@ def estimar(cierre):
         "fecha_corte": "2026-11-30", "cierre": "2026-T4", "unidad": "billones de pesos en volumen, referencia 2015",
         "alcance": "Estimación condicional. Inversión y depreciación en la referencia. El sismo se valora por separado.",
         "ancla_2019_t1_apertura": inicial, "parametros": {**p, "G_trimestral": g, "zI": 1.0},
+        "decision_inventario_publico_2019": {"estado": "adoptada", "fecha": "2026-11-30",
+            "fraccion_productiva_del_stock_inicial": p["phi"],
+            "criterio": "La eficiencia de la inversión pública se aplica también al inventario de apertura del FMI."},
         "privada_2018t4_rezago": panel[2018, 4]["p_sa"], "pesos_estacionales_gobierno": pesos,
         "pib_real_anual_2026": pib, "pib_nominal_coffee_trimestral_2026t4": y_nom,
         "deflactor_inversion_t3_heredado_en_t4": deflactor, "inversion_cierre": {

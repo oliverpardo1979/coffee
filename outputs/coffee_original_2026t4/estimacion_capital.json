@@ -31,6 +31,12 @@
     "G_trimestral": 1.0064375693345553,
     "zI": 1.0
   },
+  "decision_inventario_publico_2019": {
+    "estado": "adoptada",
+    "fecha": "2026-11-30",
+    "fraccion_productiva_del_stock_inicial": 0.5,
+    "criterio": "La eficiencia de la inversión pública se aplica también al inventario de apertura del FMI."
+  },
   "privada_2018t4_rezago": 39.651601805380785,
   "pesos_estacionales_gobierno": {
     "1": 0.1779303941921106,

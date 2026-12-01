@@ -192,8 +192,9 @@ def preparar_cierre(*, guardar_estimaciones=False):
         "inversion_privada_t4": capital["inversion_cierre"]["inversion_privada"],
         "razones_valor_reposicion_sobre_pib_nominal_trimestral_coffee":
             capital["razones_valor_reposicion_sobre_pib_nominal_trimestral_coffee"],
-        "convencion_de_referencia": "Eficiencia de 0,5 para el inventario público de 2019 y los flujos. Referencia de acumulación ordinaria. El ajuste por daño extraordinario se documenta como sensibilidad.",
-        "pendiente_para_vector": "Confirmar la valoración inicial de 2019 y el tratamiento de los daños. Fijar el PIB y los precios relativos en unidades de COFFEE.",
+        "decision_inventario_publico_2019": capital["decision_inventario_publico_2019"],
+        "convencion_de_referencia": "Se adoptó la eficiencia de 0,5 para el inventario público de 2019 y los flujos. Referencia de acumulación ordinaria. El ajuste por daño extraordinario se documenta como sensibilidad.",
+        "pendiente_para_vector": "Decidir el tratamiento de los daños. Fijar el PIB y los precios relativos en unidades de COFFEE.",
         "archivo": "estimacion_capital.json",
     }
     cierre["estado_inicial_parcial"] = {

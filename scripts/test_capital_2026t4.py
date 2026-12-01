@@ -35,6 +35,8 @@ class Capital2026(unittest.TestCase):
 
     def test_inventario_terminal_por_cohortes(self):
         p = self.resumen["parametros"]
+        decision = self.resumen["decision_inventario_publico_2019"]
+        self.assertEqual((decision["estado"], decision["fraccion_productiva_del_stock_inicial"]), ("adoptada", .5))
         ini = self.resumen["ancla_2019_t1_apertura"]
         k_priv = ini["privado"] * (1-p["delta"])**32
         k_pub = ini["gobierno"] * p["phi"] * (1-p["delta_g"])**32
