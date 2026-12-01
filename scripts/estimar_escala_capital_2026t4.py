@@ -5,6 +5,22 @@ from statistics import mean
 from estimar_capital_2026t4 import FUENTES, ROOT, TRIMESTRES, leer_csv, leer_json, observar_flujos
 
 
+def precios_comprador(pI, p):
+    """Invert the two CES price indices at a unit consumption price (equations 12 and 31)."""
+    wc, wi, theta = p["omega_c"], p["omega_I"], p["theta_I"]
+    if p["theta_c"] != theta or theta == 1 or wi == wc:
+        raise ValueError("La inversión de los índices exige las elasticidades y ponderaciones de esta calibración")
+    z = 1-theta
+    domestico = (1-wi - (1-wc)*pI**z) / (wc-wi)
+    importado = (wc*pI**z - wi) / (wc-wi)
+    if min(domestico, importado) <= 0:
+        raise ValueError(f"Sin precios relativos positivos para pI={pI}")
+    pdF, pfF = domestico**(1/z), importado**(1/z)
+    assert isclose((wc*pdF**z + (1-wc)*pfF**z)**(1/z), 1)
+    assert isclose((wi*pdF**z + (1-wi)*pfF**z)**(1/z), pI)
+    return pdF, pfF
+
+
 def escala_capital(cierre, capital, pib_nominal_sa_t4):
     parametros = leer_json(ROOT / "outputs/steady_state_g26_r31/solution.json")
     p, ss = parametros["parameters"], parametros["state"]
@@ -47,24 +63,15 @@ def escala_capital(cierre, capital, pib_nominal_sa_t4):
     precio_medido = deflactor / ipc_t4
     razones = capital["razones_valor_reposicion_sobre_pib_nominal_trimestral_coffee"]
     iva = cierre["insumos_regla_48"]["aplicacion_colombia"]["instrumentos_de_ajuste"]["tarifa_iva_efectiva_heredada_de_2026t4"]
-    wc, wi, theta = p["omega_c"], p["omega_I"], p["theta_I"]
-    if p["theta_c"] != theta or theta == 1 or wi == wc or ss["tau_I"] != 0:
-        raise ValueError("La inversión de los dos índices exige las elasticidades comunes y el subsidio nulo de esta calibración")
+    if ss["tau_I"] != 0:
+        raise ValueError("Esta medición del precio de la inversión supone subsidio nulo")
     opciones = {}
     for etiqueta, muestra in (("promedio_2017_2019", base), ("solo_2019", [(2019, q) for q in TRIMESTRES])):
         referencia = mean(inversion[a, q]["fbcf_nom_original"] / inversion[a, q]["fbcf_real_original"] / ipc(a, q)
                           for a, q in muestra)
         variacion = precio_medido / referencia
         pI = ss["pI"] * variacion
-        # With equal elasticities, the CES indices (eqs. 12, 31) are linear in the transformed prices.
-        exponente = 1 - theta
-        domestico = (1-wi - (1-wc)*pI**exponente) / (wc-wi)
-        importado = (wc*pI**exponente - wi) / (wc-wi)
-        if min(domestico, importado) <= 0:
-            raise ValueError(f"Sin precios relativos positivos bajo {etiqueta}")
-        pdF, pfF = domestico**(1/exponente), importado**(1/exponente)
-        assert isclose((wc*pdF**exponente + (1-wc)*pfF**exponente)**(1/exponente), 1)
-        assert isclose((wi*pdF**exponente + (1-wi)*pfF**exponente)**(1/exponente), pI)
+        pdF, pfF = precios_comprador(pI, p)
         factor = y * factor_cambio_denominador
         opciones[etiqueta] = {
             "deflactor_fbcf_sobre_ipc_base": referencia,

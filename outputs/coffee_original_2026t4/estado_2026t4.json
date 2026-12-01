@@ -126,16 +126,9 @@
       "rho_oil": null
     },
     "precio_petroleo_en_pesos_t4_relativo_a_su_referencia_del_modelo": null,
-    "deuda_interna_mas_externa_t4_sobre_pib_en_unidades_del_modelo": 2.3637288304749813
+    "deuda_bruta_sobre_pib_trimestral_original_sin_selectivo": 2.3637288304749813,
+    "deuda_interna_mas_externa_t4_sobre_pib_en_unidades_del_modelo": 2.442754995315164
   },
-  "otros_estados_pendientes_de_medicion_en_unidades_del_modelo": [
-    "PIB de T3, T2 y T1 en unidades del modelo e IPC de T4 relativo a su referencia",
-    "Tipo de cambio real y niveles de los tres bonos, con los saldos medidos en una base común con el PIB desestacionalizado",
-    "Componente de la prima de riesgo heredado, deducible con las referencias de la ecuación 53",
-    "Insumos importados en volumen y salarios reales de hogares y firmas",
-    "Variaciones nominales de los precios domésticos, importados y de los salarios entre T3 y T4",
-    "Registros petroleros para utilidades y rentas diferidas"
-  ],
   "deuda_y_activos_gnc_estimados_2026t4": {
     "condicion": "Deuda neta del escenario CARF sin ley. Activos proyectados por componente, deuda externa por moneda y deuda interna por diferencia.",
     "saldos_billones_cop": {
@@ -254,5 +247,41 @@
     "tau_vat": 0.0571,
     "R": 1.0293109369966174,
     "Rf": 1.0154
+  },
+  "estado_inicial": {
+    "y": 1.023763364558041,
+    "pd": 1.0618133284699354,
+    "pf": 0.41761597281412366,
+    "k": 11.396280563137974,
+    "kg": 0.4871191709710813,
+    "I": 0.20675078173179742,
+    "deficit_primario": 0.04657032208241584,
+    "tau_vat": 0.0571,
+    "R": 1.0293109369966174,
+    "Rf": 1.0154,
+    "y1": 1.0305822399720546,
+    "y2": 1.0455613977241047,
+    "y3": 1.0376641467878087,
+    "ipc_relativo": 1.0362504224861269,
+    "pid": 1.0148452342482093,
+    "pif": 0.9907457687534497,
+    "Z": 0.9411487711300012,
+    "b": 1.9291268911018897,
+    "bgf": 0.6074238199413835,
+    "bf": -0.06527521284382737,
+    "u": -0.0010384799636895584,
+    "md": 0.07715682256437166,
+    "v": 1.13348978932974,
+    "w": 1.6970471549435309,
+    "piw": 1.0095733503464663,
+    "oil3": 0.03405617669740279,
+    "oil2": 0.043311980787294466,
+    "oil1": 0.03569170634635414
+  },
+  "otros_estados_pendientes_de_medicion_en_unidades_del_modelo": [],
+  "medicion_de_estados_heredados": {
+    "archivo": "estimacion_estados_heredados.json",
+    "metodo": "estados_heredados.md",
+    "lectura": "El estado inicial de la corrida central contiene los 28 valores. El campo estado_inicial_parcial conserva los diez incorporados en la revisión anterior. El trimestre de cierre es una estimación."
   }
 }

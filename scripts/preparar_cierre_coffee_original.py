@@ -8,6 +8,7 @@ import numpy as np
 from estimar_cierre_fiscal_2026t4 import CENTRAL, estimar as estimar_balance_iva
 from estimar_capital_2026t4 import estimar as estimar_capital, guardar_resultados as guardar_capital
 from estimar_escala_capital_2026t4 import escala_capital
+from estimar_estados_heredados_2026t4 import estimar_heredados
 from estimar_deuda_gnc_2026t4 import estimar as estimar_deuda, guardar_json
 from estimar_posicion_externa_2026t4 import estimar as estimar_posicion_externa
 
@@ -134,14 +135,6 @@ def preparar_cierre(*, guardar_estimaciones=False):
             "coeficientes_de_los_autores": dict.fromkeys(["rho_D", "rho_PIB", "rho_B", "rho_oil"]),
             "precio_petroleo_en_pesos_t4_relativo_a_su_referencia_del_modelo": None,
         },
-        "otros_estados_pendientes_de_medicion_en_unidades_del_modelo": [
-            "PIB de T3, T2 y T1 en unidades del modelo e IPC de T4 relativo a su referencia",
-            "Tipo de cambio real y niveles de los tres bonos, con los saldos medidos en una base común con el PIB desestacionalizado",
-            "Componente de la prima de riesgo heredado, deducible con las referencias de la ecuación 53",
-            "Insumos importados en volumen y salarios reales de hogares y firmas",
-            "Variaciones nominales de los precios domésticos, importados y de los salarios entre T3 y T4",
-            "Registros petroleros para utilidades y rentas diferidas",
-        ],
     }
     fiscal = estimar_balance_iva(cierre)
     deuda = estimar_deuda(cierre, fiscal)
@@ -168,7 +161,7 @@ def preparar_cierre(*, guardar_estimaciones=False):
         "unidad": "fracción de las ventas antes de IVA de la ecuación 43",
         "archivo": "estimacion_balance_iva.json",
     }
-    regla["deuda_interna_mas_externa_t4_sobre_pib_en_unidades_del_modelo"] = deuda["razones_para_coffee"]["sobre_pib_trimestral_del_modelo"]["total"]
+    regla["deuda_bruta_sobre_pib_trimestral_original_sin_selectivo"] = deuda["razones_para_coffee"]["sobre_pib_trimestral_del_modelo"]["total"]
     cierre["deuda_y_activos_gnc_estimados_2026t4"] = {
         "condicion": "Deuda neta del escenario CARF sin ley. Activos proyectados por componente, deuda externa por moneda y deuda interna por diferencia.",
         "saldos_billones_cop": deuda["saldos_diciembre_estimados_billones_cop"],
@@ -209,6 +202,14 @@ def preparar_cierre(*, guardar_estimaciones=False):
         "R": tasa_t4,
         "Rf": externa["costo_externo"]["factor_rf_heredado"],
     }
+    medicion = estimar_heredados(cierre, escala, pib_nom_sa)
+    cierre["estado_inicial"] = cierre["estado_inicial_parcial"] | medicion["estados_incorporados"]
+    cierre["otros_estados_pendientes_de_medicion_en_unidades_del_modelo"] = []
+    cierre["medicion_de_estados_heredados"] = {
+        "archivo": "estimacion_estados_heredados.json", "metodo": "estados_heredados.md",
+        "lectura": "El estado inicial de la corrida central contiene los 28 valores. El campo estado_inicial_parcial conserva los diez incorporados en la revisión anterior. El trimestre de cierre es una estimación.",
+    }
+    regla["deuda_interna_mas_externa_t4_sobre_pib_en_unidades_del_modelo"] = medicion["deuda_bruta_sobre_pib_ajustado"]
     if guardar_estimaciones:
         carpeta = data / "coffee_original_2026t4"
         guardar_json(carpeta / "estimacion_balance_iva.json", fiscal)
@@ -216,6 +217,7 @@ def preparar_cierre(*, guardar_estimaciones=False):
         guardar_json(carpeta / "estimacion_posicion_externa.json", externa)
         guardar_capital(capital, trayectoria_capital)
         guardar_json(carpeta / "estimacion_escala_capital.json", escala)
+        guardar_json(carpeta / "estimacion_estados_heredados.json", medicion)
     return cierre
 
 

@@ -55,8 +55,11 @@ class ReglaFiscalTest(unittest.TestCase):
         saldos = deuda["saldos_billones_cop"]
         self.assertAlmostEqual(saldos["interna_bruta"] + saldos["externa_bruta"] - saldos["activos_totales"], saldos["neta"])
         self.assertAlmostEqual(deuda["porcentajes_pib_anual"]["neta"], 60.2)
-        self.assertAlmostEqual(cierre["insumos_regla_48"]["deuda_interna_mas_externa_t4_sobre_pib_en_unidades_del_modelo"],
+        self.assertAlmostEqual(cierre["insumos_regla_48"]["deuda_bruta_sobre_pib_trimestral_original_sin_selectivo"],
                                saldos["bruta_total"] / deuda["razones_para_coffee"]["pib_trimestral_antes_de_impuesto_selectivo_billones_cop"])
+        e = cierre["estado_inicial"]
+        self.assertAlmostEqual(cierre["insumos_regla_48"]["deuda_interna_mas_externa_t4_sobre_pib_en_unidades_del_modelo"],
+                               (e["b"] + e["Z"]*e["bgf"])/e["y"])
 
     def test_posicion_externa_y_tasa_heredada_tienen_signo_y_plazo_del_modelo(self):
         cierre = preparar_cierre()

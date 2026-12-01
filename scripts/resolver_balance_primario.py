@@ -12,7 +12,7 @@ from coffee_primary_balance import PrimaryBalanceModel, ProgramaFiscal
 def ejecutar(insumos, calibracion=None, *, cierre=None):
     estado = insumos["estado_inicial"]
     if cierre is not None:
-        heredados = cierre["estado_inicial_parcial"]
+        heredados = cierre["estado_inicial"] if "estado_inicial" in cierre else cierre["estado_inicial_parcial"]
         conflictos = sorted(k for k in heredados.keys() & estado.keys() if heredados[k] != estado[k])
         if conflictos:
             raise ValueError(f"Valores de estado distintos de los del cierre seleccionado: {conflictos}")
@@ -31,7 +31,7 @@ def ejecutar(insumos, calibracion=None, *, cierre=None):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("insumos", type=Path, help="JSON con los estados y el programa trimestral")
-    parser.add_argument("--cierre", type=Path, help="JSON con estado_inicial_parcial. Suministre los estados restantes en los insumos.")
+    parser.add_argument("--cierre", type=Path, help="JSON con estado_inicial o estado_inicial_parcial. Suministre los estados restantes en los insumos.")
     parser.add_argument("--calibracion", type=Path, help="Solución estacionaria; por defecto se usa steady_state_g26_r31")
     parser.add_argument("--salida", type=Path, help="Destino del JSON; por defecto se imprime en pantalla")
     args = parser.parse_args()
