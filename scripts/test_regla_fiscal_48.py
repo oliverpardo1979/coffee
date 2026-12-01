@@ -7,13 +7,26 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "replication"))
 from regla_fiscal_48 import (PresupuestoPrimarioTrimestral, aplicar_ajuste_colombia,
-                              aplicar_inversion_luego_iva, deficit_objetivo, deficit_objetivo_colombia,
+                              aplicar_inversion_luego_iva, aplicar_meta_exacta, deficit_objetivo, deficit_objetivo_colombia,
                               meta_balance_primario_con_recaudo_ciclico, recaudo_no_petrolero_con_brecha)
 from preparar_cierre_coffee_original import preparar_cierre
 from repartir_ajuste_2027 import equivalencia_deuda, referencia_respuesta_pib_2027
 
 
 class ReglaFiscalTest(unittest.TestCase):
+    def test_igualdad_y_orden_de_instrumentos_a_ambos_lados_de_la_meta(self):
+        # Planned investment .03, VAT .05, base .5, deficit target .02.
+        for brecha, inversion, iva in ((0., .03, .05), (.01, .02, .05), (.03, 0., .05),
+                                       (.04, 0., .07), (-.01, .03, .03), (-.025, .03, 0.),
+                                       (-.035, .04, 0.)):
+            with self.subTest(brecha=brecha):
+                p = PresupuestoPrimarioTrimestral.para_colombia(meta_deficit=.02, inversion_programada=.03,
+                        base_iva=.5, deficit_programado_sin_recaudo_iva=.02+.05*.5+brecha)
+                r = aplicar_meta_exacta(p, .05)
+                self.assertAlmostEqual(r["deficit_primario_efectivo"], p.meta_deficit)
+                self.assertAlmostEqual(r["inversion_ejecutada_sobre_pib"], inversion)
+                self.assertAlmostEqual(r["tarifa_iva_vigente"], iva)
+
     def test_efecto_de_cada_coeficiente(self):
         # Numbers here are test fixtures, independent of Colombia's calibration.
         estado = dict(deficit_tendencial=.03, deficit_previo=.08, pib_relativo=1.02,

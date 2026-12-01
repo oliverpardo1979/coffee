@@ -5,7 +5,7 @@ from dataclasses import fields, replace
 import numpy as np
 
 from programa_fiscal_2027 import preparar
-from coffee_primary_balance import ProgramaFiscal, comprobar_extension
+from coffee_primary_balance import PrimaryBalanceModel, ProgramaFiscal, comprobar_extension
 from coffee_long_run_equilibrium import curvatura_precios
 from news_path import solve
 from regla_fiscal_48 import COEFICIENTES_ADOPTADOS_COLOMBIA
@@ -13,6 +13,21 @@ from resolver_equilibrio_largo_plazo import insumos
 
 
 class VerificacionEquilibrio(unittest.TestCase):
+    def test_la_igualdad_rechaza_holgura_en_ambos_sentidos(self):
+        m = PrimaryBalanceModel(rho_PIB=.119, rho_B=.0575, rho_oil=0.)
+        d = m.ss.copy()
+        v = m.derive(d, d)
+        inv = v["pdF"]*d["ig"]/d["y"]
+        deuda = m.deuda_sobre_pib(d)
+        deficit = v["dp"]/d["y"]
+        for diferencia in (-.04, 0., .04):
+            with self.subTest(diferencia=diferencia):
+                program = ProgramaFiscal(inv, deficit+diferencia/.8, d["ipc_relativo"]*d["y"],
+                                         deuda, 1./(d["ipc_relativo"]*d["Z"]), d["Pi"])
+                filas = {}
+                m.fiscal_conditions(lambda nombre, res, *args: filas.update({nombre:res}), d, d, v, program)
+                self.assertAlmostEqual(filas["primary_balance_equality"], -diferencia)
+
     def test_suplemento_de_la_meta_a_brechas_constantes(self):
         m, estado, base, _, _ = insumos()
         _, _, programa_sin_suplemento, _ = preparar(len(base.deficit_tendencial))

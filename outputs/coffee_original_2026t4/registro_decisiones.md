@@ -18,6 +18,8 @@ El 1 de diciembre de 2026 se reemplazó en la corrida de referencia la medición
 
 ## Crecimiento, inflación y tasas
 
+El 1 de diciembre de 2026 se adoptó la igualdad entre balance primario realizado y meta endógena en todos los trimestres. Se calcula el recorte mínimo de inversión con el IVA heredado y solo se sube el IVA para cubrir la parte faltante al agotar la inversión. Con margen a favor se ejecuta el programa y se reduce el IVA lo necesario. El cierre anterior permitía que una rebaja gradual del IVA dejara un superávit adicional. Los 28 estados y la selección según la encuesta a doce meses siguen siendo comunes. En la nueva referencia, T1 cierra en −4,34 % del PIB trimestral, con inversión programada íntegra y una tarifa efectiva de 0,90 %. [Regla y verificación](README.md#meta-trimestral-de-balance-primario)
+
 | Fecha y alcance | Decisión o dato | Fundamento y vigencia |
 |---|---|---|
 | Artículo de 2025, réplica original | Crecimiento de **3,3 %** y tasa real de **2 %** en el cálculo de deuda estacionaria. | Conservar las cifras publicadas. Falta confirmar la frecuencia y cómo las trasladaron los autores al descuento de los hogares. La regla de política monetaria sí tiene coeficientes publicados para la tasa previa (0,7), la inflación (2,5) y el producto (0,8). [Calibración, sección 3][paper_cal] · [Tabla 3][paper_tabla] |

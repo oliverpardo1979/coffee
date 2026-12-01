@@ -8,7 +8,7 @@ from coffee_long_debt import BatchCore
 from long_debt_path import PathFailure
 from news_path import solve
 from regla_fiscal_48 import (VELOCIDAD_RETORNO_IVA_COLOMBIA, PresupuestoPrimarioTrimestral,
-                            aplicar_ajuste_colombia, deficit_objetivo_colombia)
+                            aplicar_ajuste_colombia, aplicar_meta_exacta, deficit_objetivo_colombia)
 
 
 TOLERANCIA_ESTACIONARIA = 1e-6
@@ -27,7 +27,7 @@ def comprobar_extension(diferencia, tolerancia_ventana, controles, tolerancia_co
 @dataclass(frozen=True)
 class ProgramaFiscal:
     """Scalars apply to every quarter. Arrays have one value per quarter."""
-    inversion_programada: ArrayLike       # maximum public investment / current nominal GDP
+    inversion_programada: ArrayLike       # planned public investment / current nominal GDP
     deficit_tendencial: ArrayLike         # primary deficit / nominal GDP, positive for a deficit
     pib_referencia: ArrayLike             # reference nominal GDP / (reference CPI * trend productivity)
     deuda_pib_referencia_previa: ArrayLike  # gross public debt / quarterly GDP at t-1
@@ -70,7 +70,8 @@ class PrimaryBalanceModel(BatchCore):
     )
 
     def __init__(self, *, rho_PIB, rho_B, rho_oil, solution=None,
-                 velocidad_retorno_iva=VELOCIDAD_RETORNO_IVA_COLOMBIA, rebaja_iva_con_deuda_baja=False):
+                 velocidad_retorno_iva=VELOCIDAD_RETORNO_IVA_COLOMBIA, rebaja_iva_con_deuda_baja=False,
+                 igualdad_balance=True):
         super().__init__(solution=solution)
         self.coeficientes = dict(rho_PIB=rho_PIB, rho_B=rho_B, rho_oil=rho_oil)
         if not np.all(np.isfinite(list(self.coeficientes.values()))):
@@ -81,6 +82,9 @@ class PrimaryBalanceModel(BatchCore):
         if not isinstance(rebaja_iva_con_deuda_baja, (bool, np.bool_)):
             raise ValueError("La opción de rebaja con deuda baja debe ser booleana")
         self.rebaja_iva_con_deuda_baja = rebaja_iva_con_deuda_baja
+        if not isinstance(igualdad_balance, (bool, np.bool_)):
+            raise ValueError("La opción de igualdad fiscal debe ser booleana")
+        self.igualdad_balance = igualdad_balance
         nuevos = dict(tau_vat=self.s["tau_vat"], deficit_primario=self.s["dp"]/self.s["GDP"],
                       ipc_relativo=1.)
         self.ss.update(nuevos)
@@ -136,6 +140,24 @@ class PrimaryBalanceModel(BatchCore):
         deficit = v["dp"]/d["y"]
         programada = program.inversion_programada
         heredada = lag["tau_vat"]
+        if self.igualdad_balance:
+            # Investment that would deliver the target with VAT at zero or at its inherited rate.
+            inversion_sin_iva = objetivo - (deficit - inversion + d["tau_vat"]*base_iva)
+            con_heredada = inversion_sin_iva + heredada*base_iva
+            positiva = np.where(con_heredada.real > 0., con_heredada, 0.)
+            ordinaria = np.where(positiva.real < programada, positiva, programada)
+            sobrante = inversion_sin_iva - programada
+            inversion_regla = ordinaria + np.where(sobrante.real > 0., sobrante, 0.)
+            add("primary_rule_investment", inversion-inversion_regla, .03, "48_CO")
+            add("primary_balance_equality", deficit-objetivo, .03, "48_CO")
+        else:
+            self.condiciones_techo_historico(add, lag, d, program, objetivo, inversion, base_iva, deficit)
+        add("realized_primary_deficit", d["deficit_primario"]-deficit, .03, "46")
+        add("relative_CPI_level", d["ipc_relativo"]-lag["ipc_relativo"]*d["Pi"]/program.inflacion_referencia_bruta)
+
+    def condiciones_techo_historico(self, add, lag, d, program, objetivo, inversion, base_iva, deficit):
+        programada = program.inversion_programada
+        heredada = lag["tau_vat"]
         # Restore planned investment and value VAT at the inherited rate on the candidate base.
         brecha = deficit + programada - inversion + (d["tau_vat"]-heredada)*base_iva - objetivo
         # Active-set derivatives use real parts to preserve the complex-step Jacobian.
@@ -151,8 +173,6 @@ class PrimaryBalanceModel(BatchCore):
         rebaja = np.where(gradual.real <= margen.real, gradual, margen)
         add("primary_rule_investment", inversion-inversion_regla, .03, "48_CO")
         add("primary_rule_vat", d["tau_vat"]-heredada-incremento+rebaja, .05, "48_CO")
-        add("realized_primary_deficit", d["deficit_primario"]-deficit, .03, "46")
-        add("relative_CPI_level", d["ipc_relativo"]-lag["ipc_relativo"]*d["Pi"]/program.inflacion_referencia_bruta)
 
     def resolver_por_enlace(self, estado_inicial, programa, horizonte, *, tolerancia=1e-10):
         """Extend a short solution with fixed initial states; weights of one recover the exact dated equations."""
@@ -297,10 +317,13 @@ class PrimaryBalanceModel(BatchCore):
             presupuesto = PresupuestoPrimarioTrimestral.para_colombia(
                 meta_deficit=objetivo[t], deficit_programado_sin_recaudo_iva=sin_iva[t],
                 inversion_programada=programa.inversion_programada[t], base_iva=base_usos[t]/pib[t])
-            instr = aplicar_ajuste_colombia(presupuesto, anio=2027+t//4, trimestre=1+t%4,
-                                           tarifa_iva_heredada=max(0., lag["tau_vat"][t]),
-                                           tarifa_iva_referencia=pisos_rebaja[t],
-                                           velocidad_retorno_iva=self.velocidad_retorno_iva)
+            heredada = max(0., lag["tau_vat"][t])
+            if self.igualdad_balance:
+                instr = aplicar_meta_exacta(presupuesto, heredada)
+            else:
+                instr = aplicar_ajuste_colombia(presupuesto, anio=2027+t//4, trimestre=1+t%4,
+                                                tarifa_iva_heredada=heredada, tarifa_iva_referencia=pisos_rebaja[t],
+                                                velocidad_retorno_iva=self.velocidad_retorno_iva)
             regla_inversion.append(instr["inversion_ejecutada_sobre_pib"])
             regla_iva.append(instr["tarifa_iva_vigente"])
 
@@ -316,6 +339,10 @@ class PrimaryBalanceModel(BatchCore):
             "tarifa_segun_regla": iva-regla_iva,
             "exceso_deficit_sobre_meta": np.maximum(0., v["dp"]/pib-objetivo),
         }
+        if self.igualdad_balance:
+            # Rebuild the fiscal outcome independently from the two GNC flows; check both signs.
+            errores["balance_realizado_menos_meta"] = (v["rec"]-v["gp"])/pib + objetivo
+            errores["complementariedad_sube_iva_inversion"] = np.minimum(inversion, np.maximum(iva-lag["tau_vat"], 0.))
         maximos = {nombre: float(np.max(np.abs(x))) for nombre, x in errores.items()}
         por_ecuacion = dict(zip(nombres, np.max(np.abs(residuo), axis=1).astype(float)))
         minimos = {key: float(np.min(x)) for key, x in {
@@ -328,7 +355,7 @@ class PrimaryBalanceModel(BatchCore):
             raise ValueError("La verificación de la trayectoria produjo valores no finitos")
         if max(*maximos.values(), *por_ecuacion.values()) > tolerancia:
             raise ValueError(f"La trayectoria incumple una ecuación o una identidad: {maximos}")
-        piso_tarifa = np.minimum(lag["tau_vat"], pisos_rebaja)
+        piso_tarifa = 0. if self.igualdad_balance else np.minimum(lag["tau_vat"], pisos_rebaja)
         if min(minimos.values()) <= 0 or min(inversion.min(), iva.min(), (iva-piso_tarifa).min()) < -tolerancia:
             raise ValueError("La trayectoria incumple el dominio de los agentes o el piso de los instrumentos")
         # On this branch the perspective of the investment technology is locally concave.

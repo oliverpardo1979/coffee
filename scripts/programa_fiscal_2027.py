@@ -34,7 +34,8 @@ def preparar(horizonte, *, velocidad_retorno_iva=VELOCIDAD_RETORNO_IVA_COLOMBIA,
     coef = dict(rho_PIB=rho_pib_por_traslado_en_pesos(deficit_referencia_sobre_pib=deficit,
                                                       recaudo_contemporaneo_sobre_pib=peso_recaudo),
                 rho_B=preliminar["rho_B_equivalente_directo_condicional"], rho_oil=0.)
-    modelo = PrimaryBalanceModel(solution=calibracion, velocidad_retorno_iva=velocidad_retorno_iva,
+    # Reconstruct the dated ceiling-policy experiment. The current application reuses its program and states.
+    modelo = PrimaryBalanceModel(solution=calibracion, igualdad_balance=False, velocidad_retorno_iva=velocidad_retorno_iva,
                                  rebaja_iva_con_deuda_baja=rebaja_iva_con_deuda_baja, **coef)
     inversion_tendencia = modelo.steady_derived["pdF"] * estacionario["ig"] / estacionario["GDP"]
 

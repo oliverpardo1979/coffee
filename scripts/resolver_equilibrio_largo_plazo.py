@@ -215,14 +215,20 @@ def ejecutar(destino):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--ajuste-inmediato", action="store_true", help="Reproducir el suplemento histórico de cinco puntos.")
+    historicos = parser.add_mutually_exclusive_group()
+    historicos.add_argument("--ajuste-inmediato", action="store_true", help="Reproducir el suplemento histórico de cinco puntos.")
+    historicos.add_argument("--techo-historico", action="store_true", help="Reproducir el ejercicio previo con techo de déficit.")
     parser.add_argument("--salida", type=Path, help="Directorio de resultados del escenario seleccionado.")
     args = parser.parse_args()
     if args.ajuste_inmediato:
         resultado = ejecutar_ajuste_inmediato(args.salida or CARPETA)
         print("Ajuste inmediato verificado. Trimestres calculados:", resultado["comparacion_horizontes"][-1]["horizonte"])
-    else:
+    elif args.techo_historico:
         resultado = ejecutar(args.salida or CARPETA/"regla_base")
         for k, datos in resultado["equilibrios"].items():
             print("Regla base, equilibrio", k, "balance primario en 2027-T1 (% del PIB):",
                   round(datos["trimestres_2027"][0]["balance_primario_pct_pib"], 4))
+    else:
+        from resolver_meta_exacta import ejecutar as resolver_igualdad
+        resultado = resolver_igualdad(args.salida or CARPETA/"meta_exacta")
+        print("Meta fiscal exacta. Equilibrios locales verificados:", len(resultado["equilibrios"]))

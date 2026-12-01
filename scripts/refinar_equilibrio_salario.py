@@ -144,12 +144,17 @@ def ejecutar(destino):
                     trimestres_2027=info["trimestres_2027"], estacionario=info["estacionario"],
                     ultimo_horizonte=info["extension"][-1], continuacion=info["continuacion"])
 
-    x, fijo, series, _ = soluciones[elegida]
     informe = dict(corte="2026-11-30", estado_inicial=nuevo, salario_previo=previo["w"], medicion=medicion,
                    base_externa="sin choques nuevos", suplemento_fiscal_pp=0, pago="íntegro", arranques=intentos,
                    equilibrios={k: v[3] for k, v in soluciones.items()}, mas_cercana_por_horizonte=mas_cercanas,
                    referencia_segun_encuesta_a_doce_meses=elegida, menor_amplitud_inflacion_trimestral=uniforme,
                    continuacion_desde_las_dos_sendas_previas=anteriores, sensibilidades_por_periodo_base=otras_bases)
+    return guardar_resultados(destino, modelo, nuevo, ipc, inv_cierre, soluciones, informe)
+
+
+def guardar_resultados(destino, modelo, previo, ipc, inv_cierre, soluciones, informe):
+    elegida = informe["referencia_segun_encuesta_a_doce_meses"]
+    x, fijo, series, _ = soluciones[elegida]
     apertura = dict(pib_deflactado_ipc_por_unidad_de_tendencia=previo["y"], balance_primario_pct_pib=-100*previo["deficit_primario"],
                     tarifa_iva_efectiva_pct=100*previo["tau_vat"], inversion_publica_ejecutada_pct_pib=100*inv_cierre,
                     deuda_bruta_pct_cuatro_pib_trimestrales=25*modelo.deuda_sobre_pib(previo), cambio_real_indice_2026t4_100=100.,
@@ -181,6 +186,12 @@ def ejecutar(destino):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--salida", type=Path, default=CARPETA/"salario_por_hora")
-    informe = ejecutar(parser.parse_args().salida)
+    parser.add_argument("--salida", type=Path)
+    parser.add_argument("--techo-historico", action="store_true", help="Reproducir la corrida con holgura fiscal.")
+    args = parser.parse_args()
+    if args.techo_historico:
+        informe = ejecutar(args.salida or CARPETA/"salario_por_hora")
+    else:
+        from resolver_meta_exacta import ejecutar as resolver_igualdad
+        informe = resolver_igualdad(args.salida or CARPETA/"meta_exacta")
     print("Equilibrios verificados:", len(informe["equilibrios"]), "Referencia:", informe["referencia_segun_encuesta_a_doce_meses"])
