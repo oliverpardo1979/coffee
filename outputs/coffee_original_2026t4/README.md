@@ -6,16 +6,24 @@ La aplicación usa la ecuación fiscal publicada y añade un orden de instrument
 
 ## Meta trimestral de balance primario
 
+El período inicial es la apertura de 2027-T1. El [archivo de condiciones iniciales](meta_exacta/apertura_2027t1.json) reúne los 28 valores heredados con su fecha y fuente, las sendas externas y fiscales y las variables contemporáneas que resuelve el algoritmo. El cierre de diciembre aporta los saldos en sus unidades de origen. La inversión de T1, el tipo de cambio de T1 y el PIB de T1 determinan las valoraciones y los saldos de fin de marzo. El archivo de apertura puede reproducirse antes de resolver la trayectoria con `python scripts/apertura_2027t1.py`.
+
+En cada solución se vuelven a evaluar las 41 ecuaciones del primer trimestre con sus valores contemporáneos de T1 y futuros de T2. Para comprobar que solo hacen falta los rezagos declarados, se retiran del vector previo los otros 13 valores que utiliza el programa para completar sus matrices. La prueba exige que todas las ecuaciones den el mismo residuo. Los resultados por trayectoria están bajo `primera_transicion` en el [archivo de verificación](meta_exacta/verificacion.json).
+
 El balance realizado es la diferencia entre ingresos y gasto primario del GNC dividida por el PIB del trimestre. Se iguala a la meta de la ecuación 48 en los 2.048 trimestres y en la continuación estacionaria. El cierre estimado de 2026-T4 y los coeficientes son los mismos de la corrida anterior con salario por hora. El criterio de selección también se conserva. Entre las siete soluciones verificadas, la inflación de noviembre de 2027 que más se acerca a la mediana de 5,43 % es 7,73 %. [Ecuación 48 del artículo](https://repositorio.banrep.gov.co/bitstreams/55a2ff84-61be-4a3e-ad3d-7421b7dff87c/download#page=18) · [Contraste](meta_exacta/contraste.csv)
 
-Para cada trimestre se reconstruye el balance con inversión programada e IVA heredado, usando el PIB, los precios, el consumo y las demás ventas de la solución. El faltante es la meta menos ese balance. Si es positivo, el recorte de inversión es el menor entre el faltante y la inversión programada. Solo el faltante que persiste con inversión cero se financia subiendo la tarifa del IVA. Si hay excedente se mantiene el programa y se reduce el IVA hasta alcanzar la igualdad. Si se agotara la rebaja al llegar a IVA cero, se ampliaría la inversión por el margen restante. Ninguna trayectoria verificada requiere esa ampliación.
+La columna de diferencia contable verifica el orden de los instrumentos. En la asignación ya resuelta sustituimos el recaudo de IVA por la tarifa heredada multiplicada por las ventas de esa asignación y contabilizamos la inversión programada. Se conservan las demás partidas, incluso el precio de las compras públicas. Restamos ese balance de la meta. Cuando la diferencia es positiva se recorta inversión hasta llegar a cero y el IVA cubre el remanente. Cuando es negativa, la regla permite reducir el IVA si se ejecuta toda la inversión. Calcular un escenario a tarifa heredada exigiría resolver otra vez precios y cantidades.
 
-| Trimestre | Meta y balance realizado, % del PIB | Faltante con programa e IVA heredado, puntos del PIB | Inversión ejecutada, % del PIB | IVA efectivo, % |
+| Trimestre | Meta y balance realizado, % del PIB | Diferencia contable respecto a la meta¹, puntos del PIB | Inversión ejecutada, % del PIB | IVA efectivo, % |
 |---|---:|---:|---:|---:|
 | 2027-T1 | −4,34 | −5,80 | 2,32 | 0,90 |
 | 2027-T2 | −2,67 | 1,37 | 0,94 | 0,90 |
 | 2027-T3 | −2,17 | 2,38 | 0,00 | 0,96 |
 | 2027-T4 | −0,75 | 3,72 | 0,00 | 2,12 |
+
+¹ Meta menos balance con la partida de IVA revalorada y la inversión programada. En T1 el modelo recauda 13,29 % del PIB y gasta 17,63 % antes de intereses. Revalorar únicamente el IVA al 5,71 % en lugar de 0,90 % lleva los ingresos a 19,09 % del PIB y el saldo a +1,46 %. La diferencia con la meta equivale a 5,80 puntos del PIB. La operación por sí sola no identifica un ingreso extraordinario.
+
+Estimamos para 2026-T4 ingresos de 15,85 % y gasto primario de 20,51 % del PIB del trimestre. Frente a ese cierre, los 19,09 % y 17,63 % de la cuenta mecánica suponen 3,24 puntos más de ingresos y 2,88 puntos menos de gasto. La regla exige una mejora de 0,31 puntos. El modelo toma las compras públicas, las transferencias directas y un gravamen fijo sobre los hogares de la calibración estacionaria. Queda pendiente calibrar la composición fiscal de partida con la ejecución del GNC. [Cálculos y fuentes](meta_exacta/conciliacion_t1.json) · [Código](../../scripts/conciliar_cuentas_fiscales_t1.py)
 
 La inversión programada es 2,316 % del PIB trimestral. En T3 el faltante excede la inversión en 0,061 puntos del PIB. Ese remanente se recauda con el IVA sobre la base gravable de equilibrio. El balance anual se calcula sumando los flujos nominales antes de dividir por el PIB anual y da −2,41 %. La deuda bruta estacionaria de la referencia equivale a 57,48 % de cuatro veces el PIB del trimestre. La brecha absoluta entre balance reconstruido y meta es inferior a 2 × 10⁻¹⁴ puntos del PIB en todos los trimestres y equilibrios verificados.
 

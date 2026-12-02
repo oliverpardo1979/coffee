@@ -1,0 +1,83 @@
+{
+  "cierre_gnc_2026t4": {
+    "corte": "2026-11-30",
+    "fuentes": {
+      "MHCP_GNC": {
+        "url": "https://www.minhacienda.gov.co/documents/20119/421881/Balance+Fiscal+GNC+2004-2026+%28mensual+y+trimestral%29+P%C3%A1gina+web+%28sin+links%29+-+Septiembre+2026.xlsx",
+        "sha256": "9a80123a5c96bc3a4a76ed95b9dae9f7f00fa03e551f4cccae10ec8ede83901a"
+      },
+      "DANE_PIB_NOM": {
+        "url": "https://www.dane.gov.co/files/operaciones/PIB/anex-GastoCorriente-IIItrim2026.xlsx",
+        "sha256": "92cf99bb3338b76824c1d0fbab8ccf7788ef6f42ae018437509c20a0eef48518"
+      },
+      "CARF": {
+        "url": "https://www.carf.gov.co/documents/d/guest/pronunciamiento-ley-de-rescate-economico#page=4",
+        "ubicacion": "Pronunciamiento 20, gráficos 1–3 y 5, pp. 4–5. Escenario base de 2026."
+      }
+    },
+    "pib_nominal_t4_mm_cop": 523637.71277115494,
+    "pib_nominal_anual_mm_cop": 1992851.1169387249,
+    "proyeccion_anual_pct_pib": {
+      "ingresos": 16.0,
+      "gasto_primario": 19.9,
+      "balance_primario": -3.9
+    },
+    "estimacion_t4_mm_cop": {
+      "ingresos": 66656.43965559598,
+      "gasto_primario": 109913.69532818627,
+      "balance_primario": -43257.25567259028
+    },
+    "estimacion_t4_original_pct_pib": {
+      "ingresos": 12.729495609252805,
+      "gasto_primario": 20.99040856826555,
+      "balance_primario": -8.260912959012748
+    },
+    "muestra_ajuste_estacional": [
+      2017,
+      2018,
+      2019,
+      2022,
+      2023,
+      2024,
+      2025
+    ],
+    "estimacion_t4_ajustada_pct_pib": {
+      "ingresos": 15.851834876418996,
+      "gasto_primario": 20.508867084659542,
+      "balance_primario": -4.657032208240543
+    }
+  },
+  "equilibrio_2027t1_pct_pib": {
+    "ingresos": 13.286760142910664,
+    "gasto_primario": 17.631684213483766,
+    "balance_primario": -4.344924070573103
+  },
+  "valoracion_mecanica_2027t1_pct_pib": {
+    "ingresos": 19.089052320604928,
+    "gasto_primario": 17.631684213483766,
+    "balance_primario": 1.4573681071211624
+  },
+  "convencion": "Se sustituye la partida de IVA y se contabiliza la inversión programada. Las demás partidas, los precios, las cantidades y el PIB son los de la solución de T1. Un equilibrio con tarifa fija requeriría resolver de nuevo las ecuaciones.",
+  "partidas_t1_pct_pib": {
+    "base_iva": 120.72531431097558,
+    "iva_a_tarifa_heredada": 6.8934154471567055,
+    "iva_de_equilibrio": 1.0911232694624429,
+    "ingresos_distintos_de_iva": 12.19563687344822,
+    "gravamen_fijo_a_hogares_optimizadores": 3.0982797707473053,
+    "compras_para_consumo_publico": 15.3156420255763,
+    "transferencias_a_hogares_restringidos": 0.0,
+    "inversion_programada": 2.316042187907465,
+    "inversion_ejecutada": 2.3160421879074655
+  },
+  "tarifa_efectiva_pct": {
+    "heredada": 5.71,
+    "equilibrio": 0.9038065261539309
+  },
+  "meta_2027t1_pct_pib": -4.344924070573097,
+  "diferencias_pp_pib": {
+    "mayores_ingresos_revalorados_frente_a_t4": 3.237217444185932,
+    "menor_gasto_programado_frente_a_t4": 2.8771828711757763,
+    "mejora_exigida_del_balance_frente_a_t4": 0.3121081376674457,
+    "balance_revalorado_menos_meta": 5.80229217769426
+  }
+}

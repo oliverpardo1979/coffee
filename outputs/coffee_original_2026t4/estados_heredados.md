@@ -1,5 +1,7 @@
 # Estado inicial de 2026-T4
 
+La tabla documenta la medición de cierre original. Para la [apertura de 2027-T1](meta_exacta/apertura_2027t1.json) se usa la medición posterior del costo laboral por hora para `w`. El archivo de apertura reúne los valores que recibe la corrida vigente, con su trimestre de medición.
+
 El vector central tiene los 28 valores que recibe la primera transición de COFFEE en 2027-T1. Esta revisión añade las 18 entradas de la tabla con información disponible al 30 de noviembre de 2026. Los precios, los salarios y los índices de cantidad usan las unidades de la calibración colombiana. Los factores de inflación comparan el **promedio de T4 con el promedio de T3**. [Estado completo](estado_2026t4.json) · [Resultados sin redondear](estimacion_estados_heredados.json) · [Observaciones públicas adicionales](fuentes_20261130/series_estados_heredados.json)
 
 | Entradas del algoritmo | Estimación central | Período, unidad y método |

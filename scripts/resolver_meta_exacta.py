@@ -6,6 +6,8 @@ from pathlib import Path
 import numpy as np
 
 from medir_salario_por_hora_2026t4 import FUENTES, ipc_cierre, leer_json, medir
+from apertura_2027t1 import preparar_apertura, verificar_apertura
+from conciliar_cuentas_fiscales_t1 import conciliar
 from refinar_equilibrio_salario import ARRANQUES, guardar_resultados, verificar
 from resolver_equilibrio_largo_plazo import CARPETA, aproximacion, insumos
 from coffee_long_run_equilibrium import TOL_SENDA
@@ -32,7 +34,7 @@ def arranques(modelo_previo, estado, programa, referencia):
 
 
 def prueba_fiscal(modelo, estado, programa, x):
-    """Measure the shortfall at planned spending and inherited VAT on each period's equilibrium base."""
+    """Reprice only VAT revenue and substitute planned investment on the realized allocation."""
     d = modelo.unpack(x)
     lag = modelo.unpack(np.vstack((modelo.estado_inicial(estado), x[:-1])))
     p = programa.hasta(len(x))
@@ -67,7 +69,8 @@ def ejecutar(destino):
     previo, inicial, programa, referencia, inv_cierre = insumos()
     ipc = ipc_cierre()
     medicion = medir(previo.s, ipc)
-    estado = inicial | {"w": medicion["w_por_referencia"]["2017_2019"]["2026-T4"]}
+    apertura = preparar_apertura(previo, inicial, programa, medicion)
+    estado = apertura["estado_inicial"]
     pronosticos = leer_json(FUENTES/"referencias_salario_inflacion.json")["horizontes_2027"]
     modelo = copy(previo)
     modelo.igualdad_balance = True
@@ -105,6 +108,7 @@ def ejecutar(destino):
         for t, trimestre in enumerate(ficha["trimestres_2027"]):
             trimestre.update({k: v[t] for k, v in adicionales.items()})
         ficha["orden_instrumentos"] = prueba
+        ficha["primera_transicion"] = verificar_apertura(modelo, estado, programa, x)
         soluciones[nombre] = resultado
         info["resultado"] = "equilibrio local verificado"
     if not soluciones:
@@ -114,10 +118,10 @@ def ejecutar(destino):
     elegida = mas_cercanas["noviembre_eof"]
     uniforme = min(soluciones, key=lambda k: np.ptp(soluciones[k][2]["inflacion_trimestral_pct"][:4]))
     historico = leer_json(CARPETA/"salario_por_hora/verificacion.json")
-    if estado != historico["estado_inicial"]:
-        raise ValueError("La comparación requiere los mismos 28 estados heredados")
     pasada = historico["equilibrios"][historico["referencia_segun_encuesta_a_doce_meses"]]["trimestres_2027"][0]
     informe = dict(corte="2026-11-30", estado_inicial=estado, medicion=medicion, pago="íntegro",
+                   condiciones_iniciales="apertura_2027t1.json",
+                   comparacion_historica_con_los_mismos_estados=estado == historico["estado_inicial"],
                    base_externa="sin choques nuevos", suplemento_fiscal_pp=0, coeficientes_regla=modelo.coeficientes,
                    cierre="Balance primario realizado igual a la ecuación 48 en cada trimestre.",
                    referencia_anterior_t1={k: pasada[k] for k in ("meta_balance_primario_pct_pib","balance_primario_pct_pib",
@@ -125,7 +129,10 @@ def ejecutar(destino):
                    arranques=intentos, equilibrios={k: v[3] for k,v in soluciones.items()},
                    mas_cercana_por_horizonte=mas_cercanas, referencia_segun_encuesta_a_doce_meses=elegida,
                    menor_amplitud_inflacion_trimestral=uniforme)
-    return guardar_resultados(destino, modelo, estado, ipc, inv_cierre, soluciones, informe)
+    x, _, series, _ = soluciones[elegida]
+    conciliacion = conciliar(modelo, estado, programa, x[0], series["balance_con_programa_e_iva_heredado_pct_pib"][0])
+    return guardar_resultados(destino, modelo, estado, ipc, inv_cierre, soluciones, informe,
+                              conciliacion=conciliacion, condiciones_iniciales=apertura)
 
 
 if __name__ == "__main__":

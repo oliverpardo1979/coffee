@@ -13,6 +13,12 @@ def ejecutar(insumos, calibracion=None, *, cierre=None):
     estado = insumos["estado_inicial"]
     if cierre is not None:
         heredados = cierre["estado_inicial"] if "estado_inicial" in cierre else cierre["estado_inicial_parcial"]
+        if "periodo_inicial" in cierre:
+            if cierre["periodo_inicial"] != "2027-T1":
+                raise ValueError("Esta aplicación inicia en 2027-T1")
+            extras = (heredados.keys() | estado.keys()) - set(PrimaryBalanceModel.estados_heredados)
+            if extras:
+                raise ValueError(f"Estas variables no son datos de apertura: {sorted(extras)}")
         conflictos = sorted(k for k in heredados.keys() & estado.keys() if heredados[k] != estado[k])
         if conflictos:
             raise ValueError(f"Valores de estado distintos de los del cierre seleccionado: {conflictos}")

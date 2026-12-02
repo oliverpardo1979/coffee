@@ -5,14 +5,54 @@ from dataclasses import fields, replace
 import numpy as np
 
 from programa_fiscal_2027 import preparar
+from apertura_2027t1 import preparar_apertura, verificar_apertura
 from coffee_primary_balance import PrimaryBalanceModel, ProgramaFiscal, comprobar_extension
+from conciliar_cuentas_fiscales_t1 import cierre_gnc
 from coffee_long_run_equilibrium import curvatura_precios
 from news_path import solve
 from regla_fiscal_48 import COEFICIENTES_ADOPTADOS_COLOMBIA
-from resolver_equilibrio_largo_plazo import insumos
+from medir_salario_por_hora_2026t4 import ipc_cierre, medir
+from resolver_balance_primario import ejecutar as resolver_con_cierre
+from resolver_equilibrio_largo_plazo import CARPETA, insumos
 
 
 class VerificacionEquilibrio(unittest.TestCase):
+    def test_apertura_y_primera_transicion(self):
+        m, cierre, programa, _, _ = insumos()
+        medicion = medir(m.s, ipc_cierre())
+        apertura = preparar_apertura(m, cierre, programa, medicion)
+        e = apertura["estado_inicial"]
+        self.assertEqual(set(e), set(m.estados_heredados))
+        self.assertEqual(apertura["medicion_por_estado"]["y3"]["periodo"], "2026-T1")
+        self.assertEqual(e["w"], medicion["w_por_referencia"]["2017_2019"]["2026-T4"])
+        with self.assertRaisesRegex(ValueError, "exactamente los rezagos"):
+            preparar_apertura(m, cierre | {"co": 1.}, programa, medicion)
+        with self.assertRaisesRegex(ValueError, "datos de apertura"):
+            resolver_con_cierre({"estado_inicial": {"co": 1.}}, cierre=apertura)
+        with self.assertRaisesRegex(ValueError, "inicia en 2027-T1"):
+            resolver_con_cierre({"estado_inicial": {}}, cierre=apertura | {"periodo_inicial": "2027-T2"})
+        m.igualdad_balance = True
+        with np.load(CARPETA/"meta_exacta/referencia.npz") as archivo:
+            x = (archivo["niveles"][:2] - m.base) / m.scales
+        prueba = verificar_apertura(m, e, programa, x)
+        self.assertEqual(prueba["ecuaciones_en_2027t1"], m.n)
+        self.assertEqual(set(prueba["rezagos_omitidos_sin_efecto"]), set(m.names) - set(e))
+        # A change in January consumption must affect an equilibrium condition.
+        x[0, m.index["co"]] += .01
+        with self.assertRaisesRegex(ValueError, "residuo"):
+            verificar_apertura(m, e, programa, x)
+
+    def test_cuentas_del_cierre_conservan_el_balance_heredado(self):
+        cierre = cierre_gnc()
+        anual = cierre["proyeccion_anual_pct_pib"]
+        self.assertAlmostEqual(anual["ingresos"], 16.)
+        self.assertAlmostEqual(anual["gasto_primario"], 19.9)
+        ajustado = cierre["estimacion_t4_ajustada_pct_pib"]
+        self.assertAlmostEqual(ajustado["ingresos"], 15.851835, places=5)
+        self.assertAlmostEqual(ajustado["gasto_primario"], 20.508867, places=5)
+        _, estado, _, _, _ = insumos()
+        self.assertAlmostEqual(ajustado["ingresos"] - ajustado["gasto_primario"], -100*estado["deficit_primario"])
+
     def test_la_igualdad_rechaza_holgura_en_ambos_sentidos(self):
         m = PrimaryBalanceModel(rho_PIB=.119, rho_B=.0575, rho_oil=0.)
         d = m.ss.copy()

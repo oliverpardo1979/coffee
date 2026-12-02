@@ -71,6 +71,8 @@
     "piw_implicita": 1.0095733503464663
   },
   "pago": "íntegro",
+  "condiciones_iniciales": "apertura_2027t1.json",
+  "comparacion_historica_con_los_mismos_estados": true,
   "base_externa": "sin choques nuevos",
   "suplemento_fiscal_pp": 0,
   "coeficientes_regla": {
@@ -550,6 +552,25 @@
         "trimestres_con_aumento_iva": 5,
         "minimo_iva_pct": 0.9038065261539309,
         "maxima_inversion_sobre_programa_pp_pib": 1.3877787807814457e-15
+      },
+      "primera_transicion": {
+        "ecuaciones_en_2027t1": 41,
+        "residuo_maximo_escalado": 2.0816681711721685e-14,
+        "rezagos_omitidos_sin_efecto": [
+          "co",
+          "yd",
+          "rk",
+          "mc",
+          "q",
+          "ig",
+          "Pi",
+          "pg",
+          "oil4",
+          "y4",
+          "F1",
+          "F2",
+          "F3"
+        ]
       }
     },
     "directo_05": {
@@ -926,6 +947,25 @@
         "trimestres_con_aumento_iva": 6,
         "minimo_iva_pct": 0.8782057787689104,
         "maxima_inversion_sobre_programa_pp_pib": 1.0408340855860843e-15
+      },
+      "primera_transicion": {
+        "ecuaciones_en_2027t1": 41,
+        "residuo_maximo_escalado": 1.616545439175887e-14,
+        "rezagos_omitidos_sin_efecto": [
+          "co",
+          "yd",
+          "rk",
+          "mc",
+          "q",
+          "ig",
+          "Pi",
+          "pg",
+          "oil4",
+          "y4",
+          "F1",
+          "F2",
+          "F3"
+        ]
       }
     },
     "techo_10": {
@@ -1302,6 +1342,25 @@
         "trimestres_con_aumento_iva": 4,
         "minimo_iva_pct": 1.3376046553247665,
         "maxima_inversion_sobre_programa_pp_pib": 1.734723475976807e-15
+      },
+      "primera_transicion": {
+        "ecuaciones_en_2027t1": 41,
+        "residuo_maximo_escalado": 1.942890293094024e-14,
+        "rezagos_omitidos_sin_efecto": [
+          "co",
+          "yd",
+          "rk",
+          "mc",
+          "q",
+          "ig",
+          "Pi",
+          "pg",
+          "oil4",
+          "y4",
+          "F1",
+          "F2",
+          "F3"
+        ]
       }
     },
     "techo_11": {
@@ -1678,6 +1737,25 @@
         "trimestres_con_aumento_iva": 5,
         "minimo_iva_pct": 1.641613254030453,
         "maxima_inversion_sobre_programa_pp_pib": 1.0408340855860843e-15
+      },
+      "primera_transicion": {
+        "ecuaciones_en_2027t1": 41,
+        "residuo_maximo_escalado": 1.63202784619898e-14,
+        "rezagos_omitidos_sin_efecto": [
+          "co",
+          "yd",
+          "rk",
+          "mc",
+          "q",
+          "ig",
+          "Pi",
+          "pg",
+          "oil4",
+          "y4",
+          "F1",
+          "F2",
+          "F3"
+        ]
       }
     },
     "techo_12": {
@@ -2054,6 +2132,25 @@
         "trimestres_con_aumento_iva": 4,
         "minimo_iva_pct": 1.5977261417019468,
         "maxima_inversion_sobre_programa_pp_pib": 3.469446951953614e-16
+      },
+      "primera_transicion": {
+        "ecuaciones_en_2027t1": 41,
+        "residuo_maximo_escalado": 1.9483113039564515e-14,
+        "rezagos_omitidos_sin_efecto": [
+          "co",
+          "yd",
+          "rk",
+          "mc",
+          "q",
+          "ig",
+          "Pi",
+          "pg",
+          "oil4",
+          "y4",
+          "F1",
+          "F2",
+          "F3"
+        ]
       }
     },
     "directo_13": {
@@ -2430,6 +2527,25 @@
         "trimestres_con_aumento_iva": 5,
         "minimo_iva_pct": 0.9390497807651041,
         "maxima_inversion_sobre_programa_pp_pib": 1.3877787807814457e-15
+      },
+      "primera_transicion": {
+        "ecuaciones_en_2027t1": 41,
+        "residuo_maximo_escalado": 1.295260195396016e-14,
+        "rezagos_omitidos_sin_efecto": [
+          "co",
+          "yd",
+          "rk",
+          "mc",
+          "q",
+          "ig",
+          "Pi",
+          "pg",
+          "oil4",
+          "y4",
+          "F1",
+          "F2",
+          "F3"
+        ]
       }
     },
     "directo_14": {
@@ -2806,6 +2922,25 @@
         "trimestres_con_aumento_iva": 5,
         "minimo_iva_pct": 1.887355648950241,
         "maxima_inversion_sobre_programa_pp_pib": 1.3877787807814457e-15
+      },
+      "primera_transicion": {
+        "ecuaciones_en_2027t1": 41,
+        "residuo_maximo_escalado": 2.220446049250313e-14,
+        "rezagos_omitidos_sin_efecto": [
+          "co",
+          "yd",
+          "rk",
+          "mc",
+          "q",
+          "ig",
+          "Pi",
+          "pg",
+          "oil4",
+          "y4",
+          "F1",
+          "F2",
+          "F3"
+        ]
       }
     }
   },
@@ -2820,8 +2955,10 @@
   "referencia_segun_encuesta_a_doce_meses": "techo_04",
   "menor_amplitud_inflacion_trimestral": "techo_11",
   "sha256": {
+    "apertura_2027t1.json": "ab0399d304c7383a64828dff0fbaff046339a545c7d448f29c5dd2efee94cb1e",
+    "conciliacion_t1.json": "e0c1b519002d6614dd194ded05280e2435fa4471a37d3c087516e86ee3e93d40",
     "contraste.csv": "df4c5418d88ce6453ec3fbe041298ba3731817d722c3489a4d097a5acea27ee0",
     "referencia.npz": "90e1faf5c69a9ff336c1b1281e378308fa26628e8d17ff892c304e4b8ce28245",
-    "trayectoria.csv": "ad5ca17af46853c2e3f80e10f8f193df7547f284cb0e2682789d1707747312c5"
+    "trayectoria.csv": "8871be5ab8e2ecd8523f6288e7845ea70e18f14c20e16dc2400eaddd126ad0f9"
   }
 }

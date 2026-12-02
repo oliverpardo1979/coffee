@@ -152,7 +152,8 @@ def ejecutar(destino):
     return guardar_resultados(destino, modelo, nuevo, ipc, inv_cierre, soluciones, informe)
 
 
-def guardar_resultados(destino, modelo, previo, ipc, inv_cierre, soluciones, informe):
+def guardar_resultados(destino, modelo, previo, ipc, inv_cierre, soluciones, informe, *, conciliacion=None,
+                       condiciones_iniciales=None):
     elegida = informe["referencia_segun_encuesta_a_doce_meses"]
     x, fijo, series, _ = soluciones[elegida]
     apertura = dict(pib_deflactado_ipc_por_unidad_de_tendencia=previo["y"], balance_primario_pct_pib=-100*previo["deficit_primario"],
@@ -163,6 +164,12 @@ def guardar_resultados(destino, modelo, previo, ipc, inv_cierre, soluciones, inf
     destino.mkdir(parents=True, exist_ok=True)
     with TemporaryDirectory(dir=destino) as temp:
         etapa = Path(temp)
+        if condiciones_iniciales is not None:
+            guardar_json(etapa/"apertura_2027t1.json", condiciones_iniciales)
+        if conciliacion is not None:
+            cierre = conciliacion["cierre_gnc_2026t4"]["estimacion_t4_ajustada_pct_pib"]
+            apertura.update(ingresos_gnc_pct_pib=cierre["ingresos"], gasto_primario_gnc_pct_pib=cierre["gasto_primario"])
+            guardar_json(etapa/"conciliacion_t1.json", conciliacion)
         np.savez_compressed(etapa/"referencia.npz", nombres=np.array(modelo.names), niveles=modelo.base+modelo.scales*x,
                             estacionario=modelo.base+modelo.scales*fijo)
         with (etapa/"trayectoria.csv").open("w", newline="", encoding="utf-8") as f:
