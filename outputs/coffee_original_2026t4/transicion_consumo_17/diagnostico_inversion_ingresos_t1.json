@@ -1,0 +1,183 @@
+{
+  "unidades": "Flujos en puntos porcentuales del PIB trimestral o anual a precios de mercado. Balance con superávit positivo.",
+  "fuentes": {
+    "cierre": "conciliacion_t1.json",
+    "iva_cierre": "../estimacion_balance_iva.json",
+    "inversion_cierre": "comparacion_trimestral.csv",
+    "solucion": "verificacion.json",
+    "hacienda": "../fuentes_20261130/minhacienda_plan_financiero_2027.json"
+  },
+  "alcance_cierre": "El saldo, los ingresos y el gasto primario de T4 provienen del cierre fiscal estimado del GNC. El IVA usa D211 del gobierno central y la inversión usa la estimación de formación de capital del gobierno general. Otros ingresos y gasto primario sin inversión en T4 son diferencias aproximadas entre estas fuentes.",
+  "referencia": "directo_11",
+  "cierre_2026t4": {
+    "ingreso": 15.851834876418996,
+    "iva": 6.30465213089153,
+    "primario": 20.508867084659542,
+    "inversion": 2.311464200352042,
+    "balance_primario": -4.657032208240543,
+    "otros_ingresos": 9.547182745527465,
+    "primario_sin_inversion": 18.1974028843075
+  },
+  "equilibrio_2027t1": {
+    "pib_modelo": 99.89831116642769,
+    "pib_mercado": 100.0,
+    "ingreso": 17.938909574810655,
+    "tributos_explicitos": 13.968997691295664,
+    "iva": 6.570626528836382,
+    "iva_interno": 5.544493591916938,
+    "iva_externo": 1.0261329369194436,
+    "renta": 6.716988645595542,
+    "renta_laboral": 1.2123959951900383,
+    "renta_firmas": 5.477430111532815,
+    "renta_dividendos": 0.027162538872689622,
+    "consumo": 0.10168883357231474,
+    "arancel": 0.5796936832914245,
+    "petroleo": 1.089899831392487,
+    "suma_fija": 2.880012052122501,
+    "primario": 20.558596971763066,
+    "compras": 16.853769166923335,
+    "transferencias_hogares": 0.0,
+    "inversion": 3.704827804839727,
+    "intereses": 6.23171459756007,
+    "interes_interno": 5.38569697670484,
+    "interes_externo": 0.8460176208552306,
+    "gasto": 26.790311569323137,
+    "balance_primario": -2.6196873969524126,
+    "balance_total": -8.851401994512484,
+    "otros_ingresos": 11.368283045974271,
+    "primario_sin_inversion": 16.853769166923335
+  },
+  "variacion_pp_pib": {
+    "ingreso": 2.0870746983916586,
+    "iva": 0.2659743979448512,
+    "primario": 0.049729887103524106,
+    "inversion": 1.3933636044876851,
+    "balance_primario": 2.0373448112881305,
+    "otros_ingresos": 1.8211003004468065,
+    "primario_sin_inversion": -1.343633717384165
+  },
+  "porcentaje_del_aumento_de_ingresos_distinto_de_iva": 87.25611507102178,
+  "ejercicio_contable_inversion_fija": {
+    "alcance": "Se conserva la participación de la inversión de 2026-T4. La meta, la base de IVA, los precios y el PIB se mantienen en sus valores de equilibrio de T1. Cada fila especifica el gasto y los otros ingresos que se valoran. No se vuelven a resolver los mercados.",
+    "inversion_pct_pib": 2.311464200352042,
+    "meta_pct_pib": -2.619687396952418,
+    "base_iva_pct_pib": 115.07226845597867,
+    "balance_con_iva_heredado_y_otras_cuentas_de_t1": -1.2263237924647226,
+    "margen_sobre_meta_pp": 1.3933636044876954,
+    "otras_cuentas_de_t1": {
+      "otros_ingresos_pct_pib": 11.368283045974271,
+      "gasto_sin_inversion_pct_pib": 16.853769166923335,
+      "recaudo_iva_pct_pib": 5.177262924348687,
+      "tarifa_efectiva_iva_pct": 4.4991404043879335
+    },
+    "otros_ingresos_de_cierre": {
+      "otros_ingresos_pct_pib": 9.547182745527465,
+      "gasto_sin_inversion_pct_pib": 16.853769166923335,
+      "recaudo_iva_pct_pib": 6.998363224795494,
+      "tarifa_efectiva_iva_pct": 6.0817113616498695
+    },
+    "otros_ingresos_y_gasto_sin_inversion_de_cierre": {
+      "otros_ingresos_pct_pib": 9.547182745527465,
+      "gasto_sin_inversion_pct_pib": 18.1974028843075,
+      "recaudo_iva_pct_pib": 8.341996942179659,
+      "tarifa_efectiva_iva_pct": 7.249354735168813
+    }
+  },
+  "plan_financiero_2027": {
+    "pib_mercado": {
+      "coffee_billones": 2049.656827362901,
+      "coffee_pct_pib": 100.0,
+      "mhcp_billones": 2124.428,
+      "mhcp_pct_pib": 100.0,
+      "diferencia_pp_pib": 0.0
+    },
+    "ingreso": {
+      "coffee_billones": 362.3002047175846,
+      "coffee_pct_pib": 17.676139726459574,
+      "mhcp_billones": 328.766,
+      "mhcp_pct_pib": 15.475506818776632,
+      "diferencia_pp_pib": 2.2006329076829427
+    },
+    "iva": {
+      "coffee_billones": 129.61440401094123,
+      "coffee_pct_pib": 6.323712451791445,
+      "mhcp_billones": 112.826,
+      "mhcp_pct_pib": 5.310888389721844,
+      "diferencia_pp_pib": 1.0128240620696003
+    },
+    "otros_ingresos": {
+      "coffee_billones": 232.68580070664336,
+      "coffee_pct_pib": 11.352427274668125,
+      "mhcp_billones": 215.94000000000003,
+      "mhcp_pct_pib": 10.164618429054787,
+      "diferencia_pp_pib": 1.187808845613338
+    },
+    "tributos_explicitos": {
+      "coffee_billones": 276.9628234925889,
+      "coffee_pct_pib": 13.512643667717326
+    },
+    "renta": {
+      "coffee_billones": 133.4886066816112,
+      "coffee_pct_pib": 6.512729589633711,
+      "mhcp_billones": 138.535,
+      "mhcp_pct_pib": 6.521049430717351,
+      "diferencia_pp_pib": -0.008319841083640256
+    },
+    "consumo": {
+      "coffee_billones": 2.050936120603707,
+      "coffee_pct_pib": 0.10006241499668274,
+      "mhcp_billones": 5.374,
+      "mhcp_pct_pib": 0.2529622091217024,
+      "diferencia_pp_pib": -0.1528997941250197
+    },
+    "arancel": {
+      "coffee_billones": 11.80887667943273,
+      "coffee_pct_pib": 0.5761392112954876,
+      "mhcp_billones": 10.439,
+      "mhcp_pct_pib": 0.49137932657637734,
+      "diferencia_pp_pib": 0.08475988471911028
+    },
+    "petroleo": {
+      "coffee_billones": 25.254562585722784,
+      "coffee_pct_pib": 1.2321361434057931
+    },
+    "suma_fija": {
+      "coffee_billones": 60.08281863927294,
+      "coffee_pct_pib": 2.9313599153364525
+    },
+    "primario": {
+      "coffee_billones": 411.6925580789523,
+      "coffee_pct_pib": 20.085926218616706,
+      "mhcp_billones": 424.448,
+      "mhcp_pct_pib": 19.97940151419582,
+      "diferencia_pp_pib": 0.10652470442088458
+    },
+    "inversion": {
+      "coffee_billones": 61.242378728863734,
+      "coffee_pct_pib": 2.9879332926018884,
+      "mhcp_billones": 47.998,
+      "mhcp_pct_pib": 2.2593375722782794,
+      "diferencia_pp_pib": 0.7285957203236091
+    },
+    "balance_primario": {
+      "coffee_billones": -49.392353361367725,
+      "coffee_pct_pib": -2.4097864921571372,
+      "mhcp_billones": -95.683,
+      "mhcp_pct_pib": -4.503941766913259,
+      "diferencia_pp_pib": 2.094155274756122
+    }
+  },
+  "alcance_contraste_anual": "Cada escenario usa su propio PIB nominal. Los importes se expresan en billones de pesos corrientes. El IVA fiscal del Ministerio y el IVA de ventas de COFFEE tienen bases distintas. El gravamen de suma fija del modelo carece de una correspondencia fiscal individual.",
+  "largo_plazo": {
+    "tarifa_efectiva_iva_pct": 8.370688256866583,
+    "recaudo_iva_pct_pib": 8.71126929353837,
+    "inversion_publica_pct_pib": 3.2250480472119314
+  },
+  "equilibrios": {
+    "cantidad": 22,
+    "minima_inversion_t1_pct_pib": 3.0885850987533088,
+    "maxima_inversion_t1_pct_pib": 4.061288804476789,
+    "con_inversion_sobre_cierre": 22,
+    "con_iva_heredado": 22
+  }
+}

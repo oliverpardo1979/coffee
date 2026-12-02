@@ -18,17 +18,21 @@ def leer(ruta):
 
 
 def cuentas_modelo():
-    verificacion = leer(ARCHIVO / "verificacion.json")
+    modelo, _, programa, _, _ = insumos()
+    return cuentas_trimestrales(ARCHIVO, modelo, programa)
+
+
+def cuentas_trimestrales(carpeta, modelo, programa):
+    verificacion = leer(carpeta / "verificacion.json")
     for nombre in ("referencia.npz", "apertura_2027t1.json", "trayectoria.csv"):
-        contenido = (ARCHIVO / nombre).read_bytes()
+        contenido = (carpeta / nombre).read_bytes()
         if nombre.endswith((".csv", ".json")):
             contenido = contenido.replace(b"\r\n", b"\n")
         huella = hashlib.sha256(contenido).hexdigest()
         if huella != verificacion["sha256"][nombre]:
             raise ValueError(f"El archivo {nombre} difiere de la trayectoria verificada")
-    apertura = leer(ARCHIVO / "apertura_2027t1.json")["estado_inicial"]
-    modelo, _, programa, _, _ = insumos()
-    with np.load(ARCHIVO / "referencia.npz") as referencia:
+    apertura = leer(carpeta / "apertura_2027t1.json")["estado_inicial"]
+    with np.load(carpeta / "referencia.npz") as referencia:
         nombres = referencia["nombres"].tolist()
         if nombres != list(modelo.names):
             raise ValueError("Cambió el orden de variables de la referencia")
@@ -67,7 +71,7 @@ def cuentas_modelo():
         "intereses": ["interes_interno", "interes_externo"],
     }.items():
         np.testing.assert_allclose(partidas[total], sum(partidas[k] for k in componentes), rtol=0, atol=1e-12)
-    with (ARCHIVO / "trayectoria.csv").open(encoding="utf-8-sig", newline="") as archivo:
+    with (carpeta / "trayectoria.csv").open(encoding="utf-8-sig", newline="") as archivo:
         filas = [r for r in csv.DictReader(archivo) if r["periodo"].startswith("2027-")]
     if [r["periodo"] for r in filas] != TRIMESTRES:
         raise ValueError("La trayectoria publicada debe contener los cuatro trimestres de 2027 en orden")
