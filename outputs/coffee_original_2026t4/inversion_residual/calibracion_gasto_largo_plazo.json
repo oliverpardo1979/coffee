@@ -1,0 +1,108 @@
+{
+  "alcance": "Alternativas estacionarias condicionales, sin calcular la transición desde 2027-T1.",
+  "unidades": "Los flujos se expresan en porcentaje del PIB nominal a precios de mercado. El consumo final y la FBCF observados corresponden al gobierno general (S13). En COFFEE se miden las compras para consumo e inversión del gobierno del modelo.",
+  "observaciones": "Cuentas nacionales originales a precios corrientes. Cociente de sumas sobre el mismo conjunto de trimestres. Un nulo indica falta de publicación para la ventana completa.",
+  "fuentes": [
+    {
+      "id": "DANE_PIB_NOM",
+      "url": "https://www.dane.gov.co/files/operaciones/PIB/anex-GastoCorriente-IIItrim2026.xlsx",
+      "sha256": "92cf99bb3338b76824c1d0fbab8ccf7788ef6f42ae018437509c20a0eef48518"
+    },
+    {
+      "id": "DANE_CNTSI",
+      "url": "https://www.dane.gov.co/files/operaciones/CNTSI/anex-CNTSI-Serie-IItrim2026.xlsx",
+      "sha256": "b76d7200d7e120dbeef533c905a71dbce542fb9206feed034e569bb9819d55f9"
+    }
+  ],
+  "extraccion": "PIB por gasto, cuadro 1, filas 16 y 21. CNTSI, hoja S13 - GOBIERNO, fila 167 P51g.",
+  "ventanas_dane": {
+    "2017-T1 a 2019-T4": {
+      "trimestres": 12,
+      "consumo_pct_pib": 15.379388410318303,
+      "inversion_pct_pib": 3.4767360771881948
+    },
+    "2022-T1 a 2025-T4": {
+      "trimestres": 16,
+      "consumo_pct_pib": 14.840237247188384,
+      "inversion_pct_pib": 2.683860006746551
+    },
+    "2024-T1 a 2024-T4": {
+      "trimestres": 4,
+      "consumo_pct_pib": 14.83392438989906,
+      "inversion_pct_pib": 2.3712496702305286
+    },
+    "2025-T1 a 2025-T4": {
+      "trimestres": 4,
+      "consumo_pct_pib": 15.691280238217946,
+      "inversion_pct_pib": 2.6522261971529577
+    },
+    "2025-T3 a 2026-T2": {
+      "trimestres": 4,
+      "consumo_pct_pib": 16.34070473970197,
+      "inversion_pct_pib": 2.624419932953308
+    },
+    "2025-T4 a 2026-T3": {
+      "trimestres": 4,
+      "consumo_pct_pib": 16.491757776899757,
+      "inversion_pct_pib": null
+    }
+  },
+  "referencia_npz_sha256": "0faa650384393fe572c81f74dfad2b56bed47e2b08098597660c5b55f29474f0",
+  "condiciones": "En ambos ejercicios se conserva el nivel relativo de precios de largo plazo de la referencia. El primer caso conserva también su IVA terminal. El segundo despeja la tarifa constante compatible con ambas participaciones. La regla fiscal y la secuencia de instrumentos son las de la referencia. La tarifa heredada a la apertura de 2027 sigue en 5,71 %.",
+  "estados_estacionarios": {
+    "referencia_publicada": {
+      "consumo_pct_pib": 13.775152040502785,
+      "inversion_pct_pib": 4.074623556163552,
+      "tarifa_efectiva_iva_pct": 6.529575331799905,
+      "ingresos_pct_pib": 18.09267171796319,
+      "balance_primario_pct_pib": 0.24289612129685167,
+      "nivel_consumo_publico": 0.12533463528901828,
+      "nivel_precios_relativo": 1.1090594568924586,
+      "transferencias_directas_pct_pib": 0.0,
+      "ecuaciones": 41,
+      "residuo_maximo": 2.6867397195928788e-14,
+      "residuo_verificacion_independiente": 1.4889709835467595e-15,
+      "factores_descuento_patrimonio": {
+        "hogar": 0.9987853736848459,
+        "deuda_interna": 0.9987853736848459,
+        "deuda_externa": 0.9987853736848459
+      }
+    },
+    "consumo_17_iva_de_referencia": {
+      "consumo_pct_pib": 17.0,
+      "inversion_pct_pib": 0.9142607707705388,
+      "tarifa_efectiva_iva_pct": 6.529575331799905,
+      "ingresos_pct_pib": 18.180813830048848,
+      "balance_primario_pct_pib": 0.2665530592783084,
+      "nivel_consumo_publico": 0.1465118088621036,
+      "nivel_precios_relativo": 1.1090594568924586,
+      "transferencias_directas_pct_pib": 0.0,
+      "ecuaciones": 41,
+      "residuo_maximo": 2.8199664825478976e-14,
+      "residuo_verificacion_independiente": 2.5442610980993172e-15,
+      "factores_descuento_patrimonio": {
+        "hogar": 0.9987853736848459,
+        "deuda_interna": 0.9987853736848457,
+        "deuda_externa": 0.9987853736848463
+      }
+    },
+    "consumo_17_inversion_2": {
+      "consumo_pct_pib": 17.000000000000004,
+      "inversion_pct_pib": 2.0,
+      "tarifa_efectiva_iva_pct": 7.849143063159518,
+      "ingresos_pct_pib": 19.249794511101054,
+      "balance_primario_pct_pib": 0.24979451110105316,
+      "nivel_consumo_publico": 0.15107814593130206,
+      "nivel_precios_relativo": 1.1090594568924586,
+      "transferencias_directas_pct_pib": 0.0,
+      "ecuaciones": 41,
+      "residuo_maximo": 4.0721540878678034e-15,
+      "residuo_verificacion_independiente": 4.77048955893622e-16,
+      "factores_descuento_patrimonio": {
+        "hogar": 0.9987853736848459,
+        "deuda_interna": 0.9987853736848459,
+        "deuda_externa": 0.9987853736848459
+      }
+    }
+  }
+}
