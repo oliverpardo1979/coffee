@@ -1,0 +1,122 @@
+{
+  "escenario": "Actualización del Plan Financiero 2027 presentada el 27 de agosto de 2026. La columna Act. PF excluye los ingresos de política pendientes de aprobación y mantiene las obligaciones y la austeridad incorporadas en esa actualización. La exposición de motivos de octubre conserva este diagnóstico sin las medidas adicionales.",
+  "fuentes": {
+    "anexo": {
+      "titulo": "Ministerio de Hacienda y Crédito Público. Anexo al mensaje presidencial, PGN 2027 reformulado",
+      "fecha": "2026-08-27",
+      "url": "https://www.pte.gov.co/documents/d/pte/2-anexo-al-mensaje",
+      "indice": "https://www.pte.gov.co/presupuesto-general-nacion/programacion/2027/proyecto",
+      "sha256": "b69e8d980e7e91f8b63680976fe9072ce113404f68d29de2a5c41bce938f2b97"
+    },
+    "ley": {
+      "titulo": "Ministerio de Hacienda y Crédito Público. Exposición de motivos, proyecto 477 de 2026 Cámara",
+      "fecha": "2026-10-29",
+      "url": "https://www.camara.gov.co/wp-content/uploads/2026/11/proyectos-ley/publicaciones/proyecto-36548/P.L.477-2026C-Rescate-Economico.pdf#page=12",
+      "sha256": "78175776b1f10a12e7dea11a6964e7615c1cccb1de4d9b9b494ad82a1a4a24a9"
+    }
+  },
+  "unidad": "Miles de millones de pesos corrientes de Colombia, salvo indicación expresa. Las páginas corresponden al archivo PDF.",
+  "cuadros": {
+    "macro": {
+      "pagina_pdf": 33,
+      "cuadro": "1.1.1",
+      "cobertura": "Colombia"
+    },
+    "balance": {
+      "pagina_pdf": 205,
+      "cuadro": "2.3.4, columna 2027 Act. PF",
+      "cobertura": "GNC"
+    },
+    "tributos": {
+      "pagina_pdf": 50,
+      "cuadro": "1.5.3, columna 2027",
+      "cobertura": "Ingresos corrientes de la Nación. Los totales tributario y no tributario coinciden con el Plan Financiero del GNC."
+    },
+    "gasto": {
+      "pagina_pdf": 218,
+      "cuadro": "2.4.6, columna final",
+      "cobertura": "GNC, una vez homologado el presupuesto al Plan Financiero y deducidas las amortizaciones"
+    },
+    "pgn": {
+      "pagina_pdf": 57,
+      "cuadro": "1.6.1",
+      "cobertura": "PGN. Apropiaciones programadas"
+    },
+    "transf": {
+      "pagina_pdf": 61,
+      "cuadro": "Sección 1.6.1.3",
+      "cobertura": "PGN. El texto publica las pensiones y la salud a décimas de billón"
+    },
+    "sgp": {
+      "pagina_pdf": 64,
+      "cuadro": "1.6.2",
+      "cobertura": "PGN. Apropiaciones SGP"
+    }
+  },
+  "partidas": {
+    "macro": {
+      "pib_mercado": 2124428
+    },
+    "balance": {
+      "ingreso": 328766,
+      "tributarios": 298170,
+      "dian": 296723,
+      "no_dian": 1447,
+      "no_tributarios": 900,
+      "fondos": 5066,
+      "capital_recursos": 24630,
+      "rendimientos": 0,
+      "excedentes": 20741,
+      "reintegros": 3889,
+      "primario": 424448,
+      "intereses": 104727,
+      "gasto": 529175,
+      "balance_primario": -95683,
+      "balance_total": -200410
+    },
+    "gasto": {
+      "funcionamiento": 376450,
+      "inversion": 47998
+    },
+    "tributos": {
+      "renta": 138535,
+      "patrimonio": 1326,
+      "simple": 4087,
+      "iva_interno": 78502,
+      "iva_externo": 34324,
+      "consumo": 5374,
+      "arancel": 10439,
+      "gmf": 19883,
+      "gasolina": 497,
+      "carbono": 227,
+      "timbre_salidas": 831,
+      "turismo": 470,
+      "timbre": 642,
+      "metales": 149,
+      "ultraprocesados": 1544,
+      "plasticos": 158,
+      "bebidas": 1184,
+      "catatumbo": 0,
+      "extraccion": 0
+    },
+    "pgn": {
+      "personal_pgn": 72289,
+      "bienes_pgn": 17882,
+      "transferencias_pgn": 297565,
+      "inversion_pgn": 86960
+    },
+    "transf": {
+      "pensiones_pgn": 96000,
+      "salud_pgn": 49900,
+      "otras_transf_pgn": 55500
+    },
+    "sgp": {
+      "sgp_pgn": 96122
+    }
+  },
+  "notas": [
+    "El cuadro 2.4.1 redondea el gasto total y primario un millardo por encima del 2.3.4. Se conserva el 2.3.4 para agregados y balances. El monto oficial del balance total y del primario difiere un millardo de la resta de los componentes redondeados en ese cuadro.",
+    "El cuadro 1.5.3 desagrega los impuestos de la misma actualización. El IVA total se deriva sumando IVA interno y externo. Los recursos de capital del Plan Financiero son ingresos fiscales. El crédito y las amortizaciones se tratan como financiamiento.",
+    "La nómina, los bienes, las transferencias y la inversión del PGN son información presupuestal complementaria. Sus partidas no se añaden al gasto del GNC. Los conceptos SGP, pensiones y salud están incluidos en el total de transferencias del PGN."
+  ]
+}

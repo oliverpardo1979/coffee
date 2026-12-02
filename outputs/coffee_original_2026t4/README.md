@@ -27,6 +27,14 @@ La búsqueda reproducible evaluó 54 aproximaciones iniciales. Encontró siete t
 
 Desde la raíz del repositorio, `python scripts/resolver_equilibrio_largo_plazo.py` reproduce el equilibrio y `python scripts/graficar_meta_exacta.py` genera la figura. [Trayectoria trimestral](inversion_residual/trayectoria.csv) · [Gráfica de balance, inversión e IVA](inversion_residual/balance_e_inversion.png) · [Asignación de referencia completa](inversion_residual/referencia.npz)
 
+### Cuentas fiscales de 2027 y Plan Financiero del GNC
+
+La comparación utiliza la trayectoria de referencia ya verificada y la actualización del Plan Financiero de agosto de 2026. La exposición de motivos de octubre conserva esa actualización como punto de partida del escenario sin ley de rescate. El Ministerio proyecta un balance primario de −4,50 % y un balance total de −9,43 % del PIB. En COFFEE son −2,65 % y −9,74 %. Los porcentajes se calculan con el PIB anual a precios de mercado de cada escenario, a partir de montos sin redondear a décimas de billón. En COFFEE, el PIB de comparación incluye el gravamen selectivo al consumo.
+
+El modelo contiene una sola autoridad fiscal. La deuda y la regla se refieren al GNC y la calibración del capital cubre al gobierno general. Los giros del SGP, las pensiones y el aseguramiento en salud se muestran con su cobertura presupuestal. En la contabilidad de COFFEE la transferencia directa sólo llega a los hogares restringidos. El gravamen de suma fija agrupa ingresos tributarios y no tributarios.
+
+Desde la raíz del repositorio, `python scripts/comparar_fisco_2027_mhcp.py` reconstruye los cuatro trimestres en pesos, verifica las identidades y los indicadores de la trayectoria publicada y contrasta el resultado con los cuadros 1.1.1, 1.5.3, 2.3.4 y 2.4.6. [Cifras y detalle por rubro](inversion_residual/comparacion_mhcp_2027.json) · [Fuentes oficiales y definiciones](fuentes_20261130/minhacienda_plan_financiero_2027.json) · [Cuadro del manuscrito](https://oliverpardoeconomia.com/investigacion/coffee#fisco-2027-mhcp)
+
 ## Ejercicio anterior con rebajas de IVA
 
 El período inicial es la apertura de 2027-T1. El [archivo de condiciones iniciales](meta_exacta/apertura_2027t1.json) reúne los 28 valores heredados con su fecha y fuente, las sendas externas y fiscales y las variables contemporáneas que resuelve el algoritmo. El cierre de diciembre aporta los saldos en sus unidades de origen. La inversión de T1, el tipo de cambio de T1 y el PIB de T1 determinan las valoraciones y los saldos de fin de marzo. El archivo de apertura puede reproducirse antes de resolver la trayectoria con `python scripts/apertura_2027t1.py`.

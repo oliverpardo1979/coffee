@@ -1,0 +1,456 @@
+{
+  "unidad": "Billones de pesos corrientes de 2027 (10^12 COP). Balance positivo indica superávit.",
+  "trimestres_coffee": [
+    "2027-T1",
+    "2027-T2",
+    "2027-T3",
+    "2027-T4"
+  ],
+  "denominadores": "La comparación usa el PIB de cada escenario a precios de mercado. En COFFEE se añade el impuesto selectivo al PIB de la regla. El PIB publicado del Ministerio figura en su cuadro 1.1.1.",
+  "referencia_coffee": "transicion_26",
+  "fuente_mhcp": "fuentes_20261130/minhacienda_plan_financiero_2027.json",
+  "rubros": {
+    "pib_modelo": {
+      "coffee_trimestres_billones": [
+        483.22664441,
+        485.77657296,
+        488.66541088,
+        499.41952956
+      ],
+      "coffee_anual_billones": 1957.0881578,
+      "coffee_pct_pib_mercado": 99.89996872,
+      "coffee_pct_pib_modelo": 100.0
+    },
+    "pib_mercado": {
+      "coffee_trimestres_billones": [
+        483.70651229,
+        486.26035063,
+        489.1560975,
+        499.92485792
+      ],
+      "coffee_anual_billones": 1959.04781833,
+      "coffee_pct_pib_mercado": 100.0,
+      "coffee_pct_pib_modelo": 100.10013144,
+      "mhcp_anual_billones": 2124.428,
+      "mhcp_pct_pib": 100.0
+    },
+    "ingreso": {
+      "coffee_trimestres_billones": [
+        86.40138431,
+        87.05408382,
+        85.01635735,
+        86.49234168
+      ],
+      "coffee_anual_billones": 344.96416716,
+      "coffee_pct_pib_mercado": 17.60876707,
+      "coffee_pct_pib_modelo": 17.62639898,
+      "mhcp_anual_billones": 328.766,
+      "mhcp_pct_pib": 15.47550682,
+      "diferencia_pp_del_pib": 2.13326
+    },
+    "tributos_explicitos": {
+      "coffee_trimestres_billones": [
+        66.35420949,
+        65.32081489,
+        64.37439047,
+        64.96418863
+      ],
+      "coffee_anual_billones": 261.01360347,
+      "coffee_pct_pib_mercado": 13.32349323,
+      "coffee_pct_pib_modelo": 13.33683424
+    },
+    "iva": {
+      "coffee_trimestres_billones": [
+        30.42765822,
+        30.09189266,
+        30.04683108,
+        30.66871288
+      ],
+      "coffee_anual_billones": 121.23509485,
+      "coffee_pct_pib_mercado": 6.18847042,
+      "coffee_pct_pib_modelo": 6.19466703,
+      "mhcp_anual_billones": 112.826,
+      "mhcp_pct_pib": 5.31088839
+    },
+    "iva_interno": {
+      "coffee_trimestres_billones": [
+        25.62819843,
+        25.42791781,
+        25.42563265,
+        25.97877007
+      ],
+      "coffee_anual_billones": 102.46051897,
+      "coffee_pct_pib_mercado": 5.23011833,
+      "coffee_pct_pib_modelo": 5.23535532,
+      "mhcp_anual_billones": 78.502,
+      "mhcp_pct_pib": 3.69520643
+    },
+    "iva_externo": {
+      "coffee_trimestres_billones": [
+        4.79945979,
+        4.66397484,
+        4.62119843,
+        4.68994281
+      ],
+      "coffee_anual_billones": 18.77457587,
+      "coffee_pct_pib_mercado": 0.9583521,
+      "coffee_pct_pib_modelo": 0.95931171,
+      "mhcp_anual_billones": 34.324,
+      "mhcp_pct_pib": 1.61568196
+    },
+    "renta": {
+      "coffee_trimestres_billones": [
+        32.65424966,
+        32.04867207,
+        31.17065515,
+        31.08157869
+      ],
+      "coffee_anual_billones": 126.95515556,
+      "coffee_pct_pib_mercado": 6.4804521,
+      "coffee_pct_pib_modelo": 6.48694107,
+      "mhcp_anual_billones": 138.535,
+      "mhcp_pct_pib": 6.52104943
+    },
+    "renta_laboral": {
+      "coffee_trimestres_billones": [
+        5.33092921,
+        5.31276983,
+        5.31968081,
+        5.46918262
+      ],
+      "coffee_anual_billones": 21.43256248,
+      "coffee_pct_pib_mercado": 1.09402957,
+      "coffee_pct_pib_modelo": 1.09512504
+    },
+    "renta_firmas": {
+      "coffee_trimestres_billones": [
+        27.17253418,
+        26.57689608,
+        25.68699316,
+        25.44387562
+      ],
+      "coffee_anual_billones": 104.88029903,
+      "coffee_pct_pib_mercado": 5.3536365,
+      "coffee_pct_pib_modelo": 5.35899717
+    },
+    "renta_dividendos": {
+      "coffee_trimestres_billones": [
+        0.15078627,
+        0.15900616,
+        0.16398118,
+        0.16852044
+      ],
+      "coffee_anual_billones": 0.64229405,
+      "coffee_pct_pib_mercado": 0.03278603,
+      "coffee_pct_pib_modelo": 0.03281886
+    },
+    "consumo": {
+      "coffee_trimestres_billones": [
+        0.47986788,
+        0.48377767,
+        0.49068661,
+        0.50532836
+      ],
+      "coffee_anual_billones": 1.95966053,
+      "coffee_pct_pib_mercado": 0.10003128,
+      "coffee_pct_pib_modelo": 0.10013144,
+      "mhcp_anual_billones": 5.374,
+      "mhcp_pct_pib": 0.25296221
+    },
+    "arancel": {
+      "coffee_trimestres_billones": [
+        2.79243373,
+        2.69647249,
+        2.66621762,
+        2.70856869
+      ],
+      "coffee_anual_billones": 10.86369253,
+      "coffee_pct_pib_mercado": 0.55453943,
+      "coffee_pct_pib_modelo": 0.55509469,
+      "mhcp_anual_billones": 10.439,
+      "mhcp_pct_pib": 0.49137933
+    },
+    "petroleo": {
+      "coffee_trimestres_billones": [
+        5.65229667,
+        7.18848058,
+        5.92374519,
+        6.49004014
+      ],
+      "coffee_anual_billones": 25.25456259,
+      "coffee_pct_pib_mercado": 1.28912436,
+      "coffee_pct_pib_modelo": 1.29041518
+    },
+    "suma_fija": {
+      "coffee_trimestres_billones": [
+        14.39487814,
+        14.54478835,
+        14.71822169,
+        15.03811292
+      ],
+      "coffee_anual_billones": 58.6960011,
+      "coffee_pct_pib_mercado": 2.99614948,
+      "coffee_pct_pib_modelo": 2.99914957
+    },
+    "primario": {
+      "coffee_trimestres_billones": [
+        102.97834446,
+        100.04075402,
+        96.9201712,
+        96.87078078
+      ],
+      "coffee_anual_billones": 396.81005047,
+      "coffee_pct_pib_mercado": 20.25525088,
+      "coffee_pct_pib_modelo": 20.27553275,
+      "mhcp_anual_billones": 424.448,
+      "mhcp_pct_pib": 19.97940151,
+      "diferencia_pp_del_pib": 0.275849
+    },
+    "compras": {
+      "coffee_trimestres_billones": [
+        71.47995606,
+        72.06964887,
+        72.75283309,
+        74.26878936
+      ],
+      "coffee_anual_billones": 290.57122738,
+      "coffee_pct_pib_mercado": 14.83226824,
+      "coffee_pct_pib_modelo": 14.84712
+    },
+    "transferencias_hogares": {
+      "coffee_trimestres_billones": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "coffee_anual_billones": 0.0,
+      "coffee_pct_pib_mercado": 0.0,
+      "coffee_pct_pib_modelo": 0.0
+    },
+    "inversion": {
+      "coffee_trimestres_billones": [
+        31.4983884,
+        27.97110515,
+        24.16733811,
+        22.60199142
+      ],
+      "coffee_anual_billones": 106.23882308,
+      "coffee_pct_pib_mercado": 5.42298264,
+      "coffee_pct_pib_modelo": 5.42841275,
+      "mhcp_anual_billones": 47.998,
+      "mhcp_pct_pib": 2.25933757
+    },
+    "intereses": {
+      "coffee_trimestres_billones": [
+        32.48562145,
+        26.79551977,
+        36.36031977,
+        43.29001976
+      ],
+      "coffee_anual_billones": 138.93148075,
+      "coffee_pct_pib_mercado": 7.09178609,
+      "coffee_pct_pib_modelo": 7.0988872,
+      "mhcp_anual_billones": 104.727,
+      "mhcp_pct_pib": 4.92965636,
+      "diferencia_pp_del_pib": 2.16213
+    },
+    "interes_interno": {
+      "coffee_trimestres_billones": [
+        27.9306008,
+        20.92475825,
+        29.96701336,
+        36.22153528
+      ],
+      "coffee_anual_billones": 115.04390769,
+      "coffee_pct_pib_mercado": 5.87244,
+      "coffee_pct_pib_modelo": 5.87832016
+    },
+    "interes_externo": {
+      "coffee_trimestres_billones": [
+        4.55502065,
+        5.87076152,
+        6.39330641,
+        7.06848448
+      ],
+      "coffee_anual_billones": 23.88757306,
+      "coffee_pct_pib_mercado": 1.21934609,
+      "coffee_pct_pib_modelo": 1.22056704
+    },
+    "gasto": {
+      "coffee_trimestres_billones": [
+        135.46396591,
+        126.83627379,
+        133.28049097,
+        140.16080054
+      ],
+      "coffee_anual_billones": 535.74153122,
+      "coffee_pct_pib_mercado": 27.34703697,
+      "coffee_pct_pib_modelo": 27.37441996,
+      "mhcp_anual_billones": 529.175,
+      "mhcp_pct_pib": 24.90905787,
+      "diferencia_pp_del_pib": 2.437979
+    },
+    "balance_primario": {
+      "coffee_trimestres_billones": [
+        -16.57696015,
+        -12.98667021,
+        -11.90381385,
+        -10.3784391
+      ],
+      "coffee_anual_billones": -51.84588331,
+      "coffee_pct_pib_mercado": -2.64648381,
+      "coffee_pct_pib_modelo": -2.64913377,
+      "mhcp_anual_billones": -95.683,
+      "mhcp_pct_pib": -4.50394177,
+      "diferencia_pp_del_pib": 1.857458
+    },
+    "balance_total": {
+      "coffee_trimestres_billones": [
+        -49.0625816,
+        -39.78218998,
+        -48.26413362,
+        -53.66845886
+      ],
+      "coffee_anual_billones": -190.77736406,
+      "coffee_pct_pib_mercado": -9.7382699,
+      "coffee_pct_pib_modelo": -9.74802097,
+      "mhcp_anual_billones": -200.41,
+      "mhcp_pct_pib": -9.43359813,
+      "diferencia_pp_del_pib": -0.304672
+    },
+    "tributarios": {
+      "mhcp_anual_billones": 298.17,
+      "mhcp_pct_pib": 14.03530739
+    },
+    "dian": {
+      "mhcp_anual_billones": 296.723,
+      "mhcp_pct_pib": 13.96719493
+    },
+    "no_dian": {
+      "mhcp_anual_billones": 1.447,
+      "mhcp_pct_pib": 0.06811245
+    },
+    "no_tributarios": {
+      "mhcp_anual_billones": 0.9,
+      "mhcp_pct_pib": 0.04236434
+    },
+    "fondos": {
+      "mhcp_anual_billones": 5.066,
+      "mhcp_pct_pib": 0.23846419
+    },
+    "capital_recursos": {
+      "mhcp_anual_billones": 24.63,
+      "mhcp_pct_pib": 1.1593709
+    },
+    "rendimientos": {
+      "mhcp_anual_billones": 0.0,
+      "mhcp_pct_pib": 0.0
+    },
+    "excedentes": {
+      "mhcp_anual_billones": 20.741,
+      "mhcp_pct_pib": 0.97630986
+    },
+    "reintegros": {
+      "mhcp_anual_billones": 3.889,
+      "mhcp_pct_pib": 0.18306104
+    },
+    "funcionamiento": {
+      "mhcp_anual_billones": 376.45,
+      "mhcp_pct_pib": 17.72006394
+    },
+    "patrimonio": {
+      "mhcp_anual_billones": 1.326,
+      "mhcp_pct_pib": 0.0624168
+    },
+    "simple": {
+      "mhcp_anual_billones": 4.087,
+      "mhcp_pct_pib": 0.1923812
+    },
+    "gmf": {
+      "mhcp_anual_billones": 19.883,
+      "mhcp_pct_pib": 0.93592252
+    },
+    "gasolina": {
+      "mhcp_anual_billones": 0.497,
+      "mhcp_pct_pib": 0.02339453
+    },
+    "carbono": {
+      "mhcp_anual_billones": 0.227,
+      "mhcp_pct_pib": 0.01068523
+    },
+    "timbre_salidas": {
+      "mhcp_anual_billones": 0.831,
+      "mhcp_pct_pib": 0.03911641
+    },
+    "turismo": {
+      "mhcp_anual_billones": 0.47,
+      "mhcp_pct_pib": 0.0221236
+    },
+    "timbre": {
+      "mhcp_anual_billones": 0.642,
+      "mhcp_pct_pib": 0.0302199
+    },
+    "metales": {
+      "mhcp_anual_billones": 0.149,
+      "mhcp_pct_pib": 0.00701365
+    },
+    "ultraprocesados": {
+      "mhcp_anual_billones": 1.544,
+      "mhcp_pct_pib": 0.07267839
+    },
+    "plasticos": {
+      "mhcp_anual_billones": 0.158,
+      "mhcp_pct_pib": 0.0074373
+    },
+    "bebidas": {
+      "mhcp_anual_billones": 1.184,
+      "mhcp_pct_pib": 0.05573265
+    },
+    "catatumbo": {
+      "mhcp_anual_billones": 0.0,
+      "mhcp_pct_pib": 0.0
+    },
+    "extraccion": {
+      "mhcp_anual_billones": 0.0,
+      "mhcp_pct_pib": 0.0
+    },
+    "personal_pgn": {
+      "mhcp_anual_billones": 72.289,
+      "mhcp_pct_pib": 3.40275123
+    },
+    "bienes_pgn": {
+      "mhcp_anual_billones": 17.882,
+      "mhcp_pct_pib": 0.84173246
+    },
+    "transferencias_pgn": {
+      "mhcp_anual_billones": 297.565,
+      "mhcp_pct_pib": 14.00682913
+    },
+    "inversion_pgn": {
+      "mhcp_anual_billones": 86.96,
+      "mhcp_pct_pib": 4.09333712
+    },
+    "pensiones_pgn": {
+      "mhcp_anual_billones": 96.0,
+      "mhcp_pct_pib": 4.51886343
+    },
+    "salud_pgn": {
+      "mhcp_anual_billones": 49.9,
+      "mhcp_pct_pib": 2.34886755
+    },
+    "otras_transf_pgn": {
+      "mhcp_anual_billones": 55.5,
+      "mhcp_pct_pib": 2.61246792
+    },
+    "sgp_pgn": {
+      "mhcp_anual_billones": 96.122,
+      "mhcp_pct_pib": 4.52460615
+    }
+  },
+  "interpretacion": [
+    "IVA, renta, arancel, selectivo e inversión se yuxtaponen como conceptos afines con bases, perímetros o criterios de registro distintos. El IVA interno/externo de COFFEE se clasifica por bien y el de Hacienda por lugar de recaudo.",
+    "La renta laboral, de firmas/capital y sobre dividendos suma la partida renta de COFFEE. Se excluyen la participación estatal en el petróleo y el gravamen de suma fija. Este último agrupa tributos y recursos no tributarios sin asignación observable por concepto.",
+    "Las compras de consumo e inversión de COFFEE son usos finales. La transferencia explícita se limita a los hogares restringidos. Funcionamiento del GNC incluye transferencias. Las partidas terminadas en _pgn son apropiaciones del PGN, con cobertura propia."
+  ]
+}
