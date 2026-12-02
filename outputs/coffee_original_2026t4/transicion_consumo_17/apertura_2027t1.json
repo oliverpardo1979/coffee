@@ -1,0 +1,346 @@
+{
+  "periodo_inicial": "2027-T1",
+  "momento": "Antes de las decisiones del trimestre",
+  "corte_de_informacion": "2026-11-30",
+  "estado_inicial": {
+    "y": 1.023763364558041,
+    "pd": 1.0618133284699354,
+    "pf": 0.41761597281412366,
+    "k": 11.396280563137974,
+    "kg": 0.4871191709710813,
+    "I": 0.20675078173179742,
+    "deficit_primario": 0.04657032208241584,
+    "tau_vat": 0.0571,
+    "R": 1.0293109369966174,
+    "Rf": 1.0154,
+    "y1": 1.0305822399720546,
+    "y2": 1.0455613977241047,
+    "y3": 1.0376641467878087,
+    "ipc_relativo": 1.0362504224861269,
+    "pid": 1.0148452342482093,
+    "pif": 0.9907457687534497,
+    "Z": 0.9411487711300012,
+    "b": 1.9291268911018897,
+    "bgf": 0.6074238199413835,
+    "bf": -0.06527521284382737,
+    "u": -0.0010384799636895584,
+    "md": 0.07715682256437166,
+    "v": 1.13348978932974,
+    "w": 1.3766292032596439,
+    "piw": 1.0095733503464663,
+    "oil3": 0.03405617669740279,
+    "oil2": 0.043311980787294466,
+    "oil1": 0.03569170634635414
+  },
+  "medicion_por_estado": {
+    "k": {
+      "grupo": "Capital instalado",
+      "periodo": "2026-T4",
+      "definicion": "Capital privado y público productivo, en unidades de inversión por unidad de tendencia.",
+      "fuente": "capital_productivo.md"
+    },
+    "kg": {
+      "grupo": "Capital instalado",
+      "periodo": "2026-T4",
+      "definicion": "Capital privado y público productivo, en unidades de inversión por unidad de tendencia.",
+      "fuente": "capital_productivo.md"
+    },
+    "b": {
+      "grupo": "Deuda pública",
+      "periodo": "2026-T4",
+      "definicion": "Bonos públicos internos en unidades domésticas y externos en unidades extranjeras, por unidad de tendencia.",
+      "fuente": "deuda_y_activos.md"
+    },
+    "bgf": {
+      "grupo": "Deuda pública",
+      "periodo": "2026-T4",
+      "definicion": "Bonos públicos internos en unidades domésticas y externos en unidades extranjeras, por unidad de tendencia.",
+      "fuente": "deuda_y_activos.md"
+    },
+    "bf": {
+      "grupo": "Posición externa privada",
+      "periodo": "2026-T4",
+      "definicion": "Activos externos netos privados en unidades extranjeras por unidad de tendencia.",
+      "fuente": "posicion_externa.md"
+    },
+    "R": {
+      "grupo": "Rendimientos contratados",
+      "periodo": "2026-T4",
+      "definicion": "Factores brutos trimestrales interno y externo aplicables a posiciones heredadas.",
+      "fuente": "estado_2026t4.json"
+    },
+    "Rf": {
+      "grupo": "Rendimientos contratados",
+      "periodo": "2026-T4",
+      "definicion": "Factores brutos trimestrales interno y externo aplicables a posiciones heredadas.",
+      "fuente": "estado_2026t4.json"
+    },
+    "deficit_primario": {
+      "grupo": "Regla fiscal",
+      "periodo": "2026-T4",
+      "definicion": "Déficit primario desestacionalizado sobre el PIB del trimestre y tarifa efectiva de IVA heredada, ambos en fracción. La tarifa heredada se estimó sobre cuatro trimestres.",
+      "fuente": "balance_primario_iva.md"
+    },
+    "tau_vat": {
+      "grupo": "Regla fiscal",
+      "periodo": "2026-T1 a 2026-T4",
+      "definicion": "Déficit primario desestacionalizado sobre el PIB del trimestre y tarifa efectiva de IVA heredada, ambos en fracción. La tarifa heredada se estimó sobre cuatro trimestres.",
+      "fuente": "balance_primario_iva.md"
+    },
+    "y": {
+      "grupo": "Actividad pasada",
+      "periodo": "2026-T4",
+      "definicion": "PIB antes del impuesto selectivo, deflactado por IPC y dividido por la tendencia de cada trimestre.",
+      "fuente": "estados_heredados.md"
+    },
+    "y1": {
+      "grupo": "Actividad pasada",
+      "periodo": "2026-T3",
+      "definicion": "PIB antes del impuesto selectivo, deflactado por IPC y dividido por la tendencia de cada trimestre.",
+      "fuente": "estados_heredados.md"
+    },
+    "y2": {
+      "grupo": "Actividad pasada",
+      "periodo": "2026-T2",
+      "definicion": "PIB antes del impuesto selectivo, deflactado por IPC y dividido por la tendencia de cada trimestre.",
+      "fuente": "estados_heredados.md"
+    },
+    "y3": {
+      "grupo": "Actividad pasada",
+      "periodo": "2026-T1",
+      "definicion": "PIB antes del impuesto selectivo, deflactado por IPC y dividido por la tendencia de cada trimestre.",
+      "fuente": "estados_heredados.md"
+    },
+    "I": {
+      "grupo": "Inversión y materiales",
+      "periodo": "2026-T4",
+      "definicion": "Inversión privada e insumos intermedios importados en volumen por unidad de tendencia. Entran rezagados en los costos de ajuste.",
+      "fuente": "estado_2026t4.json"
+    },
+    "md": {
+      "grupo": "Inversión y materiales",
+      "periodo": "2026-T4",
+      "definicion": "Inversión privada e insumos intermedios importados en volumen por unidad de tendencia. Entran rezagados en los costos de ajuste.",
+      "fuente": "estado_2026t4.json"
+    },
+    "v": {
+      "grupo": "Salarios",
+      "periodo": "2026-T4",
+      "definicion": "Salario real recibido por el hogar y costo laboral real pagado por la firma. Para el segundo se usa el costo por hora con referencia 2017–2019.",
+      "fuente": "salario_por_hora/verificacion.json"
+    },
+    "w": {
+      "grupo": "Salarios",
+      "periodo": "2026-T4",
+      "definicion": "Salario real recibido por el hogar y costo laboral real pagado por la firma. Para el segundo se usa el costo por hora con referencia 2017–2019.",
+      "fuente": "salario_por_hora/verificacion.json"
+    },
+    "pd": {
+      "grupo": "Precios relativos",
+      "periodo": "2026-T4",
+      "definicion": "Precios doméstico e importado antes de IVA, relativos al IPC.",
+      "fuente": "capital_productivo.md"
+    },
+    "pf": {
+      "grupo": "Precios relativos",
+      "periodo": "2026-T4",
+      "definicion": "Precios doméstico e importado antes de IVA, relativos al IPC.",
+      "fuente": "capital_productivo.md"
+    },
+    "pid": {
+      "grupo": "Indexación",
+      "periodo": "2026-T4",
+      "definicion": "Factores brutos de inflación trimestral doméstica, importada y salarial.",
+      "fuente": "estados_heredados.md"
+    },
+    "pif": {
+      "grupo": "Indexación",
+      "periodo": "2026-T4",
+      "definicion": "Factores brutos de inflación trimestral doméstica, importada y salarial.",
+      "fuente": "estados_heredados.md"
+    },
+    "piw": {
+      "grupo": "Indexación",
+      "periodo": "2026-T4",
+      "definicion": "Factores brutos de inflación trimestral doméstica, importada y salarial.",
+      "fuente": "estados_heredados.md"
+    },
+    "Z": {
+      "grupo": "Cambio real e IPC",
+      "periodo": "2026-T4",
+      "definicion": "Cambio real con el exterior e IPC relativo a su senda de referencia.",
+      "fuente": "estados_heredados.md"
+    },
+    "ipc_relativo": {
+      "grupo": "Cambio real e IPC",
+      "periodo": "2026-T4",
+      "definicion": "Cambio real con el exterior e IPC relativo a su senda de referencia.",
+      "fuente": "estados_heredados.md"
+    },
+    "oil1": {
+      "grupo": "Ingresos petroleros diferidos",
+      "periodo": "2026-T3",
+      "definicion": "Valor de producción acumulado en las unidades de T4. El valor de producción de T4 entra por el cambio heredado y la dotación petrolera previa del programa.",
+      "fuente": "programa_fiscal_2027.md"
+    },
+    "oil2": {
+      "grupo": "Ingresos petroleros diferidos",
+      "periodo": "2026-T2",
+      "definicion": "Valor de producción acumulado en las unidades de T4. El valor de producción de T4 entra por el cambio heredado y la dotación petrolera previa del programa.",
+      "fuente": "programa_fiscal_2027.md"
+    },
+    "oil3": {
+      "grupo": "Ingresos petroleros diferidos",
+      "periodo": "2026-T1",
+      "definicion": "Valor de producción acumulado en las unidades de T4. El valor de producción de T4 entra por el cambio heredado y la dotación petrolera previa del programa.",
+      "fuente": "programa_fiscal_2027.md"
+    },
+    "u": {
+      "grupo": "Riesgo",
+      "periodo": "2026-T4",
+      "definicion": "Componente persistente de la prima externa, en logaritmos.",
+      "fuente": "estados_heredados.md"
+    }
+  },
+  "directorio_de_las_fuentes": "outputs/coffee_original_2026t4",
+  "calibracion_estructural": "outputs/steady_state_g26_r31/solution.json",
+  "politica_fiscal": {
+    "balance": "primario, igualdad en cada trimestre",
+    "instrumentos": "La inversión puede superar el programa. Con inversión positiva se mantiene el IVA heredado. Solo se sube la tarifa para cubrir un faltante con inversión cero.",
+    "regla_ecuacion_48": {
+      "rho_D": 0.2,
+      "rho_PIB": 0.11900296211933109,
+      "rho_B": 0.0575,
+      "rho_oil": 0.0
+    },
+    "inversion_y_referencias": [
+      {
+        "desde": "2027-T1",
+        "inversion_programada": 0.02316042187907465,
+        "deficit_tendencial": 0.027,
+        "pib_referencia": 1.0619426890435988,
+        "deuda_pib_referencia_previa": 2.3,
+        "factor_petroleo_previo": 1.0,
+        "inflacion_referencia_bruta": 1.0074170717777329,
+        "dotacion_petrolera_relativa": 0.6806420574342151,
+        "dotacion_petrolera_relativa_previa": 0.6806420574342151
+      },
+      {
+        "desde": "2028-T1",
+        "inversion_programada": 0.023870316409305987,
+        "deficit_tendencial": 0.019550740529832772,
+        "pib_referencia": 1.0619426890435988,
+        "deuda_pib_referencia_previa": 2.3,
+        "factor_petroleo_previo": 1.0,
+        "inflacion_referencia_bruta": 1.0074170717777329,
+        "dotacion_petrolera_relativa": 0.7604815430756613,
+        "dotacion_petrolera_relativa_previa": 0.6806420574342151
+      },
+      {
+        "desde": "2028-T2",
+        "inversion_programada": 0.024580210939537325,
+        "deficit_tendencial": 0.01210148105966554,
+        "pib_referencia": 1.0619426890435988,
+        "deuda_pib_referencia_previa": 2.3,
+        "factor_petroleo_previo": 1.0,
+        "inflacion_referencia_bruta": 1.0074170717777329,
+        "dotacion_petrolera_relativa": 0.8403210287171076,
+        "dotacion_petrolera_relativa_previa": 0.7604815430756613
+      },
+      {
+        "desde": "2028-T3",
+        "inversion_programada": 0.02529010546976866,
+        "deficit_tendencial": 0.004652221589498313,
+        "pib_referencia": 1.0619426890435988,
+        "deuda_pib_referencia_previa": 2.3,
+        "factor_petroleo_previo": 1.0,
+        "inflacion_referencia_bruta": 1.0074170717777329,
+        "dotacion_petrolera_relativa": 0.9201605143585538,
+        "dotacion_petrolera_relativa_previa": 0.8403210287171076
+      },
+      {
+        "desde": "2028-T4",
+        "inversion_programada": 0.026,
+        "deficit_tendencial": -0.0027970378806689185,
+        "pib_referencia": 1.0619426890435988,
+        "deuda_pib_referencia_previa": 2.3,
+        "factor_petroleo_previo": 1.0,
+        "inflacion_referencia_bruta": 1.0074170717777329,
+        "dotacion_petrolera_relativa": 1.0,
+        "dotacion_petrolera_relativa_previa": 0.9201605143585538
+      },
+      {
+        "desde": "2029-T1",
+        "inversion_programada": 0.026,
+        "deficit_tendencial": -0.0027970378806689185,
+        "pib_referencia": 1.0619426890435988,
+        "deuda_pib_referencia_previa": 2.3,
+        "factor_petroleo_previo": 1.0,
+        "inflacion_referencia_bruta": 1.0074170717777329,
+        "dotacion_petrolera_relativa": 1.0,
+        "dotacion_petrolera_relativa_previa": 1.0
+      }
+    ],
+    "continuacion": "La última fila del programa se mantiene en adelante.",
+    "compras_publicas_en_volumen_por_unidad_de_tendencia": 0.1465118088621036,
+    "transferencia_directa_real_a_hogares_restringidos": 0,
+    "gravamen_fijo_real_sobre_hogares_optimizadores": 0.028388359832272055,
+    "origen_de_las_tres_partidas": "Calibración estacionaria. La identificación de estas tres partidas con los compromisos de enero sigue pendiente."
+  },
+  "escenario_externo": {
+    "pago_integro": true,
+    "innovaciones_desde_2027t1": 0.0,
+    "expectativas": "Previsión perfecta",
+    "prima": "Ecuación 53 con deuda pública interna",
+    "factor_bruto_tasa_mundial": 1.0113639331399655,
+    "factor_bruto_inflacion_externa": 1.0074170717777329
+  },
+  "variables_contemporaneas_del_sistema": [
+    "co",
+    "v",
+    "w",
+    "yd",
+    "md",
+    "rk",
+    "mc",
+    "pd",
+    "pf",
+    "I",
+    "k",
+    "q",
+    "ig",
+    "kg",
+    "b",
+    "bgf",
+    "bf",
+    "Z",
+    "Pi",
+    "R",
+    "Rf",
+    "pg",
+    "pid",
+    "pif",
+    "piw",
+    "oil1",
+    "oil2",
+    "oil3",
+    "oil4",
+    "y",
+    "y1",
+    "y2",
+    "y3",
+    "y4",
+    "F1",
+    "F2",
+    "F3",
+    "u",
+    "tau_vat",
+    "deficit_primario",
+    "ipc_relativo"
+  ],
+  "consumo_publico_desde_2027t1": {
+    "nivel_real_por_unidad_de_tendencia": 0.1465118088621036,
+    "caso": "consumo_17_iva_de_referencia",
+    "fuente": "inversion_residual/calibracion_gasto_largo_plazo.json"
+  }
+}
