@@ -6,6 +6,29 @@ La aplicación usa la ecuación fiscal publicada y añade un orden de instrument
 
 ## Meta trimestral de balance primario
 
+Desde la apertura de 2027-T1 el balance primario realizado iguala la meta de la ecuación 48. La inversión bruta puede superar el monto programado y tiene piso en cero. Si aún falta ajuste al llegar a ese piso, sube el IVA. La tarifa efectiva de cada trimestre pasa a ser la heredada en el siguiente. Se conserva el pago íntegro y la senda externa de referencia. [Apertura con 28 estados](inversion_residual/apertura_2027t1.json) · [Modelo](../../replication/coffee_primary_balance.py)
+
+| Trimestre | Meta y balance primario, % del PIB | Inversión, % del PIB | IVA efectivo, % |
+|---|---:|---:|---:|
+| 2026-T4, estimación de cierre | −4,66 | 2,32 | 5,71 |
+| 2027-T1 | −3,43 | 6,52 | 5,71 |
+| 2027-T2 | −2,67 | 5,76 | 5,71 |
+| 2027-T3 | −2,44 | 4,95 | 5,71 |
+| 2027-T4 | −2,08 | 4,53 | 5,71 |
+| 2028-T4 | 1,20 | 0,26 | 5,71 |
+| 2029-T1 | 1,74 | 0,00 | 5,82 |
+| 2029-T2 | 3,06 | 0,00 | 6,53 |
+| 2029-T3 | 2,27 | 0,87 | 6,53 |
+| Largo plazo | 0,24 | 4,08 | 6,53 |
+
+En 2026-T4 la tabla muestra el balance heredado. Desde 2027-T1 el balance es la meta endógena. En T1, con ingresos de 17,88 % del PIB y un balance de −3,43 %, el gasto primario asciende a 21,31 %. Las compras para consumo público y las transferencias suman 14,79 % del PIB. La diferencia permite invertir 6,52 %, frente al programa de 2,32 %. El recaudo de IVA es 6,30 % del PIB y se verifica por separado con los usos de bienes de los hogares, las firmas y el Gobierno. La calibración estacionaria de las compras, el gravamen fijo y las transferencias directas condiciona el resultado. [Conciliación de las cuentas](inversion_residual/conciliacion_t1.json)
+
+La búsqueda reproducible evaluó 54 aproximaciones iniciales. Encontró siete trayectorias distintas que cumplen las 41 ecuaciones y las pruebas de factibilidad, optimalidad local y transversalidad. Cada una converge a un punto fijo. En todas, el IVA efectivo se mantiene en 5,71 % durante 2027. El primer aumento ocurre en 2028-T3 en una trayectoria, en 2028-T4 en cuatro y en 2029-T1 en dos. La referencia se elige por la cercanía de la inflación de noviembre de 2027 a la mediana de la encuesta de Fedesarrollo y la bvc. El modelo arroja 4,46 % frente a 5,43 %. En la referencia, extender el horizonte de 1.536 a 2.048 trimestres cambia la trayectoria común en menos de 2 × 10⁻¹¹ en unidades escaladas. El mayor residuo de las 41 ecuaciones es inferior a 6 × 10⁻¹⁴. [Pruebas y resultados por trayectoria](inversion_residual/verificacion.json) · [Contraste de inflación](inversion_residual/contraste.csv)
+
+Desde la raíz del repositorio, `python scripts/resolver_equilibrio_largo_plazo.py` reproduce el equilibrio y `python scripts/graficar_meta_exacta.py` genera la figura. [Trayectoria trimestral](inversion_residual/trayectoria.csv) · [Gráfica de balance, inversión e IVA](inversion_residual/balance_e_inversion.png) · [Asignación de referencia completa](inversion_residual/referencia.npz)
+
+## Ejercicio anterior con rebajas de IVA
+
 El período inicial es la apertura de 2027-T1. El [archivo de condiciones iniciales](meta_exacta/apertura_2027t1.json) reúne los 28 valores heredados con su fecha y fuente, las sendas externas y fiscales y las variables contemporáneas que resuelve el algoritmo. El cierre de diciembre aporta los saldos en sus unidades de origen. La inversión de T1, el tipo de cambio de T1 y el PIB de T1 determinan las valoraciones y los saldos de fin de marzo. El archivo de apertura puede reproducirse antes de resolver la trayectoria con `python scripts/apertura_2027t1.py`.
 
 En cada solución se vuelven a evaluar las 41 ecuaciones del primer trimestre con sus valores contemporáneos de T1 y futuros de T2. Para comprobar que solo hacen falta los rezagos declarados, se retiran del vector previo los otros 13 valores que utiliza el programa para completar sus matrices. La prueba exige que todas las ecuaciones den el mismo residuo. Los resultados por trayectoria están bajo `primera_transicion` en el [archivo de verificación](meta_exacta/verificacion.json).
@@ -27,7 +50,7 @@ Estimamos para 2026-T4 ingresos de 15,85 % y gasto primario de 20,51 % del PIB d
 
 La inversión programada es 2,316 % del PIB trimestral. En T3 el faltante excede la inversión en 0,061 puntos del PIB. Ese remanente se recauda con el IVA sobre la base gravable de equilibrio. El balance anual se calcula sumando los flujos nominales antes de dividir por el PIB anual y da −2,41 %. La deuda bruta estacionaria de la referencia equivale a 57,48 % de cuatro veces el PIB del trimestre. La brecha absoluta entre balance reconstruido y meta es inferior a 2 × 10⁻¹⁴ puntos del PIB en todos los trimestres y equilibrios verificados.
 
-Desde la raíz del repositorio, `python scripts/resolver_equilibrio_largo_plazo.py` reproduce el cálculo y `python scripts/graficar_meta_exacta.py` reproduce la figura. El archivo de verificación informa los intentos, las soluciones que coinciden y los que no convergen. Cada solución verificada cumple las ecuaciones, la igualdad fiscal en ambos sentidos, la prelación de instrumentos, las cuentas del IVA y las pruebas de optimalidad local y continuación estacionaria. [Serie trimestral](meta_exacta/trayectoria.csv) · [Gráfica](meta_exacta/balance_e_inversion.png) · [Estado, verificaciones y selección](meta_exacta/verificacion.json) · [Asignaciones completas](meta_exacta/referencia.npz)
+Desde la raíz del repositorio, `python scripts/resolver_equilibrio_largo_plazo.py --rebaja-iva-historica` reproduce el cálculo y `python scripts/graficar_meta_exacta.py --rebaja-iva-historica` reproduce la figura. El archivo de verificación informa los intentos, las soluciones que coinciden y los que no convergen. Cada solución verificada cumple las ecuaciones, la igualdad fiscal en ambos sentidos, la prelación de instrumentos, las cuentas del IVA y las pruebas de optimalidad local y continuación estacionaria. [Serie trimestral](meta_exacta/trayectoria.csv) · [Gráfica](meta_exacta/balance_e_inversion.png) · [Estado, verificaciones y selección](meta_exacta/verificacion.json) · [Asignaciones completas](meta_exacta/referencia.npz)
 
 ## Costo laboral por hora
 

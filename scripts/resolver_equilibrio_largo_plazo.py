@@ -218,6 +218,7 @@ if __name__ == "__main__":
     historicos = parser.add_mutually_exclusive_group()
     historicos.add_argument("--ajuste-inmediato", action="store_true", help="Reproducir el suplemento histórico de cinco puntos.")
     historicos.add_argument("--techo-historico", action="store_true", help="Reproducir el ejercicio previo con techo de déficit.")
+    historicos.add_argument("--rebaja-iva-historica", action="store_true", help="Reproducir la meta exacta con rebajas de IVA.")
     parser.add_argument("--salida", type=Path, help="Directorio de resultados del escenario seleccionado.")
     args = parser.parse_args()
     if args.ajuste_inmediato:
@@ -230,5 +231,6 @@ if __name__ == "__main__":
                   round(datos["trimestres_2027"][0]["balance_primario_pct_pib"], 4))
     else:
         from resolver_meta_exacta import ejecutar as resolver_igualdad
-        resultado = resolver_igualdad(args.salida or CARPETA/"meta_exacta")
+        destino = CARPETA/("meta_exacta" if args.rebaja_iva_historica else "inversion_residual")
+        resultado = resolver_igualdad(args.salida or destino, permitir_rebaja_iva=args.rebaja_iva_historica)
         print("Meta fiscal exacta. Equilibrios locales verificados:", len(resultado["equilibrios"]))

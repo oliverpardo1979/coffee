@@ -1,0 +1,3121 @@
+{
+  "corte": "2026-11-30",
+  "estado_inicial": {
+    "y": 1.023763364558041,
+    "pd": 1.0618133284699354,
+    "pf": 0.41761597281412366,
+    "k": 11.396280563137974,
+    "kg": 0.4871191709710813,
+    "I": 0.20675078173179742,
+    "deficit_primario": 0.04657032208241584,
+    "tau_vat": 0.0571,
+    "R": 1.0293109369966174,
+    "Rf": 1.0154,
+    "y1": 1.0305822399720546,
+    "y2": 1.0455613977241047,
+    "y3": 1.0376641467878087,
+    "ipc_relativo": 1.0362504224861269,
+    "pid": 1.0148452342482093,
+    "pif": 0.9907457687534497,
+    "Z": 0.9411487711300012,
+    "b": 1.9291268911018897,
+    "bgf": 0.6074238199413835,
+    "bf": -0.06527521284382737,
+    "u": -0.0010384799636895584,
+    "md": 0.07715682256437166,
+    "v": 1.13348978932974,
+    "w": 1.3766292032596439,
+    "piw": 1.0095733503464663,
+    "oil3": 0.03405617669740279,
+    "oil2": 0.043311980787294466,
+    "oil1": 0.03569170634635414
+  },
+  "medicion": {
+    "ultimo_d1": "2026-T2",
+    "d1_miles_de_millones_cop": 185121.0,
+    "horas_asalariadas_millones": 7527.804766612857,
+    "costo_por_hora_pesos_corrientes": 24591.63139047446,
+    "costo_por_hora_real_sa_pesos_dic2018": {
+      "2026-T2": 15208.892539639202,
+      "2026-T3": 15588.659063522435,
+      "2026-T4": 15563.588625285367
+    },
+    "factores_estacionales_costo": {
+      "1": 0.9446470758822932,
+      "2": 1.0177658009451604,
+      "3": 0.9745355140208607,
+      "4": 1.063051609151686
+    },
+    "ingreso_asalariado_real_sa_pesos_dic2018": {
+      "2": 8555.365546941543,
+      "3": 8768.993293067326,
+      "4": 8754.890572374079
+    },
+    "w_por_referencia": {
+      "2017_2019": {
+        "2026-T2": 1.3626317591792834,
+        "2026-T3": 1.3877231529433744,
+        "2026-T4": 1.3766292032596439
+      },
+      "2019": {
+        "2026-T2": 1.3698664988192157,
+        "2026-T3": 1.395091112508546,
+        "2026-T4": 1.383938260750209
+      },
+      "2022_2025": {
+        "2026-T2": 1.5641247269336096,
+        "2026-T3": 1.5929263963173328,
+        "2026-T4": 1.580191979331388
+      }
+    },
+    "piw_implicita": 1.0095733503464663
+  },
+  "pago": "íntegro",
+  "condiciones_iniciales": "apertura_2027t1.json",
+  "referencia_anterior": "meta_exacta",
+  "permitir_rebaja_iva": false,
+  "comparacion_historica_con_los_mismos_estados": true,
+  "base_externa": "sin choques nuevos",
+  "suplemento_fiscal_pp": 0,
+  "coeficientes_regla": {
+    "rho_PIB": 0.11900296211933109,
+    "rho_B": 0.0575,
+    "rho_oil": 0.0
+  },
+  "cierre": "Balance primario realizado igual a la ecuación 48 en cada trimestre.",
+  "referencia_anterior_t1": {
+    "meta_balance_primario_pct_pib": -4.344924070573097,
+    "balance_primario_pct_pib": -4.344924070573103,
+    "inversion_publica_ejecutada_pct_pib": 2.3160421879074655,
+    "tarifa_iva_efectiva_pct": 0.9038065261539309
+  },
+  "arranques": {
+    "directo_00": {
+      "resultado": "sin convergencia inicial",
+      "residuo": 0.21749226579813763
+    },
+    "techo_00": {
+      "resultado": "sin convergencia inicial",
+      "residuo": 0.25504053083175315
+    },
+    "directo_01": {
+      "resultado": "sin convergencia inicial",
+      "residuo": 0.30225434072804724
+    },
+    "techo_01": {
+      "resultado": "sin convergencia inicial",
+      "residuo": 0.2650806673925752
+    },
+    "directo_02": {
+      "resultado": "sin convergencia inicial",
+      "residuo": 0.30430735273566967
+    },
+    "directo_03": {
+      "resultado": "sin convergencia inicial",
+      "residuo": 0.3759212563429728
+    },
+    "directo_04": {
+      "resultado": "sin convergencia inicial",
+      "residuo": 0.32770593065882836
+    },
+    "techo_04": {
+      "resultado": "sin convergencia inicial",
+      "residuo": 0.229217742545074
+    },
+    "directo_05": {
+      "resultado": "sin convergencia inicial",
+      "residuo": 0.06349294819831308
+    },
+    "techo_05": {
+      "resultado": "sin convergencia inicial",
+      "residuo": 0.04523608257534062
+    },
+    "directo_06": {
+      "resultado": "sin convergencia inicial",
+      "residuo": 0.3272474426690515
+    },
+    "techo_06": {
+      "resultado": "sin convergencia inicial",
+      "residuo": 0.2650806673924305
+    },
+    "directo_07": {
+      "resultado": "sin convergencia inicial",
+      "residuo": 0.32724744266935774
+    },
+    "techo_07": {
+      "resultado": "sin convergencia inicial",
+      "residuo": 0.2650806673924241
+    },
+    "directo_08": {
+      "resultado": "sin convergencia inicial",
+      "residuo": 0.04543867531879053
+    },
+    "directo_09": {
+      "resultado": "sin convergencia inicial",
+      "residuo": 0.6169749019230527
+    },
+    "directo_10": {
+      "resultado": "sin convergencia inicial",
+      "residuo": 0.25666625912041774
+    },
+    "techo_10": {
+      "resultado": "sin convergencia inicial",
+      "residuo": 0.2467480817362544
+    },
+    "directo_11": {
+      "resultado": "sin convergencia inicial",
+      "residuo": 0.012543534891964803
+    },
+    "techo_11": {
+      "resultado": "sin convergencia inicial",
+      "residuo": 0.012846500681902961
+    },
+    "directo_12": {
+      "resultado": "sin convergencia inicial",
+      "residuo": 0.009738992805620295
+    },
+    "techo_12": {
+      "resultado": "sin convergencia inicial",
+      "residuo": 0.00925278671987706
+    },
+    "directo_13": {
+      "resultado": "sin convergencia inicial",
+      "residuo": 0.23543944089725
+    },
+    "techo_13": {
+      "resultado": "sin convergencia inicial",
+      "residuo": 0.09229641672865907
+    },
+    "directo_14": {
+      "resultado": "sin convergencia inicial",
+      "residuo": 0.08984259283796814
+    },
+    "techo_14": {
+      "resultado": "sin convergencia inicial",
+      "residuo": 0.07385095244689133
+    },
+    "transicion_00": {
+      "resultado": "sin convergencia inicial",
+      "residuo": 0.5716234697159162
+    },
+    "transicion_01": {
+      "resultado": "sin convergencia inicial",
+      "residuo": 0.35517777296410225
+    },
+    "transicion_02": {
+      "resultado": "sin convergencia inicial",
+      "residuo": 0.5939381429058892
+    },
+    "transicion_03": {
+      "resultado": "sin convergencia inicial",
+      "residuo": 1.4658828541716928
+    },
+    "transicion_04": {
+      "resultado": "sin convergencia inicial",
+      "residuo": 0.5005228287911916
+    },
+    "transicion_05": {
+      "resultado": "sin convergencia inicial",
+      "residuo": 0.29994399514995407
+    },
+    "transicion_06": {
+      "resultado": "sin convergencia inicial",
+      "residuo": 0.012889467541637667
+    },
+    "transicion_07": {
+      "resultado": "sin convergencia inicial",
+      "residuo": 2.145768335258176
+    },
+    "transicion_08": {
+      "resultado": "sin convergencia inicial",
+      "residuo": 1.6697121353354505
+    },
+    "transicion_09": {
+      "resultado": "sin convergencia inicial",
+      "residuo": 10.552767292283338
+    },
+    "transicion_10": {
+      "resultado": "sin convergencia inicial",
+      "residuo": 0.29588304743902394
+    },
+    "transicion_11": {
+      "resultado": "sin continuación verificada",
+      "motivo": "La raíz de 256 trimestres está fuera de la rama cóncava de inversión privada"
+    },
+    "transicion_12": {
+      "resultado": "sin convergencia inicial",
+      "residuo": 0.0370384771281318
+    },
+    "transicion_13": {
+      "misma_raiz_a_64": "transicion_11"
+    },
+    "transicion_14": {
+      "resultado": "equilibrio local verificado"
+    },
+    "transicion_15": {
+      "resultado": "sin convergencia inicial",
+      "residuo": 0.3521394866587305
+    },
+    "transicion_16": {
+      "resultado": "equilibrio local verificado"
+    },
+    "transicion_17": {
+      "resultado": "equilibrio local verificado"
+    },
+    "transicion_18": {
+      "resultado": "sin convergencia inicial",
+      "residuo": 0.7624131565043077
+    },
+    "transicion_19": {
+      "resultado": "equilibrio local verificado"
+    },
+    "transicion_20": {
+      "resultado": "sin convergencia inicial",
+      "residuo": 0.05025168558192225
+    },
+    "transicion_21": {
+      "resultado": "sin convergencia inicial",
+      "residuo": 0.0013287993690679837
+    },
+    "transicion_22": {
+      "resultado": "sin convergencia inicial",
+      "residuo": 0.619743928544787
+    },
+    "transicion_23": {
+      "resultado": "sin convergencia inicial",
+      "residuo": 0.4068510624948243
+    },
+    "transicion_24": {
+      "resultado": "sin convergencia inicial",
+      "residuo": 0.22579169393641174
+    },
+    "transicion_25": {
+      "resultado": "equilibrio local verificado"
+    },
+    "transicion_26": {
+      "resultado": "equilibrio local verificado"
+    },
+    "transicion_27": {
+      "resultado": "equilibrio local verificado"
+    }
+  },
+  "equilibrios": {
+    "transicion_14": {
+      "trimestres_2027": [
+        {
+          "pib_deflactado_ipc_por_unidad_de_tendencia": 0.9454491203541953,
+          "crecimiento_pib_deflactado_ipc_trimestral_pct": -7.055131335985254,
+          "consumo_privado_pct_pib": 68.42333972937551,
+          "inversion_privada_pct_pib": 12.227362988157731,
+          "ingresos_gnc_pct_pib": 17.756143787823092,
+          "gasto_primario_gnc_pct_pib": 21.395859211898312,
+          "intereses_gnc_pct_pib": 6.76145701473138,
+          "balance_primario_pct_pib": -3.6397154240752165,
+          "balance_total_pct_pib": -10.401172438806595,
+          "meta_balance_primario_pct_pib": -3.6397154240752108,
+          "inversion_publica_programada_pct_pib": 2.316042187907465,
+          "inversion_publica_ejecutada_pct_pib": 6.487385320070941,
+          "tarifa_iva_efectiva_pct": 5.71,
+          "recaudo_iva_pct_pib": 6.198597760194858,
+          "deuda_bruta_pct_cuatro_pib_trimestrales": 66.9844075619234,
+          "cambio_real_indice_2026t4_100": 94.88568677668691,
+          "inflacion_trimestral_pct": 0.8901817896999731,
+          "tasa_politica_efectiva_anual_pct": 20.473589775406186,
+          "balance_con_programa_e_iva_heredado_pct_pib": 0.5316277080882601,
+          "faltante_con_signo_pp_pib": -4.171343132163471,
+          "recorte_inversion_pp_pib": 0.0,
+          "cambio_iva_pp": 0.0
+        },
+        {
+          "pib_deflactado_ipc_por_unidad_de_tendencia": 0.9458742148606202,
+          "crecimiento_pib_deflactado_ipc_trimestral_pct": 0.6890085575327332,
+          "consumo_privado_pct_pib": 69.53471556324969,
+          "inversion_privada_pct_pib": 11.503826407535119,
+          "ingresos_gnc_pct_pib": 17.76363758987492,
+          "gasto_primario_gnc_pct_pib": 20.592732669769934,
+          "intereses_gnc_pct_pib": 10.895992987994623,
+          "balance_primario_pct_pib": -2.8290950798950125,
+          "balance_total_pct_pib": -13.725088067889635,
+          "meta_balance_primario_pct_pib": -2.829095079895014,
+          "inversion_publica_programada_pct_pib": 2.316042187907465,
+          "inversion_publica_ejecutada_pct_pib": 5.692054296085496,
+          "tarifa_iva_efectiva_pct": 5.71,
+          "recaudo_iva_pct_pib": 6.158009275229793,
+          "deuda_bruta_pct_cuatro_pib_trimestrales": 69.82423630540156,
+          "cambio_real_indice_2026t4_100": 97.50620725630222,
+          "inflacion_trimestral_pct": 0.8393354277318021,
+          "tasa_politica_efectiva_anual_pct": 25.388158278276318,
+          "balance_con_programa_e_iva_heredado_pct_pib": 0.5469170282830181,
+          "faltante_con_signo_pp_pib": -3.376012108178032,
+          "recorte_inversion_pp_pib": 0.0,
+          "cambio_iva_pp": 0.0
+        },
+        {
+          "pib_deflactado_ipc_por_unidad_de_tendencia": 0.974051712150135,
+          "crecimiento_pib_deflactado_ipc_trimestral_pct": 3.6419242834524024,
+          "consumo_privado_pct_pib": 73.83741647526249,
+          "inversion_privada_pct_pib": 10.547104254507317,
+          "ingresos_gnc_pct_pib": 17.349337949444195,
+          "gasto_primario_gnc_pct_pib": 18.619554663052472,
+          "intereses_gnc_pct_pib": 12.357882704574871,
+          "balance_primario_pct_pib": -1.2702167136082803,
+          "balance_total_pct_pib": -13.628099418183151,
+          "meta_balance_primario_pct_pib": -1.2702167136082636,
+          "inversion_publica_programada_pct_pib": 2.316042187907465,
+          "inversion_publica_ejecutada_pct_pib": 4.000317117410048,
+          "tarifa_iva_efectiva_pct": 5.71,
+          "recaudo_iva_pct_pib": 6.636416478420321,
+          "deuda_bruta_pct_cuatro_pib_trimestrales": 66.50294355121915,
+          "cambio_real_indice_2026t4_100": 94.6622496732394,
+          "inflacion_trimestral_pct": 7.714142702689775,
+          "tasa_politica_efectiva_anual_pct": 21.674418421043406,
+          "balance_con_programa_e_iva_heredado_pct_pib": 0.41405821589430275,
+          "faltante_con_signo_pp_pib": -1.6842749295025665,
+          "recorte_inversion_pp_pib": 0.0,
+          "cambio_iva_pp": 0.0
+        },
+        {
+          "pib_deflactado_ipc_por_unidad_de_tendencia": 0.9349347294125812,
+          "crecimiento_pib_deflactado_ipc_trimestral_pct": -3.3979998372586473,
+          "consumo_privado_pct_pib": 71.51812541647126,
+          "inversion_privada_pct_pib": 11.281144479224052,
+          "ingresos_gnc_pct_pib": 17.382966826417206,
+          "gasto_primario_gnc_pct_pib": 19.178605196092768,
+          "intereses_gnc_pct_pib": 11.669080013752284,
+          "balance_primario_pct_pib": -1.7956383696755582,
+          "balance_total_pct_pib": -13.464718383427842,
+          "meta_balance_primario_pct_pib": -1.7956383696755576,
+          "inversion_publica_programada_pct_pib": 2.316042187907465,
+          "inversion_publica_ejecutada_pct_pib": 3.99974946325289,
+          "tarifa_iva_efectiva_pct": 5.71,
+          "recaudo_iva_pct_pib": 6.318320256383773,
+          "deuda_bruta_pct_cuatro_pib_trimestrales": 72.3317251083941,
+          "cambio_real_indice_2026t4_100": 97.81514829991531,
+          "inflacion_trimestral_pct": 0.5841361244488308,
+          "tasa_politica_efectiva_anual_pct": 25.280988610848997,
+          "balance_con_programa_e_iva_heredado_pct_pib": -0.11193109433013347,
+          "faltante_con_signo_pp_pib": -1.683707275345424,
+          "recorte_inversion_pp_pib": 0.0,
+          "cambio_iva_pp": 0.0
+        }
+      ],
+      "balance_primario_anual_2027_pct_pib": -2.3362756993564444,
+      "inflacion_t4_sobre_t4_pct": 10.22525163228356,
+      "contraste_ipc": {
+        "marzo_banco": {
+          "fuente_pct": 7.0,
+          "modelo_pct": 5.029698467317867,
+          "diferencia_pp": -1.9703015326821331,
+          "minimo_segun_puente_pct": 4.67906766865569,
+          "maximo_segun_puente_pct": 5.572069663504586
+        },
+        "junio_banco": {
+          "fuente_pct": 6.4,
+          "modelo_pct": 3.7291025715243675,
+          "diferencia_pp": -2.670897428475633,
+          "minimo_segun_puente_pct": 3.593893315896879,
+          "maximo_segun_puente_pct": 4.082236047461585
+        },
+        "septiembre_banco": {
+          "fuente_pct": 5.8,
+          "modelo_pct": 10.59812655392216,
+          "diferencia_pp": 4.7981265539221605,
+          "minimo_segun_puente_pct": 10.485848316179469,
+          "maximo_segun_puente_pct": 11.459125197636366
+        },
+        "noviembre_eof": {
+          "fuente_pct": 5.43,
+          "modelo_pct": 10.15635895835505,
+          "diferencia_pp": 4.72635895835505,
+          "minimo_segun_puente_pct": 10.04360643099167,
+          "maximo_segun_puente_pct": 10.22901478966518
+        },
+        "diciembre_banco": {
+          "fuente_pct": 4.8,
+          "modelo_pct": 9.977515001007253,
+          "diferencia_pp": 5.1775150010072535,
+          "minimo_segun_puente_pct": 9.848358991383076,
+          "maximo_segun_puente_pct": 10.8284225791496
+        },
+        "promedio_fmi": {
+          "fuente_pct": 5.7,
+          "modelo_pct": 7.556620371402056,
+          "diferencia_pp": 1.8566203714020562,
+          "minimo_segun_puente_pct": 7.556620371402056,
+          "maximo_segun_puente_pct": 7.556620371402056
+        }
+      },
+      "estacionario": {
+        "pib_deflactado_ipc_por_unidad_de_tendencia": 1.0312688249863715,
+        "crecimiento_pib_deflactado_ipc_trimestral_pct": 0.6437569334555304,
+        "consumo_privado_pct_pib": 68.18674282562259,
+        "inversion_privada_pct_pib": 14.212051158011924,
+        "ingresos_gnc_pct_pib": 19.378789081863843,
+        "gasto_primario_gnc_pct_pib": 19.175728467996553,
+        "intereses_gnc_pct_pib": 2.492601868382037,
+        "balance_primario_pct_pib": 0.20306061386729113,
+        "balance_total_pct_pib": -2.2895412545147455,
+        "meta_balance_primario_pct_pib": 0.2030606138672994,
+        "inversion_publica_programada_pct_pib": 2.6,
+        "inversion_publica_ejecutada_pct_pib": 5.567406824824828,
+        "tarifa_iva_efectiva_pct": 8.0566555892474,
+        "recaudo_iva_pct_pib": 8.394305172538946,
+        "deuda_bruta_pct_cuatro_pib_trimestrales": 41.744108573093136,
+        "cambio_real_indice_2026t4_100": 102.13808746823115,
+        "inflacion_trimestral_pct": 0.7417071777732653,
+        "tasa_politica_efectiva_anual_pct": 6.192999999999804
+      },
+      "presupuesto_estacionario": {
+        "horizonte": 1,
+        "balance_primario_si_se_repite_pct_pib": 0.20306061386729116,
+        "balance_primario_para_deuda_constante_pct_pib": 0.20306061386730023,
+        "excedente_para_amortizar_deuda_pp": -9.063930161978817e-15,
+        "inversion_ejecutada_pct_pib": 5.567406824824828,
+        "inversion_programada_pct_pib": 2.6,
+        "iva_pct": 8.0566555892474
+      },
+      "extension": [
+        {
+          "horizonte": 256,
+          "iteraciones": 0,
+          "residuo_41_ecuaciones": 4.440892098500626e-14,
+          "residuo_si_se_repite_el_ultimo": 0.000618350840183135,
+          "cambio_entre_ultimos_trimestres": 0.0005150135811737844,
+          "deuda_final_pct_pib_anual_representativo": 41.50642632094112
+        },
+        {
+          "horizonte": 512,
+          "iteraciones": 3,
+          "residuo_41_ecuaciones": 5.134781488891349e-14,
+          "residuo_si_se_repite_el_ultimo": 5.08641912339014e-06,
+          "cambio_entre_ultimos_trimestres": 1.982670243982909e-06,
+          "deuda_final_pct_pib_anual_representativo": 41.740603727081066,
+          "diferencia_primeros_12": 6.378693678726899e-06,
+          "diferencia_todo_horizonte_comun": 0.0019065513235348858,
+          "diferencia_entre_extremos": 0.02308579326848159
+        },
+        {
+          "horizonte": 1024,
+          "iteraciones": 2,
+          "residuo_41_ecuaciones": 4.649058915617843e-14,
+          "residuo_si_se_repite_el_ultimo": 2.1858981613504048e-09,
+          "cambio_entre_ultimos_trimestres": 2.288872452682611e-09,
+          "deuda_final_pct_pib_anual_representativo": 41.7441067117766,
+          "diferencia_primeros_12": 5.570137528998487e-08,
+          "diferencia_todo_horizonte_comun": 7.825155213170287e-05,
+          "diferencia_entre_extremos": 0.0001815154098137317
+        },
+        {
+          "horizonte": 1536,
+          "iteraciones": 2,
+          "residuo_41_ecuaciones": 5.204170427930421e-14,
+          "residuo_si_se_repite_el_ultimo": 2.0556825163204344e-12,
+          "cambio_entre_ultimos_trimestres": 2.1533885785629536e-12,
+          "deuda_final_pct_pib_anual_representativo": 41.744108571336604,
+          "diferencia_primeros_12": 1.7319479184152442e-14,
+          "diferencia_todo_horizonte_comun": 1.2614175814995576e-08,
+          "diferencia_entre_extremos": 1.6336632746583035e-07
+        },
+        {
+          "horizonte": 2048,
+          "iteraciones": 2,
+          "residuo_41_ecuaciones": 5.4817261840867104e-14,
+          "residuo_si_se_repite_el_ultimo": 2.6591412346947777e-15,
+          "cambio_entre_ultimos_trimestres": 3.774758283725532e-15,
+          "deuda_final_pct_pib_anual_representativo": 41.744108573091516,
+          "diferencia_primeros_12": 7.764622278472189e-15,
+          "diferencia_todo_horizonte_comun": 1.3220313732631439e-11,
+          "diferencia_entre_extremos": 1.5678539022623283e-10
+        }
+      ],
+      "continuacion": {
+        "rango_sistema_estacionario": 39,
+        "rango_con_iva_y_nivel_ipc": 41,
+        "evaluaciones": 5,
+        "residuo_41_ecuaciones": 5.329070538262825e-15,
+        "distancia_maxima_ultimos_16_al_fijo": 1.6944778913341452e-13,
+        "residuo_maximo_enlace_y_fijo": 1.2695158933757223e-13,
+        "identidades_enlace_y_fijo": {
+          "consumo_agregado": 0.0,
+          "base_iva_ventas_y_usos_sobre_pib": 0.0,
+          "iva_hogares_sobre_pib": 0.0,
+          "iva_presupuesto_y_compras_sobre_pib": 2.7755575615628914e-17,
+          "presupuesto_publico_sobre_pib": 5.372035650309456e-14,
+          "balanza_de_pagos_sobre_pib": 1.9647224572775064e-14,
+          "inversion_segun_regla_sobre_pib": 1.85268467234323e-15,
+          "tarifa_segun_regla": 0.0,
+          "exceso_deficit_sobre_meta": 8.239936510889834e-17,
+          "balance_realizado_menos_meta": 1.855286757557195e-15,
+          "complementariedad_sube_iva_inversion": 0.0
+        },
+        "minimos_enlace_y_fijo": {
+          "consumo_con_acceso": 0.8789261660016103,
+          "consumo_sin_acceso": 0.48839828940753643,
+          "compuesto_utilidad_con_acceso": 0.6418024741825584,
+          "compuesto_utilidad_sin_acceso": 0.21001275580435774,
+          "base_iva": 1.0744886803172782,
+          "pib": 1.0312688249863715,
+          "Q": 0.6720111621103828,
+          "inversion_privada": 0.21809824188547822,
+          "capital_publico": 0.8207811573487382,
+          "producto_importado": 0.4354243734210178
+        },
+        "factores_descuento_patrimonio": {
+          "hogar": 0.9987853736848459,
+          "deuda_interna": 0.9987853736848459,
+          "deuda_externa": 0.9987853736848459
+        },
+        "optimalidad_local": {
+          "razones_minimas_inversion_empleo_insumos": {
+            "hi": 0.8433214279792491,
+            "hn": 0.8437403982348034,
+            "hm": 0.8136789151701939
+          },
+          "precios_y_salarios": {
+            "bienes_domesticos": {
+              "curvatura_maxima_ingreso_neto": 12.856276960125667,
+              "indice_rotemberg_minimo": 0.941238433292695,
+              "cota_superior": -3.4926837395429153,
+              "trimestres_en_bloque": 23,
+              "mayor_autovalor_bloque": -3.4926837395429153,
+              "cota_superior_cola": -3.9987834283257264
+            },
+            "bienes_importados": {
+              "curvatura_maxima_ingreso_neto": -2.629968276660126,
+              "indice_rotemberg_minimo": 0.9959141538738195,
+              "cota_superior": -2.629968276660126,
+              "trimestres_en_bloque": 0
+            },
+            "salarios": {
+              "curvatura_maxima_ingreso_neto": -2.4496728252284505,
+              "indice_rotemberg_minimo": 0.9883258897234195,
+              "cota_superior": -2.4496728252284505,
+              "trimestres_en_bloque": 0
+            }
+          }
+        }
+      },
+      "residuos_por_ecuacion": {
+        "Euler_domestic": 1.4796384749404918e-14,
+        "Euler_foreign": 1.959150943671207e-14,
+        "Ricardian_budget": 1.3322676295501878e-15,
+        "CPI": 8.881784197001252e-16,
+        "inflation_domestic": 6.661338147750939e-16,
+        "inflation_imported": 6.661338147750939e-16,
+        "inflation_wage": 6.661338147750939e-16,
+        "Phillips_wage": 3.3235679345793575e-14,
+        "Phillips_domestic": 1.548414174656898e-14,
+        "Phillips_imported": 3.098910017484968e-14,
+        "production": 7.947149521282317e-16,
+        "capital_rent": 5.01766137933986e-16,
+        "labor_input_FOC": 1.0255795480555948e-14,
+        "materials_FOC": 2.7422508708241367e-14,
+        "private_capital": 3.842908643965741e-16,
+        "capital_Euler": 1.7873241531285038e-14,
+        "investment_FOC": 2.8062812562783547e-14,
+        "public_capital": 1.2970076240750973e-15,
+        "domestic_goods": 6.953753507913646e-16,
+        "primary_rule_investment": 4.94491846011843e-16,
+        "primary_balance_equality": 5.7679555576228836e-15,
+        "realized_primary_deficit": 4.322352660975545e-15,
+        "relative_CPI_level": 6.661338147750939e-16,
+        "domestic_debt_flow": 6.895795184007184e-16,
+        "foreign_public_debt_flow": 6.43607550507337e-16,
+        "foreign_financing_cost": 4.440892098500626e-16,
+        "sovereign_premium": 3.461637308179935e-14,
+        "Taylor_annual": 5.4817261840867104e-14,
+        "oil_nominal_lag1": 4.610044533676295e-16,
+        "oil_nominal_lag2": 5.842668957763982e-16,
+        "oil_nominal_lag3": 4.739116811652506e-16,
+        "oil_nominal_lag4": 4.80500185720831e-16,
+        "GDP_expenditure": 6.661338147750939e-16,
+        "GDP_lag1": 2.220446049250313e-16,
+        "GDP_lag2": 2.220446049250313e-16,
+        "GDP_lag3": 2.220446049250313e-16,
+        "GDP_lag4": 2.220446049250313e-16,
+        "expected_inflation1": 4.440892098500626e-16,
+        "expected_inflation2": 2.220446049250313e-16,
+        "expected_inflation3": 2.220446049250313e-16,
+        "risk_shock_AR1": 2.710505431213761e-18
+      },
+      "identidades": {
+        "consumo_agregado": 1.1102230246251565e-16,
+        "base_iva_ventas_y_usos_sobre_pib": 6.838793120179021e-16,
+        "iva_hogares_sobre_pib": 2.6020425479561988e-17,
+        "iva_presupuesto_y_compras_sobre_pib": 8.326672684688674e-17,
+        "presupuesto_publico_sobre_pib": 1.4085040152474236e-15,
+        "balanza_de_pagos_sobre_pib": 1.0227185286613522e-15,
+        "inversion_segun_regla_sobre_pib": 1.5265566588595902e-16,
+        "tarifa_segun_regla": 2.7755575615628914e-17,
+        "exceso_deficit_sobre_meta": 1.730386667286865e-16,
+        "balance_realizado_menos_meta": 1.730386667286865e-16,
+        "complementariedad_sube_iva_inversion": 1.3877787807814457e-17
+      },
+      "minimos": {
+        "consumo_con_acceso": 0.7998654710166976,
+        "consumo_sin_acceso": 0.42641119826511703,
+        "compuesto_utilidad_con_acceso": 0.578890771665466,
+        "compuesto_utilidad_sin_acceso": 0.189350392090218,
+        "base_iva": 0.9666196624237454,
+        "pib": 0.9048107865127426,
+        "Q": 0.6079769291720456,
+        "inversion_privada": 0.15983326393265307,
+        "capital_publico": 0.404298738438303,
+        "producto_importado": 0.3814579487348478
+      },
+      "orden_instrumentos": {
+        "errores_en_fracciones": {
+          "saldo_reconstruido_menos_meta": 1.730386667286865e-16,
+          "recorte_sobre_pib_menos_estrictamente_necesario": 7.19910242530375e-17,
+          "exceso_aumento_iva_sobre_faltante": 1.4596499843717815e-17,
+          "inversion_si_sube_iva": 0.0,
+          "rebaja_de_iva": 1.3877787807814457e-17,
+          "ampliacion_menos_margen": 1.734723475976807e-16
+        },
+        "trimestres_con_recorte": 13,
+        "primer_trimestre_inversion_cero": "2028-T4",
+        "primer_aumento_iva": "2028-T4",
+        "trimestres_con_inversion_cero": 1,
+        "trimestres_con_aumento_iva": 1,
+        "minimo_iva_pct": 5.71,
+        "maxima_inversion_sobre_programa_pp_pib": 4.171343132163477
+      },
+      "primera_transicion": {
+        "ecuaciones_en_2027t1": 41,
+        "residuo_maximo_escalado": 6.5156213757688874e-15,
+        "rezagos_omitidos_sin_efecto": [
+          "co",
+          "yd",
+          "rk",
+          "mc",
+          "q",
+          "ig",
+          "Pi",
+          "pg",
+          "oil4",
+          "y4",
+          "F1",
+          "F2",
+          "F3"
+        ]
+      }
+    },
+    "transicion_16": {
+      "trimestres_2027": [
+        {
+          "pib_deflactado_ipc_por_unidad_de_tendencia": 0.9192735323783174,
+          "crecimiento_pib_deflactado_ipc_trimestral_pct": -9.628391529733072,
+          "consumo_privado_pct_pib": 68.32963130721174,
+          "inversion_privada_pct_pib": 10.62073663789663,
+          "ingresos_gnc_pct_pib": 17.609498065368797,
+          "gasto_primario_gnc_pct_pib": 21.78887511276587,
+          "intereses_gnc_pct_pib": 7.073407813804467,
+          "balance_primario_pct_pib": -4.179377047397072,
+          "balance_total_pct_pib": -11.252784861201539,
+          "meta_balance_primario_pct_pib": -4.179377047397067,
+          "inversion_publica_programada_pct_pib": 2.316042187907465,
+          "inversion_publica_ejecutada_pct_pib": 6.464737089709333,
+          "tarifa_iva_efectiva_pct": 5.71,
+          "recaudo_iva_pct_pib": 6.1697091932231904,
+          "deuda_bruta_pct_cuatro_pib_trimestrales": 69.91915057230997,
+          "cambio_real_indice_2026t4_100": 93.09878588088266,
+          "inflacion_trimestral_pct": -1.3299443619297024,
+          "tasa_politica_efectiva_anual_pct": 11.316566290170925,
+          "balance_con_programa_e_iva_heredado_pct_pib": -0.030682145595202492,
+          "faltante_con_signo_pp_pib": -4.148694901801865,
+          "recorte_inversion_pp_pib": 0.0,
+          "cambio_iva_pp": 0.0
+        },
+        {
+          "pib_deflactado_ipc_por_unidad_de_tendencia": 0.9522986777929524,
+          "crecimiento_pib_deflactado_ipc_trimestral_pct": 4.2594105890148,
+          "consumo_privado_pct_pib": 73.73476017094376,
+          "inversion_privada_pct_pib": 8.020166480729612,
+          "ingresos_gnc_pct_pib": 17.80884178044244,
+          "gasto_primario_gnc_pct_pib": 19.92402304332818,
+          "intereses_gnc_pct_pib": 6.385492915795802,
+          "balance_primario_pct_pib": -2.115181262885745,
+          "balance_total_pct_pib": -8.500674178681546,
+          "meta_balance_primario_pct_pib": -2.1151812628857445,
+          "inversion_publica_programada_pct_pib": 2.316042187907465,
+          "inversion_publica_ejecutada_pct_pib": 4.893040232558226,
+          "tarifa_iva_efectiva_pct": 5.71,
+          "recaudo_iva_pct_pib": 6.787430894327503,
+          "deuda_bruta_pct_cuatro_pib_trimestrales": 64.71048937485476,
+          "cambio_real_indice_2026t4_100": 88.03941291793858,
+          "inflacion_trimestral_pct": 7.327163689341054,
+          "tasa_politica_efectiva_anual_pct": 4.747281982324636,
+          "balance_con_programa_e_iva_heredado_pct_pib": 0.46181678176501656,
+          "faltante_con_signo_pp_pib": -2.576998044650761,
+          "recorte_inversion_pp_pib": 0.0,
+          "cambio_iva_pp": 0.0
+        },
+        {
+          "pib_deflactado_ipc_por_unidad_de_tendencia": 0.892073358195711,
+          "crecimiento_pib_deflactado_ipc_trimestral_pct": -5.721160469172936,
+          "consumo_privado_pct_pib": 70.63974806459217,
+          "inversion_privada_pct_pib": 8.049235161147282,
+          "ingresos_gnc_pct_pib": 17.630984534637236,
+          "gasto_primario_gnc_pct_pib": 20.878636201651847,
+          "intereses_gnc_pct_pib": 3.607980456864835,
+          "balance_primario_pct_pib": -3.247651667014612,
+          "balance_total_pct_pib": -6.855632123879447,
+          "meta_balance_primario_pct_pib": -3.247651667014616,
+          "inversion_publica_programada_pct_pib": 2.316042187907465,
+          "inversion_publica_ejecutada_pct_pib": 4.8662760372201275,
+          "tarifa_iva_efectiva_pct": 5.71,
+          "recaudo_iva_pct_pib": 6.398813380498912,
+          "deuda_bruta_pct_cuatro_pib_trimestrales": 71.67028397299703,
+          "cambio_real_indice_2026t4_100": 90.00732732397482,
+          "inflacion_trimestral_pct": -2.004759654223287,
+          "tasa_politica_efectiva_anual_pct": 7.130976670644551,
+          "balance_con_programa_e_iva_heredado_pct_pib": -0.6974178177019498,
+          "faltante_con_signo_pp_pib": -2.550233849312666,
+          "recorte_inversion_pp_pib": 0.0,
+          "cambio_iva_pp": 0.0
+        },
+        {
+          "pib_deflactado_ipc_por_unidad_de_tendencia": 0.8746737972718225,
+          "crecimiento_pib_deflactado_ipc_trimestral_pct": -1.3192623230712464,
+          "consumo_privado_pct_pib": 69.70142564987798,
+          "inversion_privada_pct_pib": 8.329542558892328,
+          "ingresos_gnc_pct_pib": 17.461984928956603,
+          "gasto_primario_gnc_pct_pib": 20.858919378430087,
+          "intereses_gnc_pct_pib": 5.378096164757773,
+          "balance_primario_pct_pib": -3.396934449473486,
+          "balance_total_pct_pib": -8.775030614231259,
+          "meta_balance_primario_pct_pib": -3.3969344494734868,
+          "inversion_publica_programada_pct_pib": 2.316042187907465,
+          "inversion_publica_ejecutada_pct_pib": 4.628021115871238,
+          "tarifa_iva_efectiva_pct": 5.71,
+          "recaudo_iva_pct_pib": 6.123121045406982,
+          "deuda_bruta_pct_cuatro_pib_trimestrales": 77.26132945669725,
+          "cambio_real_indice_2026t4_100": 93.5445715194584,
+          "inflacion_trimestral_pct": -3.300686210887005,
+          "tasa_politica_efectiva_anual_pct": 10.575625678011535,
+          "balance_con_programa_e_iva_heredado_pct_pib": -1.0849555215097129,
+          "faltante_con_signo_pp_pib": -2.311978927963774,
+          "recorte_inversion_pp_pib": 0.0,
+          "cambio_iva_pp": 0.0
+        }
+      ],
+      "balance_primario_anual_2027_pct_pib": -3.2021790046281904,
+      "inflacion_t4_sobre_t4_pct": 0.3513917989461657,
+      "contraste_ipc": {
+        "marzo_banco": {
+          "fuente_pct": 7.0,
+          "modelo_pct": 2.7184807043137305,
+          "diferencia_pp": -4.2815192956862695,
+          "minimo_segun_puente_pct": 2.3755656674022685,
+          "maximo_segun_puente_pct": 3.248916819651315
+        },
+        "junio_banco": {
+          "fuente_pct": 6.4,
+          "modelo_pct": 7.9733974019701614,
+          "diferencia_pp": 1.573397401970161,
+          "minimo_segun_puente_pct": 7.832655774708663,
+          "maximo_segun_puente_pct": 8.340980078268911
+        },
+        "septiembre_banco": {
+          "fuente_pct": 5.8,
+          "modelo_pct": 4.736044892991953,
+          "diferencia_pp": -1.0639551070080469,
+          "minimo_segun_puente_pct": 4.629717788590337,
+          "maximo_segun_puente_pct": 5.551407642892525
+        },
+        "noviembre_eof": {
+          "fuente_pct": 5.43,
+          "modelo_pct": 0.2886704568661802,
+          "diferencia_pp": -5.1413295431338195,
+          "minimo_segun_puente_pct": 0.18601817998582515,
+          "maximo_segun_puente_pct": 0.35481785672519806
+        },
+        "diciembre_banco": {
+          "fuente_pct": 4.8,
+          "modelo_pct": 0.12584714942158737,
+          "diferencia_pp": -4.6741528505784125,
+          "minimo_segun_puente_pct": 0.008260796629899758,
+          "maximo_segun_puente_pct": 0.9005313392451475
+        },
+        "promedio_fmi": {
+          "fuente_pct": 5.7,
+          "modelo_pct": 4.0583895275084325,
+          "diferencia_pp": -1.6416104724915677,
+          "minimo_segun_puente_pct": 4.0583895275084325,
+          "maximo_segun_puente_pct": 4.0583895275084325
+        }
+      },
+      "estacionario": {
+        "pib_deflactado_ipc_por_unidad_de_tendencia": 1.0257480555590839,
+        "crecimiento_pib_deflactado_ipc_trimestral_pct": 0.6437569334555304,
+        "consumo_privado_pct_pib": 68.61824717712872,
+        "inversion_privada_pct_pib": 14.286510219340611,
+        "ingresos_gnc_pct_pib": 18.90073736857009,
+        "gasto_primario_gnc_pct_pib": 18.677990389849853,
+        "intereses_gnc_pct_pib": 2.7342551800685646,
+        "balance_primario_pct_pib": 0.22274697872024193,
+        "balance_total_pct_pib": -2.5115082013483225,
+        "meta_balance_primario_pct_pib": 0.22274697872024346,
+        "inversion_publica_programada_pct_pib": 2.6,
+        "inversion_publica_ejecutada_pct_pib": 5.008878119313341,
+        "tarifa_iva_efectiva_pct": 7.476830258095184,
+        "recaudo_iva_pct_pib": 7.836289160824794,
+        "deuda_bruta_pct_cuatro_pib_trimestrales": 45.791125550833215,
+        "cambio_real_indice_2026t4_100": 103.22336665533946,
+        "inflacion_trimestral_pct": 0.7417071777732875,
+        "tasa_politica_efectiva_anual_pct": 6.192999999999893
+      },
+      "presupuesto_estacionario": {
+        "horizonte": 1,
+        "balance_primario_si_se_repite_pct_pib": 0.22274697872024193,
+        "balance_primario_para_deuda_constante_pct_pib": 0.22274697872025542,
+        "excedente_para_amortizar_deuda_pp": -1.3487475025719675e-14,
+        "inversion_ejecutada_pct_pib": 5.008878119313341,
+        "inversion_programada_pct_pib": 2.6,
+        "iva_pct": 7.476830258095184
+      },
+      "extension": [
+        {
+          "horizonte": 256,
+          "iteraciones": 0,
+          "residuo_41_ecuaciones": 4.3483735131151967e-14,
+          "residuo_si_se_repite_el_ultimo": 0.0006289655529838623,
+          "cambio_entre_ultimos_trimestres": 0.0005241910644289138,
+          "deuda_final_pct_pib_anual_representativo": 45.52218127722774
+        },
+        {
+          "horizonte": 512,
+          "iteraciones": 3,
+          "residuo_41_ecuaciones": 5.2504297206231363e-14,
+          "residuo_si_se_repite_el_ultimo": 3.7178129926503565e-06,
+          "cambio_entre_ultimos_trimestres": 2.43776191699574e-06,
+          "deuda_final_pct_pib_anual_representativo": 45.78841192863254,
+          "diferencia_primeros_12": 2.3387950634445875e-05,
+          "diferencia_todo_horizonte_comun": 0.0021968712834518006,
+          "diferencia_entre_extremos": 0.0224347401344569
+        },
+        {
+          "horizonte": 1024,
+          "iteraciones": 2,
+          "residuo_41_ecuaciones": 5.435466891393996e-14,
+          "residuo_si_se_repite_el_ultimo": 2.1203969136074363e-09,
+          "cambio_entre_ultimos_trimestres": 1.9878873547263254e-09,
+          "deuda_final_pct_pib_anual_representativo": 45.79112387986501,
+          "diferencia_primeros_12": 5.5480601557356124e-08,
+          "diferencia_todo_horizonte_comun": 6.962994351739082e-05,
+          "diferencia_entre_extremos": 0.00014357031433565037
+        },
+        {
+          "horizonte": 1536,
+          "iteraciones": 3,
+          "residuo_41_ecuaciones": 4.487151391193341e-14,
+          "residuo_si_se_repite_el_ultimo": 1.8640181990529454e-12,
+          "cambio_entre_ultimos_trimestres": 1.9088342018136473e-12,
+          "deuda_final_pct_pib_anual_representativo": 45.791125549283265,
+          "diferencia_primeros_12": 1.8762769116165146e-14,
+          "diferencia_todo_horizonte_comun": 1.1074991645987353e-08,
+          "diferencia_entre_extremos": 1.416348827942837e-07
+        },
+        {
+          "horizonte": 2048,
+          "iteraciones": 3,
+          "residuo_41_ecuaciones": 4.8109664400423454e-14,
+          "residuo_si_se_repite_el_ultimo": 8.437694987151187e-15,
+          "cambio_entre_ultimos_trimestres": 4.218847493575595e-15,
+          "deuda_final_pct_pib_anual_representativo": 45.79112555083219,
+          "diferencia_primeros_12": 3.6637359812630166e-15,
+          "diferencia_todo_horizonte_comun": 1.057415266458861e-11,
+          "diferencia_entre_extremos": 1.3832371359434603e-10
+        }
+      ],
+      "continuacion": {
+        "rango_sistema_estacionario": 39,
+        "rango_con_iva_y_nivel_ipc": 41,
+        "evaluaciones": 5,
+        "residuo_41_ecuaciones": 1.2432184911167119e-15,
+        "distancia_maxima_ultimos_16_al_fijo": 1.5573653477929383e-13,
+        "residuo_maximo_enlace_y_fijo": 1.2164182704588672e-13,
+        "identidades_enlace_y_fijo": {
+          "consumo_agregado": 0.0,
+          "base_iva_ventas_y_usos_sobre_pib": 2.1647090016076697e-16,
+          "iva_hogares_sobre_pib": 8.09258088159562e-18,
+          "iva_presupuesto_y_compras_sobre_pib": 1.3877787807814457e-17,
+          "presupuesto_publico_sobre_pib": 2.9872984222185844e-14,
+          "balanza_de_pagos_sobre_pib": 2.4914447665378276e-14,
+          "inversion_segun_regla_sobre_pib": 1.0200174038743626e-15,
+          "tarifa_segun_regla": 0.0,
+          "exceso_deficit_sobre_meta": 1.5178830414797062e-17,
+          "balance_realizado_menos_meta": 1.0304257447302234e-15,
+          "complementariedad_sube_iva_inversion": 0.0
+        },
+        "minimos_enlace_y_fijo": {
+          "consumo_con_acceso": 0.8801778919004252,
+          "consumo_sin_acceso": 0.4883388791842001,
+          "compuesto_utilidad_con_acceso": 0.6430879364404601,
+          "compuesto_utilidad_sin_acceso": 0.209992952396579,
+          "base_iva": 1.0750623047529975,
+          "pib": 1.0257480555590839,
+          "Q": 0.6739117562697472,
+          "inversion_privada": 0.21745221005386203,
+          "capital_publico": 0.7351553794473683,
+          "producto_importado": 0.4325204727005834
+        },
+        "factores_descuento_patrimonio": {
+          "hogar": 0.9987853736848459,
+          "deuda_interna": 0.9987853736848459,
+          "deuda_externa": 0.9987853736848459
+        },
+        "optimalidad_local": {
+          "razones_minimas_inversion_empleo_insumos": {
+            "hi": 0.7109705685258649,
+            "hn": 0.8486261450571561,
+            "hm": 0.7958846895183496
+          },
+          "precios_y_salarios": {
+            "bienes_domesticos": {
+              "curvatura_maxima_ingreso_neto": 15.919266436549929,
+              "indice_rotemberg_minimo": 0.9329771101761047,
+              "cota_superior": -1.9539917757312892,
+              "trimestres_en_bloque": 27,
+              "mayor_autovalor_bloque": -1.9539917757312892,
+              "cota_superior_cola": -3.999859118853376
+            },
+            "bienes_importados": {
+              "curvatura_maxima_ingreso_neto": -2.2200247796227295,
+              "indice_rotemberg_minimo": 0.9801724119445742,
+              "cota_superior": -2.2200247796227295,
+              "trimestres_en_bloque": 0
+            },
+            "salarios": {
+              "curvatura_maxima_ingreso_neto": -2.424706224012553,
+              "indice_rotemberg_minimo": 0.992357341290171,
+              "cota_superior": -2.424706224012553,
+              "trimestres_en_bloque": 0
+            }
+          }
+        }
+      },
+      "residuos_por_ecuacion": {
+        "Euler_domestic": 1.630342393684431e-14,
+        "Euler_foreign": 1.6714434624327778e-14,
+        "Ricardian_budget": 1.3322676295501878e-15,
+        "CPI": 8.881784197001252e-16,
+        "inflation_domestic": 6.661338147750939e-16,
+        "inflation_imported": 6.661338147750939e-16,
+        "inflation_wage": 6.661338147750939e-16,
+        "Phillips_wage": 3.3345592304456376e-14,
+        "Phillips_domestic": 1.6551579316840002e-14,
+        "Phillips_imported": 2.7555107108326205e-14,
+        "production": 7.947149521282317e-16,
+        "capital_rent": 5.01766137933986e-16,
+        "labor_input_FOC": 1.0859077567647476e-14,
+        "materials_FOC": 1.7541523789077473e-14,
+        "private_capital": 4.982375741885815e-16,
+        "capital_Euler": 1.6725418680652053e-14,
+        "investment_FOC": 2.0029039308431888e-14,
+        "public_capital": 1.0635462517415798e-15,
+        "domestic_goods": 7.320964883822897e-16,
+        "primary_rule_investment": 4.9112232696806e-16,
+        "primary_balance_equality": 6.953349932873702e-15,
+        "realized_primary_deficit": 5.421010862427522e-15,
+        "relative_CPI_level": 6.661338147750939e-16,
+        "domestic_debt_flow": 5.516636147205747e-16,
+        "foreign_public_debt_flow": 6.43607550507337e-16,
+        "foreign_financing_cost": 4.440892098500626e-16,
+        "sovereign_premium": 2.219264868422812e-14,
+        "Taylor_annual": 4.8109664400423454e-14,
+        "oil_nominal_lag1": 4.610044533676295e-16,
+        "oil_nominal_lag2": 5.842668957763982e-16,
+        "oil_nominal_lag3": 4.739116811652506e-16,
+        "oil_nominal_lag4": 4.80500185720831e-16,
+        "GDP_expenditure": 6.661338147750939e-16,
+        "GDP_lag1": 2.220446049250313e-16,
+        "GDP_lag2": 2.220446049250313e-16,
+        "GDP_lag3": 2.220446049250313e-16,
+        "GDP_lag4": 2.220446049250313e-16,
+        "expected_inflation1": 2.220446049250313e-16,
+        "expected_inflation2": 2.220446049250313e-16,
+        "expected_inflation3": 2.220446049250313e-16,
+        "risk_shock_AR1": 1.3552527156068805e-18
+      },
+      "identidades": {
+        "consumo_agregado": 1.1102230246251565e-16,
+        "base_iva_ventas_y_usos_sobre_pib": 6.494572162179724e-16,
+        "iva_hogares_sobre_pib": 2.4953126711149567e-17,
+        "iva_presupuesto_y_compras_sobre_pib": 9.71445146547012e-17,
+        "presupuesto_publico_sobre_pib": 1.3506182912311174e-15,
+        "balanza_de_pagos_sobre_pib": 1.0603281118565324e-15,
+        "inversion_segun_regla_sobre_pib": 1.8735013540549517e-16,
+        "tarifa_segun_regla": 4.163336342344337e-17,
+        "exceso_deficit_sobre_meta": 1.457167719820518e-16,
+        "balance_realizado_menos_meta": 2.0860049798621105e-16,
+        "complementariedad_sube_iva_inversion": 1.3877787807814457e-17
+      },
+      "minimos": {
+        "consumo_con_acceso": 0.7718457808278114,
+        "consumo_sin_acceso": 0.4114331711757498,
+        "compuesto_utilidad_con_acceso": 0.544065975175426,
+        "compuesto_utilidad_sin_acceso": 0.18435771639376225,
+        "base_iva": 0.9379568364170117,
+        "pib": 0.8693616780373562,
+        "Q": 0.5874183278419116,
+        "inversion_privada": 0.11231597531523932,
+        "capital_publico": 0.3724819836078993,
+        "producto_importado": 0.3321622050759039
+      },
+      "orden_instrumentos": {
+        "errores_en_fracciones": {
+          "saldo_reconstruido_menos_meta": 2.0860049798621105e-16,
+          "recorte_sobre_pib_menos_estrictamente_necesario": 9.194034422677078e-17,
+          "exceso_aumento_iva_sobre_faltante": 6.938893903907228e-17,
+          "inversion_si_sube_iva": 0.0,
+          "rebaja_de_iva": 1.3877787807814457e-17,
+          "ampliacion_menos_margen": 2.1163626406917047e-16
+        },
+        "trimestres_con_recorte": 18,
+        "primer_trimestre_inversion_cero": "2028-T4",
+        "primer_aumento_iva": "2028-T4",
+        "trimestres_con_inversion_cero": 2,
+        "trimestres_con_aumento_iva": 2,
+        "minimo_iva_pct": 5.71,
+        "maxima_inversion_sobre_programa_pp_pib": 4.1486949018018695
+      },
+      "primera_transicion": {
+        "ecuaciones_en_2027t1": 41,
+        "residuo_maximo_escalado": 1.2782743613604097e-14,
+        "rezagos_omitidos_sin_efecto": [
+          "co",
+          "yd",
+          "rk",
+          "mc",
+          "q",
+          "ig",
+          "Pi",
+          "pg",
+          "oil4",
+          "y4",
+          "F1",
+          "F2",
+          "F3"
+        ]
+      }
+    },
+    "transicion_17": {
+      "trimestres_2027": [
+        {
+          "pib_deflactado_ipc_por_unidad_de_tendencia": 0.9392089161979393,
+          "crecimiento_pib_deflactado_ipc_trimestral_pct": -7.668591059256846,
+          "consumo_privado_pct_pib": 68.78262821170568,
+          "inversion_privada_pct_pib": 12.173924057747492,
+          "ingresos_gnc_pct_pib": 17.80025066761792,
+          "gasto_primario_gnc_pct_pib": 21.532316515053353,
+          "intereses_gnc_pct_pib": 6.867377745809176,
+          "balance_primario_pct_pib": -3.732065847435433,
+          "balance_total_pct_pib": -10.59944359324461,
+          "meta_balance_primario_pct_pib": -3.7320658474354294,
+          "inversion_publica_programada_pct_pib": 2.316042187907465,
+          "inversion_publica_ejecutada_pct_pib": 6.542160647665664,
+          "tarifa_iva_efectiva_pct": 5.71,
+          "recaudo_iva_pct_pib": 6.221452264499855,
+          "deuda_bruta_pct_cuatro_pib_trimestrales": 68.36908363038742,
+          "cambio_real_indice_2026t4_100": 100.31991813310356,
+          "inflacion_trimestral_pct": 0.7074763775411386,
+          "tasa_politica_efectiva_anual_pct": 14.096666352275644,
+          "balance_con_programa_e_iva_heredado_pct_pib": 0.49405261232276576,
+          "faltante_con_signo_pp_pib": -4.226118459758195,
+          "recorte_inversion_pp_pib": 0.0,
+          "cambio_iva_pp": 0.0
+        },
+        {
+          "pib_deflactado_ipc_por_unidad_de_tendencia": 0.9379692007218188,
+          "crecimiento_pib_deflactado_ipc_trimestral_pct": 0.5109114920489377,
+          "consumo_privado_pct_pib": 69.62549414713916,
+          "inversion_privada_pct_pib": 11.21287236645692,
+          "ingresos_gnc_pct_pib": 17.867201169836246,
+          "gasto_primario_gnc_pct_pib": 20.750311743021765,
+          "intereses_gnc_pct_pib": 8.211600466031985,
+          "balance_primario_pct_pib": -2.883110573185514,
+          "balance_total_pct_pib": -11.094711039217499,
+          "meta_balance_primario_pct_pib": -2.8831105731855127,
+          "inversion_publica_programada_pct_pib": 2.316042187907465,
+          "inversion_publica_ejecutada_pct_pib": 5.763070416731546,
+          "tarifa_iva_efectiva_pct": 5.71,
+          "recaudo_iva_pct_pib": 6.153100527038093,
+          "deuda_bruta_pct_cuatro_pib_trimestrales": 70.83743603825835,
+          "cambio_real_indice_2026t4_100": 102.21499653752115,
+          "inflacion_trimestral_pct": 0.26366509209216904,
+          "tasa_politica_efectiva_anual_pct": 15.185759648511654,
+          "balance_con_programa_e_iva_heredado_pct_pib": 0.563917655638567,
+          "faltante_con_signo_pp_pib": -3.4470282288240797,
+          "recorte_inversion_pp_pib": 0.0,
+          "cambio_iva_pp": 0.0
+        },
+        {
+          "pib_deflactado_ipc_por_unidad_de_tendencia": 0.9339976603615531,
+          "crecimiento_pib_deflactado_ipc_trimestral_pct": 0.21761208524262443,
+          "consumo_privado_pct_pib": 70.48364632120244,
+          "inversion_privada_pct_pib": 10.888018834265027,
+          "ingresos_gnc_pct_pib": 17.36266584610573,
+          "gasto_primario_gnc_pct_pib": 19.876755462034705,
+          "intereses_gnc_pct_pib": 9.059991381200849,
+          "balance_primario_pct_pib": -2.5140896159289756,
+          "balance_total_pct_pib": -11.574080997129826,
+          "meta_balance_primario_pct_pib": -2.514089615928973,
+          "inversion_publica_programada_pct_pib": 2.316042187907465,
+          "inversion_publica_ejecutada_pct_pib": 4.851122963363478,
+          "tarifa_iva_efectiva_pct": 5.71,
+          "recaudo_iva_pct_pib": 6.129861608469211,
+          "deuda_bruta_pct_cuatro_pib_trimestrales": 73.32752183843765,
+          "cambio_real_indice_2026t4_100": 103.82759374199364,
+          "inflacion_trimestral_pct": 0.7256426828689433,
+          "tasa_politica_efectiva_anual_pct": 14.80525319279562,
+          "balance_con_programa_e_iva_heredado_pct_pib": 0.020991159527036438,
+          "faltante_con_signo_pp_pib": -2.5350807754560094,
+          "recorte_inversion_pp_pib": 0.0,
+          "cambio_iva_pp": 0.0
+        },
+        {
+          "pib_deflactado_ipc_por_unidad_de_tendencia": 0.934221616628304,
+          "crecimiento_pib_deflactado_ipc_trimestral_pct": 0.6678895421666553,
+          "consumo_privado_pct_pib": 71.01538722447276,
+          "inversion_privada_pct_pib": 10.781793516352094,
+          "ingresos_gnc_pct_pib": 17.258456599156155,
+          "gasto_primario_gnc_pct_pib": 19.355612507306134,
+          "intereses_gnc_pct_pib": 9.105374842848583,
+          "balance_primario_pct_pib": -2.0971559081499813,
+          "balance_total_pct_pib": -11.202530750998566,
+          "meta_balance_primario_pct_pib": -2.0971559081499778,
+          "inversion_publica_programada_pct_pib": 2.316042187907465,
+          "inversion_publica_ejecutada_pct_pib": 4.34517088477894,
+          "tarifa_iva_efectiva_pct": 5.71,
+          "recaudo_iva_pct_pib": 6.126726691738981,
+          "deuda_bruta_pct_cuatro_pib_trimestrales": 74.73884082265539,
+          "cambio_real_indice_2026t4_100": 104.38730119028736,
+          "inflacion_trimestral_pct": 1.5961884403001614,
+          "tasa_politica_efectiva_anual_pct": 20.174729880616347,
+          "balance_con_programa_e_iva_heredado_pct_pib": -0.06802721127850617,
+          "faltante_con_signo_pp_pib": -2.0291286968714717,
+          "recorte_inversion_pp_pib": 0.0,
+          "cambio_iva_pp": 0.0
+        }
+      ],
+      "balance_primario_anual_2027_pct_pib": -2.798454323873383,
+      "inflacion_t4_sobre_t4_pct": 3.329124860988575,
+      "contraste_ipc": {
+        "marzo_banco": {
+          "fuente_pct": 7.0,
+          "modelo_pct": 4.839496665646137,
+          "diferencia_pp": -2.160503334353863,
+          "minimo_segun_puente_pct": 4.489500836050797,
+          "maximo_segun_puente_pct": 5.380885663652779
+        },
+        "junio_banco": {
+          "fuente_pct": 6.4,
+          "modelo_pct": 2.9501610362245634,
+          "diferencia_pp": -3.449838963775437,
+          "minimo_segun_puente_pct": 2.8159671186512636,
+          "maximo_segun_puente_pct": 3.3006426977230774
+        },
+        "septiembre_banco": {
+          "fuente_pct": 5.8,
+          "modelo_pct": 2.6458742488423725,
+          "diferencia_pp": -3.1541257511576273,
+          "minimo_segun_puente_pct": 2.541669067151564,
+          "maximo_segun_puente_pct": 3.444965167150338
+        },
+        "noviembre_eof": {
+          "fuente_pct": 5.43,
+          "modelo_pct": 3.2645423846416888,
+          "diferencia_pp": -2.165457615358311,
+          "minimo_segun_puente_pct": 3.1588441003938206,
+          "maximo_segun_puente_pct": 3.3326525803921925
+        },
+        "diciembre_banco": {
+          "fuente_pct": 4.8,
+          "modelo_pct": 3.0968876111141963,
+          "diferencia_pp": -1.7031123888858035,
+          "minimo_segun_puente_pct": 2.9758121111958413,
+          "maximo_segun_puente_pct": 3.894559052866464
+        },
+        "promedio_fmi": {
+          "fuente_pct": 5.7,
+          "modelo_pct": 3.5535911147785537,
+          "diferencia_pp": -2.1464088852214465,
+          "minimo_segun_puente_pct": 3.5535911147785537,
+          "maximo_segun_puente_pct": 3.5535911147785537
+        }
+      },
+      "estacionario": {
+        "pib_deflactado_ipc_por_unidad_de_tendencia": 1.0204933656893476,
+        "crecimiento_pib_deflactado_ipc_trimestral_pct": 0.6437569334555304,
+        "consumo_privado_pct_pib": 69.01239766064752,
+        "inversion_privada_pct_pib": 14.354124935691058,
+        "ingresos_gnc_pct_pib": 18.467768736022162,
+        "gasto_primario_gnc_pct_pib": 18.225966489158616,
+        "intereses_gnc_pct_pib": 2.9681616776014783,
+        "balance_primario_pct_pib": 0.24180224686354862,
+        "balance_total_pct_pib": -2.7263594307379297,
+        "meta_balance_primario_pct_pib": 0.24180224686354496,
+        "inversion_publica_programada_pct_pib": 2.6,
+        "inversion_publica_ejecutada_pct_pib": 4.49579673629951,
+        "tarifa_iva_efectiva_pct": 6.956602811760707,
+        "recaudo_iva_pct_pib": 7.3304292779683,
+        "deuda_bruta_pct_cuatro_pib_trimestrales": 49.70840506218327,
+        "cambio_real_indice_2026t4_100": 104.12871477703017,
+        "inflacion_trimestral_pct": 0.7417071777732875,
+        "tasa_politica_efectiva_anual_pct": 6.192999999999893
+      },
+      "presupuesto_estacionario": {
+        "horizonte": 1,
+        "balance_primario_si_se_repite_pct_pib": 0.2418022468635486,
+        "balance_primario_para_deuda_constante_pct_pib": 0.24180224686358465,
+        "excedente_para_amortizar_deuda_pp": -3.603888021341817e-14,
+        "inversion_ejecutada_pct_pib": 4.49579673629951,
+        "inversion_programada_pct_pib": 2.6,
+        "iva_pct": 6.956602811760707
+      },
+      "extension": [
+        {
+          "horizonte": 256,
+          "iteraciones": 0,
+          "residuo_41_ecuaciones": 4.5565403302324135e-14,
+          "residuo_si_se_repite_el_ultimo": 0.0006722024859924977,
+          "cambio_entre_ultimos_trimestres": 0.00043526407230087827,
+          "deuda_final_pct_pib_anual_representativo": 49.377982021487924
+        },
+        {
+          "horizonte": 512,
+          "iteraciones": 3,
+          "residuo_41_ecuaciones": 4.533410683886056e-14,
+          "residuo_si_se_repite_el_ultimo": 3.2621122056930574e-06,
+          "cambio_entre_ultimos_trimestres": 1.6517209269623079e-06,
+          "deuda_final_pct_pib_anual_representativo": 49.70649826417207,
+          "diferencia_primeros_12": 7.90116824897491e-05,
+          "diferencia_todo_horizonte_comun": 0.0026858357411346234,
+          "diferencia_entre_extremos": 0.01593339490443202
+        },
+        {
+          "horizonte": 1024,
+          "iteraciones": 2,
+          "residuo_41_ecuaciones": 5.782411586589357e-14,
+          "residuo_si_se_repite_el_ultimo": 3.0053760406249337e-09,
+          "cambio_entre_ultimos_trimestres": 2.605534829558387e-09,
+          "deuda_final_pct_pib_anual_representativo": 49.70840283852471,
+          "diferencia_primeros_12": 3.6133202763188876e-08,
+          "diferencia_todo_horizonte_comun": 4.5725905934101974e-05,
+          "diferencia_entre_extremos": 0.00016654940230245718
+        },
+        {
+          "horizonte": 1536,
+          "iteraciones": 2,
+          "residuo_41_ecuaciones": 5.019133257159562e-14,
+          "residuo_si_se_repite_el_ultimo": 2.7806460837590903e-12,
+          "cambio_entre_ultimos_trimestres": 2.6208896164447992e-12,
+          "deuda_final_pct_pib_anual_representativo": 49.70840506005781,
+          "diferencia_primeros_12": 2.042810365310288e-14,
+          "diferencia_todo_horizonte_comun": 1.4893097088908291e-08,
+          "diferencia_entre_extremos": 1.8764753582922733e-07
+        },
+        {
+          "horizonte": 2048,
+          "iteraciones": 2,
+          "residuo_41_ecuaciones": 6.013708050052932e-14,
+          "residuo_si_se_repite_el_ultimo": 1.2027416100105864e-14,
+          "cambio_entre_ultimos_trimestres": 2.9976021664879227e-15,
+          "deuda_final_pct_pib_anual_representativo": 49.70840506218158,
+          "diferencia_primeros_12": 7.674416657721395e-15,
+          "diferencia_todo_horizonte_comun": 1.3074930027556775e-11,
+          "diferencia_entre_extremos": 1.891937717601877e-10
+        }
+      ],
+      "continuacion": {
+        "rango_sistema_estacionario": 39,
+        "rango_con_iva_y_nivel_ipc": 41,
+        "evaluaciones": 9,
+        "residuo_41_ecuaciones": 1.214306433183765e-15,
+        "distancia_maxima_ultimos_16_al_fijo": 2.300937218535637e-13,
+        "residuo_maximo_enlace_y_fijo": 1.7924470281629337e-13,
+        "identidades_enlace_y_fijo": {
+          "consumo_agregado": 0.0,
+          "base_iva_ventas_y_usos_sobre_pib": 2.175855447869955e-16,
+          "iva_hogares_sobre_pib": 0.0,
+          "iva_presupuesto_y_compras_sobre_pib": 2.7755575615628914e-17,
+          "presupuesto_publico_sobre_pib": 5.842171877530829e-14,
+          "balanza_de_pagos_sobre_pib": 7.067450476612597e-14,
+          "inversion_segun_regla_sobre_pib": 1.7208456881689926e-15,
+          "tarifa_segun_regla": 0.0,
+          "exceso_deficit_sobre_meta": 0.0,
+          "balance_realizado_menos_meta": 1.7030647725402304e-15,
+          "complementariedad_sube_iva_inversion": 0.0
+        },
+        "minimos_enlace_y_fijo": {
+          "consumo_con_acceso": 0.8810768688093222,
+          "consumo_sin_acceso": 0.48816591507762497,
+          "compuesto_utilidad_con_acceso": 0.6440851317851893,
+          "compuesto_utilidad_sin_acceso": 0.2099352976943873,
+          "base_iva": 1.0753315444680767,
+          "pib": 1.0204933656893476,
+          "Q": 0.6753350396585933,
+          "inversion_privada": 0.2169040314353303,
+          "capital_publico": 0.6569158596064595,
+          "producto_importado": 0.43027444827255723
+        },
+        "factores_descuento_patrimonio": {
+          "hogar": 0.9987853736848459,
+          "deuda_interna": 0.9987853736848459,
+          "deuda_externa": 0.9987853736848459
+        },
+        "optimalidad_local": {
+          "razones_minimas_inversion_empleo_insumos": {
+            "hi": 0.8311286979427859,
+            "hn": 0.8785137764828321,
+            "hm": 0.7866286383158755
+          },
+          "precios_y_salarios": {
+            "bienes_domesticos": {
+              "curvatura_maxima_ingreso_neto": 7.941370435231114,
+              "indice_rotemberg_minimo": 0.9519024676498501,
+              "cota_superior": -3.7883118931797464,
+              "trimestres_en_bloque": 23,
+              "mayor_autovalor_bloque": -3.7883118931797464,
+              "cota_superior_cola": -3.9972655904872028
+            },
+            "bienes_importados": {
+              "curvatura_maxima_ingreso_neto": -3.569159766859851,
+              "indice_rotemberg_minimo": 0.995538778799565,
+              "cota_superior": -3.569159766859851,
+              "trimestres_en_bloque": 0
+            },
+            "salarios": {
+              "curvatura_maxima_ingreso_neto": -3.0027865296445597,
+              "indice_rotemberg_minimo": 0.9917877804231403,
+              "cota_superior": -3.0027865296445597,
+              "trimestres_en_bloque": 0
+            }
+          }
+        }
+      },
+      "residuos_por_ecuacion": {
+        "Euler_domestic": 7.535195937196949e-15,
+        "Euler_foreign": 1.7810463124283697e-15,
+        "Ricardian_budget": 1.7763568394002505e-15,
+        "CPI": 8.881784197001252e-16,
+        "inflation_domestic": 8.881784197001252e-16,
+        "inflation_imported": 4.440892098500626e-16,
+        "inflation_wage": 6.661338147750939e-16,
+        "Phillips_wage": 3.930203606625771e-14,
+        "Phillips_domestic": 1.6782799108772117e-14,
+        "Phillips_imported": 3.522182545623309e-14,
+        "production": 7.947149521282317e-16,
+        "capital_rent": 7.52649206900979e-16,
+        "labor_input_FOC": 1.2668923828922054e-14,
+        "materials_FOC": 3.1086244689504383e-15,
+        "private_capital": 3.6194837228049417e-16,
+        "capital_Euler": 3.115519166003814e-15,
+        "investment_FOC": 1.461894561622981e-15,
+        "public_capital": 1.0203126642724098e-15,
+        "domestic_goods": 7.947149521282313e-16,
+        "primary_rule_investment": 0.0,
+        "primary_balance_equality": 7.19910242530375e-15,
+        "realized_primary_deficit": 6.057076136952352e-15,
+        "relative_CPI_level": 6.661338147750939e-16,
+        "domestic_debt_flow": 6.895795184007184e-16,
+        "foreign_public_debt_flow": 4.827056628805028e-16,
+        "foreign_financing_cost": 4.440892098500626e-16,
+        "sovereign_premium": 2.8654108166076275e-14,
+        "Taylor_annual": 6.013708050052932e-14,
+        "oil_nominal_lag1": 4.610044533676295e-16,
+        "oil_nominal_lag2": 4.674135166211185e-16,
+        "oil_nominal_lag3": 4.739116811652506e-16,
+        "oil_nominal_lag4": 3.603751392906233e-16,
+        "GDP_expenditure": 8.881784197001252e-16,
+        "GDP_lag1": 2.220446049250313e-16,
+        "GDP_lag2": 2.220446049250313e-16,
+        "GDP_lag3": 2.220446049250313e-16,
+        "GDP_lag4": 2.220446049250313e-16,
+        "expected_inflation1": 2.220446049250313e-16,
+        "expected_inflation2": 2.220446049250313e-16,
+        "expected_inflation3": 2.220446049250313e-16,
+        "risk_shock_AR1": 2.710505431213761e-18
+      },
+      "identidades": {
+        "consumo_agregado": 1.1102230246251565e-16,
+        "base_iva_ventas_y_usos_sobre_pib": 8.7034165095564e-16,
+        "iva_hogares_sobre_pib": 2.2704843189953024e-17,
+        "iva_presupuesto_y_compras_sobre_pib": 8.326672684688674e-17,
+        "presupuesto_publico_sobre_pib": 1.4445680229535172e-15,
+        "balanza_de_pagos_sobre_pib": 1.0522300954930692e-15,
+        "inversion_segun_regla_sobre_pib": 1.8041124150158794e-16,
+        "tarifa_segun_regla": 2.7755575615628914e-17,
+        "exceso_deficit_sobre_meta": 2.1597307275911248e-16,
+        "balance_realizado_menos_meta": 2.1597307275911248e-16,
+        "complementariedad_sube_iva_inversion": 0.0
+      },
+      "minimos": {
+        "consumo_con_acceso": 0.7972269149401092,
+        "consumo_sin_acceso": 0.4351429907911584,
+        "compuesto_utilidad_con_acceso": 0.5755507018256356,
+        "compuesto_utilidad_sin_acceso": 0.19226098959889845,
+        "base_iva": 0.9633588536584745,
+        "pib": 0.9115136478238622,
+        "Q": 0.6287682254889465,
+        "inversion_privada": 0.14909848279650362,
+        "capital_publico": 0.3927779517775991,
+        "producto_importado": 0.3576781074780678
+      },
+      "orden_instrumentos": {
+        "errores_en_fracciones": {
+          "saldo_reconstruido_menos_meta": 2.1597307275911248e-16,
+          "recorte_sobre_pib_menos_estrictamente_necesario": 7.979727989493313e-17,
+          "exceso_aumento_iva_sobre_faltante": 1.734723475976807e-18,
+          "inversion_si_sube_iva": 0.0,
+          "rebaja_de_iva": 0.0,
+          "ampliacion_menos_margen": 2.1510571102112408e-16
+        },
+        "trimestres_con_recorte": 17,
+        "primer_trimestre_inversion_cero": "2028-T4",
+        "primer_aumento_iva": "2028-T4",
+        "trimestres_con_inversion_cero": 1,
+        "trimestres_con_aumento_iva": 1,
+        "minimo_iva_pct": 5.71,
+        "maxima_inversion_sobre_programa_pp_pib": 4.226118459758199
+      },
+      "primera_transicion": {
+        "ecuaciones_en_2027t1": 41,
+        "residuo_maximo_escalado": 3.447242491461111e-14,
+        "rezagos_omitidos_sin_efecto": [
+          "co",
+          "yd",
+          "rk",
+          "mc",
+          "q",
+          "ig",
+          "Pi",
+          "pg",
+          "oil4",
+          "y4",
+          "F1",
+          "F2",
+          "F3"
+        ]
+      }
+    },
+    "transicion_19": {
+      "trimestres_2027": [
+        {
+          "pib_deflactado_ipc_por_unidad_de_tendencia": 0.916840114228921,
+          "crecimiento_pib_deflactado_ipc_trimestral_pct": -9.867615117159477,
+          "consumo_privado_pct_pib": 68.17147113627368,
+          "inversion_privada_pct_pib": 10.963475368272748,
+          "ingresos_gnc_pct_pib": 17.719838593749365,
+          "gasto_primario_gnc_pct_pib": 21.890324343376506,
+          "intereses_gnc_pct_pib": 7.10658255055839,
+          "balance_primario_pct_pib": -4.170485749627139,
+          "balance_total_pct_pib": -11.277068300185531,
+          "meta_balance_primario_pct_pib": -4.17048574962714,
+          "inversion_publica_programada_pct_pib": 2.316042187907465,
+          "inversion_publica_ejecutada_pct_pib": 6.54361463415067,
+          "tarifa_iva_efectiva_pct": 5.71,
+          "recaudo_iva_pct_pib": 6.172528062908526,
+          "deuda_bruta_pct_cuatro_pib_trimestrales": 70.50432070924873,
+          "cambio_real_indice_2026t4_100": 96.91093995115,
+          "inflacion_trimestral_pct": -0.9839289802569429,
+          "tasa_politica_efectiva_anual_pct": 8.25468595022809,
+          "balance_con_programa_e_iva_heredado_pct_pib": 0.05708669661606547,
+          "faltante_con_signo_pp_pib": -4.227572446243206,
+          "recorte_inversion_pp_pib": 0.0,
+          "cambio_iva_pp": 0.0
+        },
+        {
+          "pib_deflactado_ipc_por_unidad_de_tendencia": 0.9097430838247644,
+          "crecimiento_pib_deflactado_ipc_trimestral_pct": -0.13530125985442565,
+          "consumo_privado_pct_pib": 69.03615844583052,
+          "inversion_privada_pct_pib": 9.783678052918711,
+          "ingresos_gnc_pct_pib": 17.80755485176076,
+          "gasto_primario_gnc_pct_pib": 21.225290948158204,
+          "intereses_gnc_pct_pib": 5.717831464253001,
+          "balance_primario_pct_pib": -3.417736096397445,
+          "balance_total_pct_pib": -9.135567560650445,
+          "meta_balance_primario_pct_pib": -3.4177360963974466,
+          "inversion_publica_programada_pct_pib": 2.316042187907465,
+          "inversion_publica_ejecutada_pct_pib": 5.777329326839148,
+          "tarifa_iva_efectiva_pct": 5.71,
+          "recaudo_iva_pct_pib": 6.0927033127274255,
+          "deuda_bruta_pct_cuatro_pib_trimestrales": 73.79278762413368,
+          "cambio_real_indice_2026t4_100": 98.89933307349757,
+          "inflacion_trimestral_pct": -1.267653989000217,
+          "tasa_politica_efectiva_anual_pct": 13.025919090453764,
+          "balance_con_programa_e_iva_heredado_pct_pib": 0.04355104253423725,
+          "faltante_con_signo_pp_pib": -3.461287138931684,
+          "recorte_inversion_pp_pib": 0.0,
+          "cambio_iva_pp": 0.0
+        },
+        {
+          "pib_deflactado_ipc_por_unidad_de_tendencia": 0.9053449896015093,
+          "crecimiento_pib_deflactado_ipc_trimestral_pct": 0.1572011861837197,
+          "consumo_privado_pct_pib": 70.12433865996381,
+          "inversion_privada_pct_pib": 9.323401445409145,
+          "ingresos_gnc_pct_pib": 17.28065224625835,
+          "gasto_primario_gnc_pct_pib": 20.382083518350946,
+          "intereses_gnc_pct_pib": 8.532061978183409,
+          "balance_primario_pct_pib": -3.101431272092598,
+          "balance_total_pct_pib": -11.633493250276008,
+          "meta_balance_primario_pct_pib": -3.1014312720926043,
+          "inversion_publica_programada_pct_pib": 2.316042187907465,
+          "inversion_publica_ejecutada_pct_pib": 4.872445817022218,
+          "tarifa_iva_efectiva_pct": 5.71,
+          "recaudo_iva_pct_pib": 6.073159091101922,
+          "deuda_bruta_pct_cuatro_pib_trimestrales": 77.04101015483509,
+          "cambio_real_indice_2026t4_100": 101.02018609428207,
+          "inflacion_trimestral_pct": -0.3913029696310355,
+          "tasa_politica_efectiva_anual_pct": 16.04061312523848,
+          "balance_con_programa_e_iva_heredado_pct_pib": -0.5450276429778457,
+          "faltante_con_signo_pp_pib": -2.5564036291147585,
+          "recorte_inversion_pp_pib": 0.0,
+          "cambio_iva_pp": 0.0
+        },
+        {
+          "pib_deflactado_ipc_por_unidad_de_tendencia": 0.9343793696796385,
+          "crecimiento_pib_deflactado_ipc_trimestral_pct": 3.8713984677429147,
+          "consumo_privado_pct_pib": 73.50299891829356,
+          "inversion_privada_pct_pib": 8.438860294956152,
+          "ingresos_gnc_pct_pib": 17.3561929767652,
+          "gasto_primario_gnc_pct_pib": 19.141407571180636,
+          "intereses_gnc_pct_pib": 9.538555307072702,
+          "balance_primario_pct_pib": -1.7852145944154403,
+          "balance_total_pct_pib": -11.323769901488143,
+          "meta_balance_primario_pct_pib": -1.7852145944154363,
+          "inversion_publica_programada_pct_pib": 2.316042187907465,
+          "inversion_publica_ejecutada_pct_pib": 3.9585635823100875,
+          "tarifa_iva_efectiva_pct": 5.71,
+          "recaudo_iva_pct_pib": 6.515823825599979,
+          "deuda_bruta_pct_cuatro_pib_trimestrales": 72.62029401617626,
+          "cambio_real_indice_2026t4_100": 96.90812043876355,
+          "inflacion_trimestral_pct": 6.659065979842849,
+          "tasa_politica_efectiva_anual_pct": 11.263964052579635,
+          "balance_con_programa_e_iva_heredado_pct_pib": -0.1426932000128181,
+          "faltante_con_signo_pp_pib": -1.642521394402618,
+          "recorte_inversion_pp_pib": 0.0,
+          "cambio_iva_pp": 0.0
+        }
+      ],
+      "balance_primario_anual_2027_pct_pib": -3.0882574115983754,
+      "inflacion_t4_sobre_t4_pct": 3.8628370626699216,
+      "contraste_ipc": {
+        "marzo_banco": {
+          "fuente_pct": 7.0,
+          "modelo_pct": 3.078693071438754,
+          "diferencia_pp": -3.921306928561246,
+          "minimo_segun_puente_pct": 2.7345755027499363,
+          "maximo_segun_puente_pct": 3.6109893160092055
+        },
+        "junio_banco": {
+          "fuente_pct": 6.4,
+          "modelo_pct": -0.3248524744814296,
+          "diferencia_pp": -6.72485247448143,
+          "minimo_segun_puente_pct": -0.4547774633936963,
+          "maximo_segun_puente_pct": 0.014479790405075299
+        },
+        "septiembre_banco": {
+          "fuente_pct": 5.8,
+          "modelo_pct": -1.7214892288260675,
+          "diferencia_pp": -7.521489228826067,
+          "minimo_segun_puente_pct": -1.8212607018263993,
+          "maximo_segun_puente_pct": -0.9563979283059298
+        },
+        "noviembre_eof": {
+          "fuente_pct": 5.43,
+          "modelo_pct": 3.7979210070375746,
+          "diferencia_pp": -1.632078992962425,
+          "minimo_segun_puente_pct": 3.691676773483765,
+          "maximo_segun_puente_pct": 3.866383003333951
+        },
+        "diciembre_banco": {
+          "fuente_pct": 4.8,
+          "modelo_pct": 3.629400268580807,
+          "diferencia_pp": -1.170599731419193,
+          "minimo_segun_puente_pct": 3.507699393467245,
+          "maximo_segun_puente_pct": 4.431191816662916
+        },
+        "promedio_fmi": {
+          "fuente_pct": 5.7,
+          "modelo_pct": 1.3392084352689126,
+          "diferencia_pp": -4.3607915647310875,
+          "minimo_segun_puente_pct": 1.3392084352689126,
+          "maximo_segun_puente_pct": 1.3392084352689126
+        }
+      },
+      "estacionario": {
+        "pib_deflactado_ipc_por_unidad_de_tendencia": 1.0201678253954203,
+        "crecimiento_pib_deflactado_ipc_trimestral_pct": 0.6437569334555304,
+        "consumo_privado_pct_pib": 69.05020388353562,
+        "inversion_privada_pct_pib": 14.359264874988044,
+        "ingresos_gnc_pct_pib": 18.43518596220086,
+        "gasto_primario_gnc_pct_pib": 18.187191478898104,
+        "intereses_gnc_pct_pib": 3.0441723811239174,
+        "balance_primario_pct_pib": 0.24799448330275123,
+        "balance_total_pct_pib": -2.7961778978211664,
+        "meta_balance_primario_pct_pib": 0.24799448330275337,
+        "inversion_publica_programada_pct_pib": 2.6,
+        "inversion_publica_ejecutada_pct_pib": 4.4529639874967994,
+        "tarifa_iva_efectiva_pct": 6.91798360253937,
+        "recaudo_iva_pct_pib": 7.292853976154419,
+        "deuda_bruta_pct_cuatro_pib_trimestrales": 50.981371716347525,
+        "cambio_real_indice_2026t4_100": 104.1803693200129,
+        "inflacion_trimestral_pct": 0.7417071777732875,
+        "tasa_politica_efectiva_anual_pct": 6.192999999999893
+      },
+      "presupuesto_estacionario": {
+        "horizonte": 1,
+        "balance_primario_si_se_repite_pct_pib": 0.2479944833027512,
+        "balance_primario_para_deuda_constante_pct_pib": 0.24799448330275997,
+        "excedente_para_amortizar_deuda_pp": -8.760353553682876e-15,
+        "inversion_ejecutada_pct_pib": 4.4529639874967994,
+        "inversion_programada_pct_pib": 2.6,
+        "iva_pct": 6.91798360253937
+      },
+      "extension": [
+        {
+          "horizonte": 256,
+          "iteraciones": 0,
+          "residuo_41_ecuaciones": 4.0245584642661925e-14,
+          "residuo_si_se_repite_el_ultimo": 0.000696229832910141,
+          "cambio_entre_ultimos_trimestres": 0.00046502877955423294,
+          "deuda_final_pct_pib_anual_representativo": 50.64743732265317
+        },
+        {
+          "horizonte": 512,
+          "iteraciones": 3,
+          "residuo_41_ecuaciones": 4.9960036108132044e-14,
+          "residuo_si_se_repite_el_ultimo": 3.5034351504314998e-06,
+          "cambio_entre_ultimos_trimestres": 1.545320679141593e-06,
+          "deuda_final_pct_pib_anual_representativo": 50.97956989655814,
+          "diferencia_primeros_12": 7.522900582351832e-05,
+          "diferencia_todo_horizonte_comun": 0.0026756426447835935,
+          "diferencia_entre_extremos": 0.017309185887331324
+        },
+        {
+          "horizonte": 1024,
+          "iteraciones": 2,
+          "residuo_41_ecuaciones": 4.487151391193341e-14,
+          "residuo_si_se_repite_el_ultimo": 2.8350440051116976e-09,
+          "cambio_entre_ultimos_trimestres": 2.406230478757543e-09,
+          "deuda_final_pct_pib_anual_representativo": 50.981369658352286,
+          "diferencia_primeros_12": 3.822165539624223e-08,
+          "diferencia_todo_horizonte_comun": 4.8057029602088797e-05,
+          "diferencia_entre_extremos": 0.00015066178111489137
+        },
+        {
+          "horizonte": 1536,
+          "iteraciones": 2,
+          "residuo_41_ecuaciones": 4.8109664400423454e-14,
+          "residuo_si_se_repite_el_ultimo": 2.576873899447681e-12,
+          "cambio_entre_ultimos_trimestres": 2.4303753454191224e-12,
+          "deuda_final_pct_pib_anual_representativo": 50.981371714383336,
+          "diferencia_primeros_12": 2.6201263381153694e-14,
+          "diferencia_todo_horizonte_comun": 1.369675894924427e-08,
+          "diferencia_entre_extremos": 1.7297652352143977e-07
+        },
+        {
+          "horizonte": 2048,
+          "iteraciones": 2,
+          "residuo_41_ecuaciones": 4.695318208310558e-14,
+          "residuo_si_se_repite_el_ultimo": 1.643130076445232e-14,
+          "cambio_entre_ultimos_trimestres": 2.400857290751901e-15,
+          "deuda_final_pct_pib_anual_representativo": 50.98137171634598,
+          "diferencia_primeros_12": 1.021405182655144e-14,
+          "diferencia_todo_horizonte_comun": 1.1971479363381832e-11,
+          "diferencia_entre_extremos": 1.7529235007973654e-10
+        }
+      ],
+      "continuacion": {
+        "rango_sistema_estacionario": 39,
+        "rango_con_iva_y_nivel_ipc": 41,
+        "evaluaciones": 7,
+        "residuo_41_ecuaciones": 8.881784197001252e-16,
+        "distancia_maxima_ultimos_16_al_fijo": 2.1668777883121493e-13,
+        "residuo_maximo_enlace_y_fijo": 1.7023419710919066e-13,
+        "identidades_enlace_y_fijo": {
+          "consumo_agregado": 1.1102230246251565e-16,
+          "base_iva_ventas_y_usos_sobre_pib": 4.3530995469096687e-16,
+          "iva_hogares_sobre_pib": 7.528667821435662e-18,
+          "iva_presupuesto_y_compras_sobre_pib": 4.163336342344337e-17,
+          "presupuesto_publico_sobre_pib": 5.528436424575279e-14,
+          "balanza_de_pagos_sobre_pib": 6.09927061125402e-14,
+          "inversion_segun_regla_sobre_pib": 1.6306400674181987e-15,
+          "tarifa_segun_regla": 0.0,
+          "exceso_deficit_sobre_meta": 2.168404344971009e-17,
+          "balance_realizado_menos_meta": 1.5955119170296683e-15,
+          "complementariedad_sube_iva_inversion": 0.0
+        },
+        "minimos_enlace_y_fijo": {
+          "consumo_con_acceso": 0.8813563344754268,
+          "consumo_sin_acceso": 0.48818217650729906,
+          "compuesto_utilidad_con_acceso": 0.6443553633262572,
+          "compuesto_utilidad_sin_acceso": 0.20994071817094534,
+          "base_iva": 1.0754484845914984,
+          "pib": 1.0201678253954203,
+          "Q": 0.6753845148069059,
+          "inversion_privada": 0.21689659298720435,
+          "capital_publico": 0.6504649984050894,
+          "producto_importado": 0.4302554732209696
+        },
+        "factores_descuento_patrimonio": {
+          "hogar": 0.9987853736848459,
+          "deuda_interna": 0.9987853736848459,
+          "deuda_externa": 0.9987853736848459
+        },
+        "optimalidad_local": {
+          "razones_minimas_inversion_empleo_insumos": {
+            "hi": 0.7293198732713849,
+            "hn": 0.8394431648321258,
+            "hm": 0.7713143292574774
+          },
+          "precios_y_salarios": {
+            "bienes_domesticos": {
+              "curvatura_maxima_ingreso_neto": 14.102248162869794,
+              "indice_rotemberg_minimo": 0.9329911786503312,
+              "cota_superior": -2.8420888114255494,
+              "trimestres_en_bloque": 26,
+              "mayor_autovalor_bloque": -2.8420888114255494,
+              "cota_superior_cola": -3.999213374565599
+            },
+            "bienes_importados": {
+              "curvatura_maxima_ingreso_neto": -2.8406364699371984,
+              "indice_rotemberg_minimo": 0.9901590765470945,
+              "cota_superior": -2.8406364699371984,
+              "trimestres_en_bloque": 0
+            },
+            "salarios": {
+              "curvatura_maxima_ingreso_neto": -2.193778147556632,
+              "indice_rotemberg_minimo": 0.9927087907165804,
+              "cota_superior": -2.193778147556632,
+              "trimestres_en_bloque": 0
+            }
+          }
+        }
+      },
+      "residuos_por_ecuacion": {
+        "Euler_domestic": 6.16516031225205e-15,
+        "Euler_foreign": 1.3700356249449e-15,
+        "Ricardian_budget": 1.3322676295501878e-15,
+        "CPI": 8.881784197001252e-16,
+        "inflation_domestic": 6.661338147750939e-16,
+        "inflation_imported": 4.440892098500626e-16,
+        "inflation_wage": 6.661338147750939e-16,
+        "Phillips_wage": 4.4728110104585994e-14,
+        "Phillips_domestic": 2.0872192862952943e-14,
+        "Phillips_imported": 3.234088344350461e-14,
+        "production": 7.947149521282317e-16,
+        "capital_rent": 1.1760143857827797e-15,
+        "labor_input_FOC": 6.937744001552553e-15,
+        "materials_FOC": 5.953570969552402e-15,
+        "private_capital": 4.0886760572426194e-16,
+        "capital_Euler": 1.8037216224232606e-15,
+        "investment_FOC": 6.2990253859886464e-15,
+        "public_capital": 9.3384548933407e-16,
+        "domestic_goods": 5.960362140961744e-16,
+        "primary_rule_investment": 4.930760296099991e-16,
+        "primary_balance_equality": 6.707597440443655e-15,
+        "realized_primary_deficit": 6.707597440443655e-15,
+        "relative_CPI_level": 6.661338147750939e-16,
+        "domestic_debt_flow": 5.516636147205747e-16,
+        "foreign_public_debt_flow": 6.43607550507337e-16,
+        "foreign_financing_cost": 4.440892098500626e-16,
+        "sovereign_premium": 3.035446729204421e-14,
+        "Taylor_annual": 4.695318208310558e-14,
+        "oil_nominal_lag1": 4.610044533676295e-16,
+        "oil_nominal_lag2": 4.674135166211185e-16,
+        "oil_nominal_lag3": 4.739116811652506e-16,
+        "oil_nominal_lag4": 4.80500185720831e-16,
+        "GDP_expenditure": 6.661338147750939e-16,
+        "GDP_lag1": 2.220446049250313e-16,
+        "GDP_lag2": 2.220446049250313e-16,
+        "GDP_lag3": 2.220446049250313e-16,
+        "GDP_lag4": 2.220446049250313e-16,
+        "expected_inflation1": 2.220446049250313e-16,
+        "expected_inflation2": 2.220446049250313e-16,
+        "expected_inflation3": 2.220446049250313e-16,
+        "risk_shock_AR1": 2.710505431213761e-18
+      },
+      "identidades": {
+        "consumo_agregado": 1.1102230246251565e-16,
+        "base_iva_ventas_y_usos_sobre_pib": 6.529649320363895e-16,
+        "iva_hogares_sobre_pib": 2.2586003464304883e-17,
+        "iva_presupuesto_y_compras_sobre_pib": 6.938893903907228e-17,
+        "presupuesto_publico_sobre_pib": 1.5941877942550634e-15,
+        "balanza_de_pagos_sobre_pib": 9.637938227287223e-16,
+        "inversion_segun_regla_sobre_pib": 1.5959455978986625e-16,
+        "tarifa_segun_regla": 1.8041124150158794e-16,
+        "exceso_deficit_sobre_meta": 1.4354836763708079e-16,
+        "balance_realizado_menos_meta": 2.0122792321330962e-16,
+        "complementariedad_sube_iva_inversion": 1.3877787807814457e-17
+      },
+      "minimos": {
+        "consumo_con_acceso": 0.7745644066706788,
+        "consumo_sin_acceso": 0.40351803380352985,
+        "compuesto_utilidad_con_acceso": 0.5562024195211813,
+        "compuesto_utilidad_sin_acceso": 0.18171933726968895,
+        "base_iva": 0.9250649674635453,
+        "pib": 0.8710262647037269,
+        "Q": 0.6010417021632531,
+        "inversion_privada": 0.12129287145585184,
+        "capital_publico": 0.3694453355880071,
+        "producto_importado": 0.3289797816105563
+      },
+      "orden_instrumentos": {
+        "errores_en_fracciones": {
+          "saldo_reconstruido_menos_meta": 2.0122792321330962e-16,
+          "recorte_sobre_pib_menos_estrictamente_necesario": 1.1796119636642288e-16,
+          "exceso_aumento_iva_sobre_faltante": 1.9905951886833861e-16,
+          "inversion_si_sube_iva": 4.330958135767131e-18,
+          "rebaja_de_iva": 1.3877787807814457e-17,
+          "ampliacion_menos_margen": 1.5265566588595902e-16
+        },
+        "trimestres_con_recorte": 23,
+        "primer_trimestre_inversion_cero": "2029-T1",
+        "primer_aumento_iva": "2029-T1",
+        "trimestres_con_inversion_cero": 2,
+        "trimestres_con_aumento_iva": 2,
+        "minimo_iva_pct": 5.71,
+        "maxima_inversion_sobre_programa_pp_pib": 4.227572446243205
+      },
+      "primera_transicion": {
+        "ecuaciones_en_2027t1": 41,
+        "residuo_maximo_escalado": 1.618713843520858e-14,
+        "rezagos_omitidos_sin_efecto": [
+          "co",
+          "yd",
+          "rk",
+          "mc",
+          "q",
+          "ig",
+          "Pi",
+          "pg",
+          "oil4",
+          "y4",
+          "F1",
+          "F2",
+          "F3"
+        ]
+      }
+    },
+    "transicion_25": {
+      "trimestres_2027": [
+        {
+          "pib_deflactado_ipc_por_unidad_de_tendencia": 0.9745984333547617,
+          "crecimiento_pib_deflactado_ipc_trimestral_pct": -4.1895312627957875,
+          "consumo_privado_pct_pib": 72.36204476912117,
+          "inversion_privada_pct_pib": 9.874553996165144,
+          "ingresos_gnc_pct_pib": 17.930957778400572,
+          "gasto_primario_gnc_pct_pib": 20.422352882675316,
+          "intereses_gnc_pct_pib": 6.074209086101756,
+          "balance_primario_pct_pib": -2.4913951042747406,
+          "balance_total_pct_pib": -8.565604190376497,
+          "meta_balance_primario_pct_pib": -2.4913951042747504,
+          "inversion_publica_programada_pct_pib": 2.316042187907465,
+          "inversion_publica_ejecutada_pct_pib": 5.749305921376005,
+          "tarifa_iva_efectiva_pct": 5.71,
+          "recaudo_iva_pct_pib": 6.794066039743825,
+          "deuda_bruta_pct_cuatro_pib_trimestrales": 59.66015093681718,
+          "cambio_real_indice_2026t4_100": 83.18959755976842,
+          "inflacion_trimestral_pct": 8.094401838696674,
+          "tasa_politica_efectiva_anual_pct": 19.597510032148424,
+          "balance_con_programa_e_iva_heredado_pct_pib": 0.9418686291937997,
+          "faltante_con_signo_pp_pib": -3.43326373346855,
+          "recorte_inversion_pp_pib": 0.0,
+          "cambio_iva_pp": 0.0
+        },
+        {
+          "pib_deflactado_ipc_por_unidad_de_tendencia": 0.9316226889183968,
+          "crecimiento_pib_deflactado_ipc_trimestral_pct": -3.794214880432445,
+          "consumo_privado_pct_pib": 69.80483316352642,
+          "inversion_privada_pct_pib": 9.917661408572048,
+          "ingresos_gnc_pct_pib": 18.0737048731805,
+          "gasto_primario_gnc_pct_pib": 21.00267159942567,
+          "intereses_gnc_pct_pib": 9.874933833019545,
+          "balance_primario_pct_pib": -2.928966726245171,
+          "balance_total_pct_pib": -12.803900559264715,
+          "meta_balance_primario_pct_pib": -2.9289667262451733,
+          "inversion_publica_programada_pct_pib": 2.316042187907465,
+          "inversion_publica_ejecutada_pct_pib": 5.67503753353877,
+          "tarifa_iva_efectiva_pct": 5.71,
+          "recaudo_iva_pct_pib": 6.377141837449841,
+          "deuda_bruta_pct_cuatro_pib_trimestrales": 66.20149028783882,
+          "cambio_real_indice_2026t4_100": 87.12420253000774,
+          "inflacion_trimestral_pct": -0.9450147674456622,
+          "tasa_politica_efectiva_anual_pct": 24.598980096942324,
+          "balance_con_programa_e_iva_heredado_pct_pib": 0.4300286193861337,
+          "faltante_con_signo_pp_pib": -3.358995345631307,
+          "recorte_inversion_pp_pib": 0.0,
+          "cambio_iva_pp": 0.0
+        },
+        {
+          "pib_deflactado_ipc_por_unidad_de_tendencia": 0.9165801115037673,
+          "crecimiento_pib_deflactado_ipc_trimestral_pct": -0.9813017120443246,
+          "consumo_privado_pct_pib": 69.86287064983465,
+          "inversion_privada_pct_pib": 10.580766509603793,
+          "ingresos_gnc_pct_pib": 17.390271308292757,
+          "gasto_primario_gnc_pct_pib": 20.21876680027148,
+          "intereses_gnc_pct_pib": 13.09985847473298,
+          "balance_primario_pct_pib": -2.8284954919787255,
+          "balance_total_pct_pib": -15.928353966711706,
+          "meta_balance_primario_pct_pib": -2.828495491978724,
+          "inversion_publica_programada_pct_pib": 2.316042187907465,
+          "inversion_publica_ejecutada_pct_pib": 4.726037458821992,
+          "tarifa_iva_efectiva_pct": 5.71,
+          "recaudo_iva_pct_pib": 6.159166709947414,
+          "deuda_bruta_pct_cuatro_pib_trimestrales": 72.62881088902074,
+          "cambio_real_indice_2026t4_100": 92.76354919858122,
+          "inflacion_trimestral_pct": -1.7869248494619572,
+          "tasa_politica_efectiva_anual_pct": 27.996783506649734,
+          "balance_con_programa_e_iva_heredado_pct_pib": -0.41850022106419865,
+          "faltante_con_signo_pp_pib": -2.4099952709145254,
+          "recorte_inversion_pp_pib": 0.0,
+          "cambio_iva_pp": 0.0
+        },
+        {
+          "pib_deflactado_ipc_por_unidad_de_tendencia": 0.9431703402438183,
+          "crecimiento_pib_deflactado_ipc_trimestral_pct": 3.5634586425926873,
+          "consumo_privado_pct_pib": 73.36564467333342,
+          "inversion_privada_pct_pib": 10.571482245507065,
+          "ingresos_gnc_pct_pib": 17.113639924179694,
+          "gasto_primario_gnc_pct_pib": 18.386381367597675,
+          "intereses_gnc_pct_pib": 14.2363729557105,
+          "balance_primario_pct_pib": -1.2727414434179802,
+          "balance_total_pct_pib": -15.50911439912848,
+          "meta_balance_primario_pct_pib": -1.2727414434179911,
+          "inversion_publica_programada_pct_pib": 2.316042187907465,
+          "inversion_publica_ejecutada_pct_pib": 3.23508103824606,
+          "tarifa_iva_efectiva_pct": 5.71,
+          "recaudo_iva_pct_pib": 6.5458392094215485,
+          "deuda_bruta_pct_cuatro_pib_trimestrales": 70.76477103845183,
+          "cambio_real_indice_2026t4_100": 92.03043475395027,
+          "inflacion_trimestral_pct": 5.886892443036684,
+          "tasa_politica_efectiva_anual_pct": 34.44824761489693,
+          "balance_con_programa_e_iva_heredado_pct_pib": -0.35370259307938545,
+          "faltante_con_signo_pp_pib": -0.9190388503386058,
+          "recorte_inversion_pp_pib": 0.0,
+          "cambio_iva_pp": 0.0
+        }
+      ],
+      "balance_primario_anual_2027_pct_pib": -2.3607246421641523,
+      "inflacion_t4_sobre_t4_pct": 11.350213096829087,
+      "contraste_ipc": {
+        "marzo_banco": {
+          "fuente_pct": 7.0,
+          "modelo_pct": 12.529507130717231,
+          "diferencia_pp": 5.529507130717231,
+          "minimo_segun_puente_pct": 12.153838995569878,
+          "maximo_segun_puente_pct": 13.11060718412529
+        },
+        "junio_banco": {
+          "fuente_pct": 6.4,
+          "modelo_pct": 9.169489968880296,
+          "diferencia_pp": 2.769489968880295,
+          "minimo_segun_puente_pct": 9.027189253748325,
+          "maximo_segun_puente_pct": 9.541144601025797
+        },
+        "septiembre_banco": {
+          "fuente_pct": 5.8,
+          "modelo_pct": 6.131673280678407,
+          "diferencia_pp": 0.33167328067840707,
+          "minimo_segun_puente_pct": 6.02392934670839,
+          "maximo_segun_puente_pct": 6.957900899509117
+        },
+        "noviembre_eof": {
+          "fuente_pct": 5.43,
+          "modelo_pct": 11.280617302678909,
+          "diferencia_pp": 5.850617302678909,
+          "minimo_segun_puente_pct": 11.16671402041649,
+          "maximo_segun_puente_pct": 11.354014661081857
+        },
+        "diciembre_banco": {
+          "fuente_pct": 4.8,
+          "modelo_pct": 11.099948059770837,
+          "diferencia_pp": 6.299948059770837,
+          "minimo_segun_puente_pct": 10.969473880928703,
+          "maximo_segun_puente_pct": 11.959540020313074
+        },
+        "promedio_fmi": {
+          "fuente_pct": 5.7,
+          "modelo_pct": 9.909095902010211,
+          "diferencia_pp": 4.209095902010211,
+          "minimo_segun_puente_pct": 9.909095902010211,
+          "maximo_segun_puente_pct": 9.909095902010211
+        }
+      },
+      "estacionario": {
+        "pib_deflactado_ipc_por_unidad_de_tendencia": 1.0390959743792056,
+        "crecimiento_pib_deflactado_ipc_trimestral_pct": 0.6437569334555304,
+        "consumo_privado_pct_pib": 67.54951220121981,
+        "inversion_privada_pct_pib": 14.10154131257925,
+        "ingresos_gnc_pct_pib": 20.08964117889813,
+        "gasto_primario_gnc_pct_pib": 19.914385256470176,
+        "intereses_gnc_pct_pib": 2.1512947851838637,
+        "balance_primario_pct_pib": 0.1752559224279509,
+        "balance_total_pct_pib": -1.976038862755913,
+        "meta_balance_primario_pct_pib": 0.17525592242794674,
+        "inversion_publica_programada_pct_pib": 2.6,
+        "inversion_publica_ejecutada_pct_pib": 6.386991331643383,
+        "tarifa_iva_efectiva_pct": 8.929824583643695,
+        "recaudo_iva_pct_pib": 9.223207427988957,
+        "deuda_bruta_pct_cuatro_pib_trimestrales": 36.02816969070781,
+        "cambio_real_indice_2026t4_100": 100.40551905178192,
+        "inflacion_trimestral_pct": 0.7417071777732875,
+        "tasa_politica_efectiva_anual_pct": 6.192999999999893
+      },
+      "presupuesto_estacionario": {
+        "horizonte": 1,
+        "balance_primario_si_se_repite_pct_pib": 0.1752559224279509,
+        "balance_primario_para_deuda_constante_pct_pib": 0.1752559224279609,
+        "excedente_para_amortizar_deuda_pp": -9.974659986866641e-15,
+        "inversion_ejecutada_pct_pib": 6.386991331643383,
+        "inversion_programada_pct_pib": 2.6,
+        "iva_pct": 8.929824583643695
+      },
+      "extension": [
+        {
+          "horizonte": 256,
+          "iteraciones": 0,
+          "residuo_41_ecuaciones": 4.672188561964201e-14,
+          "residuo_si_se_repite_el_ultimo": 0.0007085359660011781,
+          "cambio_entre_ultimos_trimestres": 0.000550025257625153,
+          "deuda_final_pct_pib_anual_representativo": 35.89656900894451
+        },
+        {
+          "horizonte": 512,
+          "iteraciones": 3,
+          "residuo_41_ecuaciones": 4.440892098500626e-14,
+          "residuo_si_se_repite_el_ultimo": 7.560766970143851e-06,
+          "cambio_entre_ultimos_trimestres": 2.349824471892248e-06,
+          "deuda_final_pct_pib_anual_representativo": 36.02355414257738,
+          "diferencia_primeros_12": 5.6833542980527785e-05,
+          "diferencia_todo_horizonte_comun": 0.004735392469498834,
+          "diferencia_entre_extremos": 0.028078207746655703
+        },
+        {
+          "horizonte": 1024,
+          "iteraciones": 2,
+          "residuo_41_ecuaciones": 4.533410683886056e-14,
+          "residuo_si_se_repite_el_ultimo": 1.8086220926713404e-09,
+          "cambio_entre_ultimos_trimestres": 1.929416404422568e-09,
+          "deuda_final_pct_pib_anual_representativo": 36.0281682421511,
+          "diferencia_primeros_12": 7.29581838831983e-08,
+          "diferencia_todo_horizonte_comun": 9.924111781556277e-05,
+          "diferencia_entre_extremos": 0.00022113172839954842
+        },
+        {
+          "horizonte": 1536,
+          "iteraciones": 2,
+          "residuo_41_ecuaciones": 4.625929269271486e-14,
+          "residuo_si_se_repite_el_ultimo": 1.6527037387590282e-12,
+          "cambio_entre_ultimos_trimestres": 1.762923140802286e-12,
+          "deuda_final_pct_pib_anual_representativo": 36.0281696892638,
+          "diferencia_primeros_12": 1.1879386363489175e-14,
+          "diferencia_todo_horizonte_comun": 8.852613420096134e-09,
+          "diferencia_entre_extremos": 1.36847816745167e-07
+        },
+        {
+          "horizonte": 2048,
+          "iteraciones": 2,
+          "residuo_41_ecuaciones": 4.7878367936959876e-14,
+          "residuo_si_se_repite_el_ultimo": 1.6422048905913776e-14,
+          "cambio_entre_ultimos_trimestres": 1.4988010832439613e-15,
+          "deuda_final_pct_pib_anual_representativo": 36.02816969070686,
+          "diferencia_primeros_12": 7.216449660063518e-15,
+          "diferencia_todo_horizonte_comun": 1.235977986624448e-11,
+          "diferencia_entre_extremos": 1.2936618443148973e-10
+        }
+      ],
+      "continuacion": {
+        "rango_sistema_estacionario": 39,
+        "rango_con_iva_y_nivel_ipc": 41,
+        "evaluaciones": 7,
+        "residuo_41_ecuaciones": 1.3950067952646825e-15,
+        "distancia_maxima_ultimos_16_al_fijo": 1.375566327510569e-13,
+        "residuo_maximo_enlace_y_fijo": 1.041839722383752e-13,
+        "identidades_enlace_y_fijo": {
+          "consumo_agregado": 0.0,
+          "base_iva_ventas_y_usos_sobre_pib": 0.0,
+          "iva_hogares_sobre_pib": 0.0,
+          "iva_presupuesto_y_compras_sobre_pib": 2.7755575615628914e-17,
+          "presupuesto_publico_sobre_pib": 3.055769561926127e-14,
+          "balanza_de_pagos_sobre_pib": 1.5719583804139214e-14,
+          "inversion_segun_regla_sobre_pib": 9.43689570931383e-16,
+          "tarifa_segun_regla": 0.0,
+          "exceso_deficit_sobre_meta": 0.0,
+          "balance_realizado_menos_meta": 9.341485918135106e-16,
+          "complementariedad_sube_iva_inversion": 0.0
+        },
+        "minimos_enlace_y_fijo": {
+          "consumo_con_acceso": 0.8766746643558662,
+          "consumo_sin_acceso": 0.48829599244430905,
+          "compuesto_utilidad_con_acceso": 0.6396090623215537,
+          "compuesto_utilidad_sin_acceso": 0.20997865681661532,
+          "base_iva": 1.0732347113337328,
+          "pib": 1.0390959743792056,
+          "Q": 0.6687001939159191,
+          "inversion_privada": 0.21912442891089656,
+          "capital_publico": 0.9472425004868313,
+          "producto_importado": 0.4403963812442526
+        },
+        "factores_descuento_patrimonio": {
+          "hogar": 0.9987853736848459,
+          "deuda_interna": 0.9987853736848459,
+          "deuda_externa": 0.9987853736848459
+        },
+        "optimalidad_local": {
+          "razones_minimas_inversion_empleo_insumos": {
+            "hi": 0.7334293088422993,
+            "hn": 0.7929909220082837,
+            "hm": 0.7437264671252791
+          },
+          "precios_y_salarios": {
+            "bienes_domesticos": {
+              "curvatura_maxima_ingreso_neto": 10.6593316888429,
+              "indice_rotemberg_minimo": 0.9236816580095036,
+              "cota_superior": -3.062146872713579,
+              "trimestres_en_bloque": 23,
+              "mayor_autovalor_bloque": -3.062146872713579,
+              "cota_superior_cola": -3.9997925351628325
+            },
+            "bienes_importados": {
+              "curvatura_maxima_ingreso_neto": -1.6788927766066664,
+              "indice_rotemberg_minimo": 0.9888700229563777,
+              "cota_superior": -1.6788927766066664,
+              "trimestres_en_bloque": 0
+            },
+            "salarios": {
+              "curvatura_maxima_ingreso_neto": -2.3239432337890733,
+              "indice_rotemberg_minimo": 0.9844518046190143,
+              "cota_superior": -2.3239432337890733,
+              "trimestres_en_bloque": 0
+            }
+          }
+        }
+      },
+      "residuos_por_ecuacion": {
+        "Euler_domestic": 7.398192374702459e-15,
+        "Euler_foreign": 5.06913181229613e-15,
+        "Ricardian_budget": 1.3322676295501878e-15,
+        "CPI": 8.881784197001252e-16,
+        "inflation_domestic": 8.881784197001252e-16,
+        "inflation_imported": 6.661338147750939e-16,
+        "inflation_wage": 6.661338147750939e-16,
+        "Phillips_wage": 3.153767632437549e-14,
+        "Phillips_domestic": 1.822836586534704e-14,
+        "Phillips_imported": 4.0679265511656126e-14,
+        "production": 7.947149521282317e-16,
+        "capital_rent": 1.003532275867972e-15,
+        "labor_input_FOC": 8.747590262827133e-15,
+        "materials_FOC": 7.327471962526033e-15,
+        "private_capital": 3.6418262149210216e-16,
+        "capital_Euler": 6.0670636390600586e-15,
+        "investment_FOC": 8.394456994739467e-15,
+        "public_capital": 1.2278338841244253e-15,
+        "domestic_goods": 7.324273235719082e-16,
+        "primary_rule_investment": 0.0,
+        "primary_balance_equality": 6.1076722383350086e-15,
+        "realized_primary_deficit": 5.999252021086458e-15,
+        "relative_CPI_level": 6.661338147750939e-16,
+        "domestic_debt_flow": 5.516636147205747e-16,
+        "foreign_public_debt_flow": 4.0225471906708567e-16,
+        "foreign_financing_cost": 4.440892098500626e-16,
+        "sovereign_premium": 3.577604587946618e-14,
+        "Taylor_annual": 4.7878367936959876e-14,
+        "oil_nominal_lag1": 4.610044533676295e-16,
+        "oil_nominal_lag2": 4.674135166211185e-16,
+        "oil_nominal_lag3": 4.739116811652506e-16,
+        "oil_nominal_lag4": 4.80500185720831e-16,
+        "GDP_expenditure": 6.661338147750939e-16,
+        "GDP_lag1": 2.220446049250313e-16,
+        "GDP_lag2": 2.220446049250313e-16,
+        "GDP_lag3": 2.220446049250313e-16,
+        "GDP_lag4": 2.220446049250313e-16,
+        "expected_inflation1": 2.220446049250313e-16,
+        "expected_inflation2": 2.220446049250313e-16,
+        "expected_inflation3": 2.220446049250313e-16,
+        "risk_shock_AR1": 2.710505431213761e-18
+      },
+      "identidades": {
+        "consumo_agregado": 1.1102230246251565e-16,
+        "base_iva_ventas_y_usos_sobre_pib": 8.922886996275e-16,
+        "iva_hogares_sobre_pib": 2.916568884540807e-17,
+        "iva_presupuesto_y_compras_sobre_pib": 9.71445146547012e-17,
+        "presupuesto_publico_sobre_pib": 1.1802866765634161e-15,
+        "balanza_de_pagos_sobre_pib": 8.247104783214826e-16,
+        "inversion_segun_regla_sobre_pib": 2.498001805406602e-16,
+        "tarifa_segun_regla": 5.551115123125783e-17,
+        "exceso_deficit_sobre_meta": 1.4072944198861848e-16,
+        "balance_realizado_menos_meta": 1.8323016715005025e-16,
+        "complementariedad_sube_iva_inversion": 0.0
+      },
+      "minimos": {
+        "consumo_con_acceso": 0.7946034069800618,
+        "consumo_sin_acceso": 0.41982368229375416,
+        "compuesto_utilidad_con_acceso": 0.5422086918017772,
+        "compuesto_utilidad_sin_acceso": 0.187154553433097,
+        "base_iva": 0.9661686315674693,
+        "pib": 0.895149372966863,
+        "Q": 0.5637615542773643,
+        "inversion_privada": 0.14495289091734576,
+        "capital_publico": 0.40397221633555735,
+        "producto_importado": 0.3805450328650672
+      },
+      "orden_instrumentos": {
+        "errores_en_fracciones": {
+          "saldo_reconstruido_menos_meta": 1.8323016715005025e-16,
+          "recorte_sobre_pib_menos_estrictamente_necesario": 8.326672684688674e-17,
+          "exceso_aumento_iva_sobre_faltante": 5.551115123125783e-17,
+          "inversion_si_sube_iva": 0.0,
+          "rebaja_de_iva": 0.0,
+          "ampliacion_menos_margen": 1.8041124150158794e-16
+        },
+        "trimestres_con_recorte": 11,
+        "primer_trimestre_inversion_cero": "2028-T3",
+        "primer_aumento_iva": "2028-T3",
+        "trimestres_con_inversion_cero": 2,
+        "trimestres_con_aumento_iva": 2,
+        "minimo_iva_pct": 5.71,
+        "maxima_inversion_sobre_programa_pp_pib": 3.9543600810387187
+      },
+      "primera_transicion": {
+        "ecuaciones_en_2027t1": 41,
+        "residuo_maximo_escalado": 2.1279274638648836e-14,
+        "rezagos_omitidos_sin_efecto": [
+          "co",
+          "yd",
+          "rk",
+          "mc",
+          "q",
+          "ig",
+          "Pi",
+          "pg",
+          "oil4",
+          "y4",
+          "F1",
+          "F2",
+          "F3"
+        ]
+      }
+    },
+    "transicion_26": {
+      "trimestres_2027": [
+        {
+          "pib_deflactado_ipc_por_unidad_de_tendencia": 0.9529786723110466,
+          "crecimiento_pib_deflactado_ipc_trimestral_pct": -6.314918877522935,
+          "consumo_privado_pct_pib": 69.76289549821232,
+          "inversion_privada_pct_pib": 12.654245756962942,
+          "ingresos_gnc_pct_pib": 17.880095252640835,
+          "gasto_primario_gnc_pct_pib": 21.310568374550535,
+          "intereses_gnc_pct_pib": 6.722646986771358,
+          "balance_primario_pct_pib": -3.4304731219096998,
+          "balance_total_pct_pib": -10.153120108681058,
+          "meta_balance_primario_pct_pib": -3.4304731219097024,
+          "inversion_publica_programada_pct_pib": 2.316042187907465,
+          "inversion_publica_ejecutada_pct_pib": 6.518346775811069,
+          "tarifa_iva_efectiva_pct": 5.71,
+          "recaudo_iva_pct_pib": 6.29676748433506,
+          "deuda_bruta_pct_cuatro_pib_trimestrales": 67.13983420692611,
+          "cambio_real_indice_2026t4_100": 103.45416656099908,
+          "inflacion_trimestral_pct": 1.9978624583396387,
+          "tasa_politica_efectiva_anual_pct": 8.75135462437866,
+          "balance_con_programa_e_iva_heredado_pct_pib": 0.7718314659939052,
+          "faltante_con_signo_pp_pib": -4.202304587903607,
+          "recorte_inversion_pp_pib": 0.0,
+          "cambio_iva_pp": 0.0
+        },
+        {
+          "pib_deflactado_ipc_por_unidad_de_tendencia": 0.9481334360019734,
+          "crecimiento_pib_deflactado_ipc_trimestral_pct": 0.13205315713391563,
+          "consumo_privado_pct_pib": 69.96211646112454,
+          "inversion_privada_pct_pib": 11.75928155438421,
+          "ingresos_gnc_pct_pib": 17.920601499371426,
+          "gasto_primario_gnc_pct_pib": 20.59398488762828,
+          "intereses_gnc_pct_pib": 5.516017293102843,
+          "balance_primario_pct_pib": -2.673383388256859,
+          "balance_total_pct_pib": -8.189400681359702,
+          "meta_balance_primario_pct_pib": -2.67338338825686,
+          "inversion_publica_programada_pct_pib": 2.316042187907465,
+          "inversion_publica_ejecutada_pct_pib": 5.7580185437306435,
+          "tarifa_iva_efectiva_pct": 5.71,
+          "recaudo_iva_pct_pib": 6.194595279587747,
+          "deuda_bruta_pct_cuatro_pib_trimestrales": 68.8713083344871,
+          "cambio_real_indice_2026t4_100": 104.0487888261073,
+          "inflacion_trimestral_pct": 0.3951129879140147,
+          "tasa_politica_efectiva_anual_pct": 12.341785843725074,
+          "balance_con_programa_e_iva_heredado_pct_pib": 0.76859296756632,
+          "faltante_con_signo_pp_pib": -3.44197635582318,
+          "recorte_inversion_pp_pib": 0.0,
+          "cambio_iva_pp": 0.0
+        },
+        {
+          "pib_deflactado_ipc_por_unidad_de_tendencia": 0.9425329913647797,
+          "crecimiento_pib_deflactado_ipc_trimestral_pct": 0.04927332241260185,
+          "consumo_privado_pct_pib": 70.54176058395612,
+          "inversion_privada_pct_pib": 11.342263724119503,
+          "ingresos_gnc_pct_pib": 17.397662175487728,
+          "gasto_primario_gnc_pct_pib": 19.8336467126505,
+          "intereses_gnc_pct_pib": 7.440739402159876,
+          "balance_primario_pct_pib": -2.435984537162766,
+          "balance_total_pct_pib": -9.876723939322643,
+          "meta_balance_primario_pct_pib": -2.4359845371627693,
+          "inversion_publica_programada_pct_pib": 2.316042187907465,
+          "inversion_publica_ejecutada_pct_pib": 4.9455798540787566,
+          "tarifa_iva_efectiva_pct": 5.71,
+          "recaudo_iva_pct_pib": 6.1487534033800335,
+          "deuda_bruta_pct_cuatro_pib_trimestrales": 71.09430891699625,
+          "cambio_real_indice_2026t4_100": 105.26726556131358,
+          "inflacion_trimestral_pct": 0.5451425554475309,
+          "tasa_politica_efectiva_anual_pct": 14.54552007978931,
+          "balance_con_programa_e_iva_heredado_pct_pib": 0.19355312900852586,
+          "faltante_con_signo_pp_pib": -2.629537666171295,
+          "recorte_inversion_pp_pib": 0.0,
+          "cambio_iva_pp": 0.0
+        },
+        {
+          "pib_deflactado_ipc_por_unidad_de_tendencia": 0.9427846026808832,
+          "crecimiento_pib_deflactado_ipc_trimestral_pct": 0.67062401224387,
+          "consumo_privado_pct_pib": 71.08235971286963,
+          "inversion_privada_pct_pib": 11.072026833880358,
+          "ingresos_gnc_pct_pib": 17.31857417734785,
+          "gasto_primario_gnc_pct_pib": 19.396674549221068,
+          "intereses_gnc_pct_pib": 8.668067065103555,
+          "balance_primario_pct_pib": -2.0781003718732154,
+          "balance_total_pct_pib": -10.74616743697677,
+          "meta_balance_primario_pct_pib": -2.0781003718732105,
+          "inversion_publica_programada_pct_pib": 2.316042187907465,
+          "inversion_publica_ejecutada_pct_pib": 4.525652299382202,
+          "tarifa_iva_efectiva_pct": 5.71,
+          "recaudo_iva_pct_pib": 6.140871765891398,
+          "deuda_bruta_pct_cuatro_pib_trimestrales": 72.48520658243626,
+          "cambio_real_indice_2026t4_100": 105.9009370431333,
+          "inflacion_trimestral_pct": 1.5198952736937166,
+          "tasa_politica_efectiva_anual_pct": 13.613047836763513,
+          "balance_con_programa_e_iva_heredado_pct_pib": 0.13150973960152113,
+          "faltante_con_signo_pp_pib": -2.2096101114747317,
+          "recorte_inversion_pp_pib": 0.0,
+          "cambio_iva_pp": 0.0
+        }
+      ],
+      "balance_primario_anual_2027_pct_pib": -2.6491337705730427,
+      "inflacion_t4_sobre_t4_pct": 4.523970470162997,
+      "contraste_ipc": {
+        "marzo_banco": {
+          "fuente_pct": 7.0,
+          "modelo_pct": 6.182827191655016,
+          "diferencia_pp": -0.8171728083449841,
+          "minimo_segun_puente_pct": 5.828346791865968,
+          "maximo_segun_puente_pct": 6.731153120785893
+        },
+        "junio_banco": {
+          "fuente_pct": 6.4,
+          "modelo_pct": 4.4059824575171325,
+          "diferencia_pp": -1.9940175424828679,
+          "minimo_segun_puente_pct": 4.269890899591977,
+          "maximo_segun_puente_pct": 4.761420291064766
+        },
+        "septiembre_banco": {
+          "fuente_pct": 5.8,
+          "modelo_pct": 3.9108504452151305,
+          "diferencia_pp": -1.8891495547848693,
+          "minimo_segun_puente_pct": 3.8053610709024355,
+          "maximo_segun_puente_pct": 4.719789114324513
+        },
+        "noviembre_eof": {
+          "fuente_pct": 5.43,
+          "modelo_pct": 4.458641194804769,
+          "diferencia_pp": -0.9713588051952309,
+          "minimo_segun_puente_pct": 4.351720669189807,
+          "maximo_segun_puente_pct": 4.5275389823251855
+        },
+        "diciembre_banco": {
+          "fuente_pct": 4.8,
+          "modelo_pct": 4.289047746481778,
+          "diferencia_pp": -0.510952253518222,
+          "minimo_segun_puente_pct": 4.1665721908709985,
+          "maximo_segun_puente_pct": 5.095943056345065
+        },
+        "promedio_fmi": {
+          "fuente_pct": 5.7,
+          "modelo_pct": 4.86902711943944,
+          "diferencia_pp": -0.8309728805605605,
+          "minimo_segun_puente_pct": 4.86902711943944,
+          "maximo_segun_puente_pct": 4.86902711943944
+        }
+      },
+      "estacionario": {
+        "pib_deflactado_ipc_por_unidad_de_tendencia": 1.0156492258235228,
+        "crecimiento_pib_deflactado_ipc_trimestral_pct": 0.6437569334555304,
+        "consumo_privado_pct_pib": 69.31433332783656,
+        "inversion_privada_pct_pib": 14.409957730613348,
+        "ingresos_gnc_pct_pib": 18.110523109223475,
+        "gasto_primario_gnc_pct_pib": 17.867387331022186,
+        "intereses_gnc_pct_pib": 2.9845309903924795,
+        "balance_primario_pct_pib": 0.24313577820128612,
+        "balance_total_pct_pib": -2.741395212191193,
+        "meta_balance_primario_pct_pib": 0.24313577820128637,
+        "inversion_publica_programada_pct_pib": 2.6,
+        "inversion_publica_ejecutada_pct_pib": 4.0786438413084625,
+        "tarifa_iva_efectiva_pct": 6.529575331799905,
+        "recaudo_iva_pct_pib": 6.910941413524728,
+        "deuda_bruta_pct_cuatro_pib_trimestrales": 49.9825452604565,
+        "cambio_real_indice_2026t4_100": 104.84654529534981,
+        "inflacion_trimestral_pct": 0.7417071777732875,
+        "tasa_politica_efectiva_anual_pct": 6.192999999999893
+      },
+      "presupuesto_estacionario": {
+        "horizonte": 1,
+        "balance_primario_si_se_repite_pct_pib": 0.2431357782012861,
+        "balance_primario_para_deuda_constante_pct_pib": 0.24313577820129656,
+        "excedente_para_amortizar_deuda_pp": -1.0451708942760263e-14,
+        "inversion_ejecutada_pct_pib": 4.0786438413084625,
+        "inversion_programada_pct_pib": 2.6,
+        "iva_pct": 6.529575331799905
+      },
+      "extension": [
+        {
+          "horizonte": 256,
+          "iteraciones": 0,
+          "residuo_41_ecuaciones": 4.3021142204224816e-14,
+          "residuo_si_se_repite_el_ultimo": 0.00069188126208287,
+          "cambio_entre_ultimos_trimestres": 0.0003989002112395612,
+          "deuda_final_pct_pib_anual_representativo": 49.63749734295038
+        },
+        {
+          "horizonte": 512,
+          "iteraciones": 3,
+          "residuo_41_ecuaciones": 4.3021142204224816e-14,
+          "residuo_si_se_repite_el_ultimo": 3.5737399393109825e-06,
+          "cambio_entre_ultimos_trimestres": 1.5043752688015388e-06,
+          "deuda_final_pct_pib_anual_representativo": 49.981303720716134,
+          "diferencia_primeros_12": 9.64675642293189e-05,
+          "diferencia_todo_horizonte_comun": 0.0032841476534488656,
+          "diferencia_entre_extremos": 0.014238910757227163
+        },
+        {
+          "horizonte": 1024,
+          "iteraciones": 2,
+          "residuo_41_ecuaciones": 4.464021744846984e-14,
+          "residuo_si_se_repite_el_ultimo": 3.042000679132073e-09,
+          "cambio_entre_ultimos_trimestres": 2.4886384897282454e-09,
+          "deuda_final_pct_pib_anual_representativo": 49.98254308774139,
+          "diferencia_primeros_12": 2.5739304465588475e-08,
+          "diferencia_todo_horizonte_comun": 3.4642162064113524e-05,
+          "diferencia_entre_extremos": 0.00014976268327233921
+        },
+        {
+          "horizonte": 1536,
+          "iteraciones": 2,
+          "residuo_41_ecuaciones": 4.695318208310558e-14,
+          "residuo_si_se_repite_el_ultimo": 2.8428648324307915e-12,
+          "cambio_entre_ultimos_trimestres": 2.5587310048535983e-12,
+          "deuda_final_pct_pib_anual_representativo": 49.98254525836428,
+          "diferencia_primeros_12": 1.5987211554602254e-14,
+          "diferencia_todo_horizonte_comun": 1.4362366684839145e-08,
+          "diferencia_entre_extremos": 1.8035608198574415e-07
+        },
+        {
+          "horizonte": 2048,
+          "iteraciones": 2,
+          "residuo_41_ecuaciones": 5.435466891393996e-14,
+          "residuo_si_se_repite_el_ultimo": 1.6875389974302386e-14,
+          "cambio_entre_ultimos_trimestres": 2.5673907444456745e-15,
+          "deuda_final_pct_pib_anual_representativo": 49.982545260454565,
+          "diferencia_primeros_12": 1.1657341758564144e-14,
+          "diferencia_todo_horizonte_comun": 1.1791734255695019e-11,
+          "diferencia_entre_extremos": 1.846330449639666e-10
+        }
+      ],
+      "continuacion": {
+        "rango_sistema_estacionario": 39,
+        "rango_con_iva_y_nivel_ipc": 41,
+        "evaluaciones": 9,
+        "residuo_41_ecuaciones": 6.505213034913027e-16,
+        "distancia_maxima_ultimos_16_al_fijo": 2.282896094385478e-13,
+        "residuo_maximo_enlace_y_fijo": 1.798883103668007e-13,
+        "identidades_enlace_y_fijo": {
+          "consumo_agregado": 0.0,
+          "base_iva_ventas_y_usos_sobre_pib": 2.1862331923208038e-16,
+          "iva_hogares_sobre_pib": 0.0,
+          "iva_presupuesto_y_compras_sobre_pib": 1.3877787807814457e-17,
+          "presupuesto_publico_sobre_pib": 6.831978726002511e-14,
+          "balanza_de_pagos_sobre_pib": 5.154898748237045e-14,
+          "inversion_segun_regla_sobre_pib": 2.033095913844818e-15,
+          "tarifa_segun_regla": 0.0,
+          "exceso_deficit_sobre_meta": 2.6020852139652106e-18,
+          "balance_realizado_menos_meta": 2.0469737016526324e-15,
+          "complementariedad_sube_iva_inversion": 0.0
+        },
+        "minimos_enlace_y_fijo": {
+          "consumo_con_acceso": 0.8808732383529115,
+          "consumo_sin_acceso": 0.4878004638551262,
+          "compuesto_utilidad_con_acceso": 0.6440890244279789,
+          "compuesto_utilidad_sin_acceso": 0.20981348062022104,
+          "base_iva": 1.0749691886046848,
+          "pib": 1.0156492258235228,
+          "Q": 0.6763886594916894,
+          "inversion_privada": 0.21637651974008235,
+          "capital_publico": 0.5934307909619169,
+          "producto_importado": 0.4283166708033105
+        },
+        "factores_descuento_patrimonio": {
+          "hogar": 0.9987853736848459,
+          "deuda_interna": 0.9987853736848459,
+          "deuda_externa": 0.9987853736848459
+        },
+        "optimalidad_local": {
+          "razones_minimas_inversion_empleo_insumos": {
+            "hi": 0.879995655970534,
+            "hn": 0.8692949261816709,
+            "hm": 0.8092398825603959
+          },
+          "precios_y_salarios": {
+            "bienes_domesticos": {
+              "curvatura_maxima_ingreso_neto": 7.131342760529543,
+              "indice_rotemberg_minimo": 0.9466799897574256,
+              "cota_superior": -3.7622868083155945,
+              "trimestres_en_bloque": 25,
+              "mayor_autovalor_bloque": -3.7622868083155945,
+              "cota_superior_cola": -3.99825059668963
+            },
+            "bienes_importados": {
+              "curvatura_maxima_ingreso_neto": -3.919066846775518,
+              "indice_rotemberg_minimo": 0.9960397755028502,
+              "cota_superior": -3.919066846775518,
+              "trimestres_en_bloque": 0
+            },
+            "salarios": {
+              "curvatura_maxima_ingreso_neto": -2.754497382563187,
+              "indice_rotemberg_minimo": 0.9918045225626522,
+              "cota_superior": -2.754497382563187,
+              "trimestres_en_bloque": 0
+            }
+          }
+        }
+      },
+      "residuos_por_ecuacion": {
+        "Euler_domestic": 5.20613537479062e-15,
+        "Euler_foreign": 1.7810463124283697e-15,
+        "Ricardian_budget": 1.3322676295501878e-15,
+        "CPI": 8.881784197001252e-16,
+        "inflation_domestic": 6.661338147750939e-16,
+        "inflation_imported": 6.661338147750939e-16,
+        "inflation_wage": 8.881784197001252e-16,
+        "Phillips_wage": 3.7149103238043324e-14,
+        "Phillips_domestic": 2.010370019869985e-14,
+        "Phillips_imported": 3.220915287954762e-14,
+        "production": 1.0596199361709755e-15,
+        "capital_rent": 5.01766137933986e-16,
+        "labor_input_FOC": 1.040661600232883e-14,
+        "materials_FOC": 1.5543122344752192e-15,
+        "private_capital": 3.4630862779923826e-16,
+        "capital_Euler": 1.147822850632984e-15,
+        "investment_FOC": 7.512795717061609e-15,
+        "public_capital": 9.85725794297074e-16,
+        "domestic_goods": 9.106108826469321e-16,
+        "primary_rule_investment": 0.0,
+        "primary_balance_equality": 7.401486830834377e-15,
+        "realized_primary_deficit": 6.707597440443655e-15,
+        "relative_CPI_level": 6.661338147750939e-16,
+        "domestic_debt_flow": 5.516636147205747e-16,
+        "foreign_public_debt_flow": 6.43607550507337e-16,
+        "foreign_financing_cost": 4.440892098500626e-16,
+        "sovereign_premium": 3.44994825350782e-14,
+        "Taylor_annual": 5.435466891393996e-14,
+        "oil_nominal_lag1": 4.610044533676295e-16,
+        "oil_nominal_lag2": 4.674135166211185e-16,
+        "oil_nominal_lag3": 4.739116811652506e-16,
+        "oil_nominal_lag4": 4.80500185720831e-16,
+        "GDP_expenditure": 6.661338147750939e-16,
+        "GDP_lag1": 2.220446049250313e-16,
+        "GDP_lag2": 2.220446049250313e-16,
+        "GDP_lag3": 2.220446049250313e-16,
+        "GDP_lag4": 2.220446049250313e-16,
+        "expected_inflation1": 2.220446049250313e-16,
+        "expected_inflation2": 2.220446049250313e-16,
+        "expected_inflation3": 2.220446049250313e-16,
+        "risk_shock_AR1": 2.710505431213761e-18
+      },
+      "identidades": {
+        "consumo_agregado": 1.1102230246251565e-16,
+        "base_iva_ventas_y_usos_sobre_pib": 8.74507309738644e-16,
+        "iva_hogares_sobre_pib": 2.2366594557038674e-17,
+        "iva_presupuesto_y_compras_sobre_pib": 8.326672684688674e-17,
+        "presupuesto_publico_sobre_pib": 1.2648660972739185e-15,
+        "balanza_de_pagos_sobre_pib": 1.0392084618364223e-15,
+        "inversion_segun_regla_sobre_pib": 1.942890293094024e-16,
+        "tarifa_segun_regla": 2.7755575615628914e-17,
+        "exceso_deficit_sobre_meta": 1.2620113287731272e-16,
+        "balance_realizado_menos_meta": 2.220446049250313e-16,
+        "complementariedad_sube_iva_inversion": 0.0
+      },
+      "minimos": {
+        "consumo_con_acceso": 0.8170489859180069,
+        "consumo_sin_acceso": 0.4283259244680751,
+        "compuesto_utilidad_con_acceso": 0.5814323757801589,
+        "compuesto_utilidad_sin_acceso": 0.18998863415787068,
+        "base_iva": 0.9604481579361919,
+        "pib": 0.9043355481107949,
+        "Q": 0.6294581805871341,
+        "inversion_privada": 0.15090455370107278,
+        "capital_publico": 0.37083838333106317,
+        "producto_importado": 0.3577130947294655
+      },
+      "orden_instrumentos": {
+        "errores_en_fracciones": {
+          "saldo_reconstruido_menos_meta": 2.220446049250313e-16,
+          "recorte_sobre_pib_menos_estrictamente_necesario": 1.3877787807814457e-16,
+          "exceso_aumento_iva_sobre_faltante": 8.673617379884035e-17,
+          "inversion_si_sube_iva": 0.0,
+          "rebaja_de_iva": 0.0,
+          "ampliacion_menos_margen": 2.237793284010081e-16
+        },
+        "trimestres_con_recorte": 29,
+        "primer_trimestre_inversion_cero": "2029-T1",
+        "primer_aumento_iva": "2029-T1",
+        "trimestres_con_inversion_cero": 2,
+        "trimestres_con_aumento_iva": 2,
+        "minimo_iva_pct": 5.71,
+        "maxima_inversion_sobre_programa_pp_pib": 4.202304587903605
+      },
+      "primera_transicion": {
+        "ecuaciones_en_2027t1": 41,
+        "residuo_maximo_escalado": 1.3100631690576847e-14,
+        "rezagos_omitidos_sin_efecto": [
+          "co",
+          "yd",
+          "rk",
+          "mc",
+          "q",
+          "ig",
+          "Pi",
+          "pg",
+          "oil4",
+          "y4",
+          "F1",
+          "F2",
+          "F3"
+        ]
+      }
+    },
+    "transicion_27": {
+      "trimestres_2027": [
+        {
+          "pib_deflactado_ipc_por_unidad_de_tendencia": 0.9764814404814771,
+          "crecimiento_pib_deflactado_ipc_trimestral_pct": -4.004417282235517,
+          "consumo_privado_pct_pib": 71.38291654060752,
+          "inversion_privada_pct_pib": 12.645779715168528,
+          "ingresos_gnc_pct_pib": 17.960326177152428,
+          "gasto_primario_gnc_pct_pib": 20.787962104472363,
+          "intereses_gnc_pct_pib": 6.374691200226175,
+          "balance_primario_pct_pib": -2.8276359273199354,
+          "balance_total_pct_pib": -9.202327127546111,
+          "meta_balance_primario_pct_pib": -2.827635927319931,
+          "inversion_publica_programada_pct_pib": 2.316042187907465,
+          "inversion_publica_ejecutada_pct_pib": 6.273769730068096,
+          "tarifa_iva_efectiva_pct": 5.71,
+          "recaudo_iva_pct_pib": 6.489360290147727,
+          "deuda_bruta_pct_cuatro_pib_trimestrales": 63.5271826285721,
+          "cambio_real_indice_2026t4_100": 100.06263154147416,
+          "inflacion_trimestral_pct": 4.898687931845891,
+          "tasa_politica_efectiva_anual_pct": 11.628936442243877,
+          "balance_con_programa_e_iva_heredado_pct_pib": 1.130091614840696,
+          "faltante_con_signo_pp_pib": -3.9577275421606273,
+          "recorte_inversion_pp_pib": 0.0,
+          "cambio_iva_pp": 0.0
+        },
+        {
+          "pib_deflactado_ipc_por_unidad_de_tendencia": 0.9623120472728708,
+          "crecimiento_pib_deflactado_ipc_trimestral_pct": -0.8166507167691073,
+          "consumo_privado_pct_pib": 70.6150013859461,
+          "inversion_privada_pct_pib": 12.083283629059814,
+          "ingresos_gnc_pct_pib": 17.994548323027395,
+          "gasto_primario_gnc_pct_pib": 20.436847882930817,
+          "intereses_gnc_pct_pib": 6.503065066247294,
+          "balance_primario_pct_pib": -2.442299559903419,
+          "balance_total_pct_pib": -8.945364626150713,
+          "meta_balance_primario_pct_pib": -2.442299559903427,
+          "inversion_publica_programada_pct_pib": 2.316042187907465,
+          "inversion_publica_ejecutada_pct_pib": 5.737809427253786,
+          "tarifa_iva_efectiva_pct": 5.71,
+          "recaudo_iva_pct_pib": 6.284687189667565,
+          "deuda_bruta_pct_cuatro_pib_trimestrales": 66.27271464932664,
+          "cambio_real_indice_2026t4_100": 101.56549539592079,
+          "inflacion_trimestral_pct": 0.2651461215724904,
+          "tasa_politica_efectiva_anual_pct": 8.966381011176505,
+          "balance_con_programa_e_iva_heredado_pct_pib": 0.9794676794429011,
+          "faltante_con_signo_pp_pib": -3.421767239346328,
+          "recorte_inversion_pp_pib": 0.0,
+          "cambio_iva_pp": 0.0
+        },
+        {
+          "pib_deflactado_ipc_por_unidad_de_tendencia": 0.9472108959930543,
+          "crecimiento_pib_deflactado_ipc_trimestral_pct": -0.9356024886033598,
+          "consumo_privado_pct_pib": 70.7772301031449,
+          "inversion_privada_pct_pib": 11.710029112855132,
+          "ingresos_gnc_pct_pib": 17.35521693327689,
+          "gasto_primario_gnc_pct_pib": 19.75934779676055,
+          "intereses_gnc_pct_pib": 5.639327326267767,
+          "balance_primario_pct_pib": -2.4041308634836622,
+          "balance_total_pct_pib": -8.04345818975143,
+          "meta_balance_primario_pct_pib": -2.404130863483664,
+          "inversion_publica_programada_pct_pib": 2.316042187907465,
+          "inversion_publica_ejecutada_pct_pib": 4.879018123625525,
+          "tarifa_iva_efectiva_pct": 5.71,
+          "recaudo_iva_pct_pib": 6.1871064483808444,
+          "deuda_bruta_pct_cuatro_pib_trimestrales": 69.2412397844854,
+          "cambio_real_indice_2026t4_100": 103.05595920555959,
+          "inflacion_trimestral_pct": -0.4223885566273955,
+          "tasa_politica_efectiva_anual_pct": 7.319926623944695,
+          "balance_con_programa_e_iva_heredado_pct_pib": 0.15884507223439745,
+          "faltante_con_signo_pp_pib": -2.5629759357180615,
+          "recorte_inversion_pp_pib": 0.0,
+          "cambio_iva_pp": 0.0
+        },
+        {
+          "pib_deflactado_ipc_por_unidad_de_tendencia": 0.9740729120869173,
+          "crecimiento_pib_deflactado_ipc_trimestral_pct": 3.4979198552818946,
+          "consumo_privado_pct_pib": 74.36293331360555,
+          "inversion_privada_pct_pib": 10.256668247188584,
+          "ingresos_gnc_pct_pib": 17.301148318320337,
+          "gasto_primario_gnc_pct_pib": 18.326600064495885,
+          "intereses_gnc_pct_pib": 4.572410539417042,
+          "balance_primario_pct_pib": -1.0254517461755464,
+          "balance_total_pct_pib": -5.597862285592588,
+          "meta_balance_primario_pct_pib": -1.0254517461755481,
+          "inversion_publica_programada_pct_pib": 2.316042187907465,
+          "inversion_publica_ejecutada_pct_pib": 3.7108917443654668,
+          "tarifa_iva_efectiva_pct": 5.71,
+          "recaudo_iva_pct_pib": 6.6711840486729495,
+          "deuda_bruta_pct_cuatro_pib_trimestrales": 63.71505588395575,
+          "cambio_real_indice_2026t4_100": 96.54979519680077,
+          "inflacion_trimestral_pct": 7.30307881505694,
+          "tasa_politica_efectiva_anual_pct": 7.210196983689077,
+          "balance_con_programa_e_iva_heredado_pct_pib": 0.36939781028245533,
+          "faltante_con_signo_pp_pib": -1.3948495564580035,
+          "recorte_inversion_pp_pib": 0.0,
+          "cambio_iva_pp": 0.0
+        }
+      ],
+      "balance_primario_anual_2027_pct_pib": -2.1481468196305054,
+      "inflacion_t4_sobre_t4_pct": 12.381269847676712,
+      "contraste_ipc": {
+        "marzo_banco": {
+          "fuente_pct": 7.0,
+          "modelo_pct": 9.202673319237098,
+          "diferencia_pp": 2.202673319237098,
+          "minimo_segun_puente_pct": 8.838111475104181,
+          "maximo_segun_puente_pct": 9.766593671473212
+        },
+        "junio_banco": {
+          "fuente_pct": 6.4,
+          "modelo_pct": 7.236291924816363,
+          "diferencia_pp": 0.8362919248163623,
+          "minimo_segun_puente_pct": 7.096511102964476,
+          "maximo_segun_puente_pct": 7.60136521259418
+        },
+        "septiembre_banco": {
+          "fuente_pct": 5.8,
+          "modelo_pct": 5.700712218229054,
+          "diferencia_pp": -0.0992877817709461,
+          "minimo_segun_puente_pct": 5.593405792109585,
+          "maximo_segun_puente_pct": 6.523584835471352
+        },
+        "noviembre_eof": {
+          "fuente_pct": 5.43,
+          "modelo_pct": 12.311029625362501,
+          "diferencia_pp": 6.881029625362501,
+          "minimo_segun_puente_pct": 12.196071645988571,
+          "maximo_segun_puente_pct": 12.385106612836383
+        },
+        "diciembre_banco": {
+          "fuente_pct": 4.8,
+          "modelo_pct": 12.128687460262455,
+          "diferencia_pp": 7.328687460262455,
+          "minimo_segun_puente_pct": 11.997005144685202,
+          "maximo_segun_puente_pct": 12.996238885535316
+        },
+        "promedio_fmi": {
+          "fuente_pct": 5.7,
+          "modelo_pct": 8.766474084284347,
+          "diferencia_pp": 3.066474084284347,
+          "minimo_segun_puente_pct": 8.766474084284347,
+          "maximo_segun_puente_pct": 8.766474084284347
+        }
+      },
+      "estacionario": {
+        "pib_deflactado_ipc_por_unidad_de_tendencia": 1.0198613106959427,
+        "crecimiento_pib_deflactado_ipc_trimestral_pct": 0.6437569334555304,
+        "consumo_privado_pct_pib": 68.98735427771389,
+        "inversion_privada_pct_pib": 14.35657532257224,
+        "ingresos_gnc_pct_pib": 18.45073006112383,
+        "gasto_primario_gnc_pct_pib": 18.23206568632856,
+        "intereses_gnc_pct_pib": 2.6841405567678307,
+        "balance_primario_pct_pib": 0.21866437479527162,
+        "balance_total_pct_pib": -2.4654761819725595,
+        "meta_balance_primario_pct_pib": 0.21866437479527573,
+        "inversion_publica_programada_pct_pib": 2.6,
+        "inversion_publica_ejecutada_pct_pib": 4.495166965334462,
+        "tarifa_iva_efectiva_pct": 6.934454634483242,
+        "recaudo_iva_pct_pib": 7.3078956906871575,
+        "deuda_bruta_pct_cuatro_pib_trimestrales": 44.951845799541495,
+        "cambio_real_indice_2026t4_100": 104.22753774532714,
+        "inflacion_trimestral_pct": 0.7417071777733097,
+        "tasa_politica_efectiva_anual_pct": 6.192999999999893
+      },
+      "presupuesto_estacionario": {
+        "horizonte": 1,
+        "balance_primario_si_se_repite_pct_pib": 0.21866437479527165,
+        "balance_primario_para_deuda_constante_pct_pib": 0.218664374795274,
+        "excedente_para_amortizar_deuda_pp": -2.3418766925686896e-15,
+        "inversion_ejecutada_pct_pib": 4.495166965334462,
+        "inversion_programada_pct_pib": 2.6,
+        "iva_pct": 6.934454634483242
+      },
+      "extension": [
+        {
+          "horizonte": 256,
+          "iteraciones": 0,
+          "residuo_41_ecuaciones": 4.579669976578771e-14,
+          "residuo_si_se_repite_el_ultimo": 0.0006072805307820913,
+          "cambio_entre_ultimos_trimestres": 0.00044640035958254387,
+          "deuda_final_pct_pib_anual_representativo": 44.65405839182496
+        },
+        {
+          "horizonte": 512,
+          "iteraciones": 3,
+          "residuo_41_ecuaciones": 4.903485025427775e-14,
+          "residuo_si_se_repite_el_ultimo": 3.2367922500053936e-06,
+          "cambio_entre_ultimos_trimestres": 1.5788444469588825e-06,
+          "deuda_final_pct_pib_anual_representativo": 44.94985518364813,
+          "diferencia_primeros_12": 5.640797045558532e-05,
+          "diferencia_todo_horizonte_comun": 0.002352067207344104,
+          "diferencia_entre_extremos": 0.017531043110717404
+        },
+        {
+          "horizonte": 1024,
+          "iteraciones": 2,
+          "residuo_41_ecuaciones": 4.464021744846984e-14,
+          "residuo_si_se_repite_el_ultimo": 2.5059121444570565e-09,
+          "cambio_entre_ultimos_trimestres": 2.1746460188154515e-09,
+          "deuda_final_pct_pib_anual_representativo": 44.951843891511665,
+          "diferencia_primeros_12": 4.058072361479148e-08,
+          "diferencia_todo_horizonte_comun": 5.3680938518985144e-05,
+          "diferencia_entre_extremos": 0.00014491043356584798
+        },
+        {
+          "horizonte": 1536,
+          "iteraciones": 2,
+          "residuo_41_ecuaciones": 5.551115123125783e-14,
+          "residuo_si_se_repite_el_ultimo": 2.2077247437598166e-12,
+          "cambio_entre_ultimos_trimestres": 2.1311841180704505e-12,
+          "deuda_final_pct_pib_anual_representativo": 44.9518457977857,
+          "diferencia_primeros_12": 1.5237811012980274e-14,
+          "diferencia_todo_horizonte_comun": 1.3036634993746077e-08,
+          "diferencia_entre_extremos": 1.567100146038225e-07
+        },
+        {
+          "horizonte": 2048,
+          "iteraciones": 2,
+          "residuo_41_ecuaciones": 4.880355379081418e-14,
+          "residuo_si_se_repite_el_ultimo": 1.5959455978986625e-14,
+          "cambio_entre_ultimos_trimestres": 3.5149834431980054e-15,
+          "deuda_final_pct_pib_anual_representativo": 44.95184579954049,
+          "diferencia_primeros_12": 1.1102230246251565e-14,
+          "diferencia_todo_horizonte_comun": 1.096034374370447e-11,
+          "diferencia_entre_extremos": 1.543564165373823e-10
+        }
+      ],
+      "continuacion": {
+        "rango_sistema_estacionario": 39,
+        "rango_con_iva_y_nivel_ipc": 41,
+        "evaluaciones": 6,
+        "residuo_41_ecuaciones": 1.1556210577526463e-14,
+        "distancia_maxima_ultimos_16_al_fijo": 1.8351986597053838e-13,
+        "residuo_maximo_enlace_y_fijo": 1.4497260075177768e-13,
+        "identidades_enlace_y_fijo": {
+          "consumo_agregado": 0.0,
+          "base_iva_ventas_y_usos_sobre_pib": 2.1772039256348533e-16,
+          "iva_hogares_sobre_pib": 0.0,
+          "iva_presupuesto_y_compras_sobre_pib": 2.7755575615628914e-17,
+          "presupuesto_publico_sobre_pib": 3.951625125027259e-14,
+          "balanza_de_pagos_sobre_pib": 6.466295659135514e-14,
+          "inversion_segun_regla_sobre_pib": 1.061650767297806e-15,
+          "tarifa_segun_regla": 1.3877787807814457e-17,
+          "exceso_deficit_sobre_meta": 4.0766001685454967e-17,
+          "balance_realizado_menos_meta": 1.049074022096974e-15,
+          "complementariedad_sube_iva_inversion": 1.3877787807814457e-17
+        },
+        "minimos_enlace_y_fijo": {
+          "consumo_con_acceso": 0.8799726420367285,
+          "consumo_sin_acceso": 0.4879786276243238,
+          "compuesto_utilidad_con_acceso": 0.6430872570244582,
+          "compuesto_utilidad_sin_acceso": 0.2098728685432869,
+          "base_iva": 1.074783882855243,
+          "pib": 1.0198613106959427,
+          "Q": 0.6756072100600753,
+          "inversion_privada": 0.2167193527180031,
+          "capital_publico": 0.6565020961828838,
+          "producto_importado": 0.42951957639365884
+        },
+        "factores_descuento_patrimonio": {
+          "hogar": 0.9987853736848459,
+          "deuda_interna": 0.9987853736848461,
+          "deuda_externa": 0.9987853736848461
+        },
+        "optimalidad_local": {
+          "razones_minimas_inversion_empleo_insumos": {
+            "hi": 0.9160470200610074,
+            "hn": 0.8643228030305177,
+            "hm": 0.8175405840452128
+          },
+          "precios_y_salarios": {
+            "bienes_domesticos": {
+              "curvatura_maxima_ingreso_neto": 11.625682305808187,
+              "indice_rotemberg_minimo": 0.9433045278337543,
+              "cota_superior": -3.3576470007877885,
+              "trimestres_en_bloque": 25,
+              "mayor_autovalor_bloque": -3.3576470007877885,
+              "cota_superior_cola": -3.99812401408267
+            },
+            "bienes_importados": {
+              "curvatura_maxima_ingreso_neto": -3.668721964136175,
+              "indice_rotemberg_minimo": 0.9965838547498371,
+              "cota_superior": -3.668721964136175,
+              "trimestres_en_bloque": 0
+            },
+            "salarios": {
+              "curvatura_maxima_ingreso_neto": -2.24401960264888,
+              "indice_rotemberg_minimo": 0.990888787237723,
+              "cota_superior": -2.24401960264888,
+              "trimestres_en_bloque": 0
+            }
+          }
+        }
+      },
+      "residuos_por_ecuacion": {
+        "Euler_domestic": 2.87707481238429e-15,
+        "Euler_foreign": 4.2471104373291895e-15,
+        "Ricardian_budget": 1.3322676295501878e-15,
+        "CPI": 8.881784197001252e-16,
+        "inflation_domestic": 6.661338147750939e-16,
+        "inflation_imported": 6.661338147750939e-16,
+        "inflation_wage": 6.661338147750939e-16,
+        "Phillips_wage": 3.83026943495679e-14,
+        "Phillips_domestic": 1.6621501165725323e-14,
+        "Phillips_imported": 2.778165067787719e-14,
+        "production": 7.947149521282317e-16,
+        "capital_rent": 7.52649206900979e-16,
+        "labor_input_FOC": 5.5803593055966194e-15,
+        "materials_FOC": 1.2878587085651816e-14,
+        "private_capital": 4.133361041474779e-16,
+        "capital_Euler": 1.3117975435805533e-15,
+        "investment_FOC": 1.619685909810688e-14,
+        "public_capital": 1.1413667091860855e-15,
+        "domestic_goods": 6.507154148015525e-16,
+        "primary_rule_investment": 5.050133388998264e-16,
+        "primary_balance_equality": 6.534125092845974e-15,
+        "realized_primary_deficit": 5.435466891393996e-15,
+        "relative_CPI_level": 6.661338147750939e-16,
+        "domestic_debt_flow": 5.516636147205747e-16,
+        "foreign_public_debt_flow": 6.43607550507337e-16,
+        "foreign_financing_cost": 4.440892098500626e-16,
+        "sovereign_premium": 3.669562720907179e-14,
+        "Taylor_annual": 4.880355379081418e-14,
+        "oil_nominal_lag1": 4.610044533676295e-16,
+        "oil_nominal_lag2": 4.674135166211185e-16,
+        "oil_nominal_lag3": 4.739116811652506e-16,
+        "oil_nominal_lag4": 4.80500185720831e-16,
+        "GDP_expenditure": 6.661338147750939e-16,
+        "GDP_lag1": 2.220446049250313e-16,
+        "GDP_lag2": 2.220446049250313e-16,
+        "GDP_lag3": 2.220446049250313e-16,
+        "GDP_lag4": 2.220446049250313e-16,
+        "expected_inflation1": 2.220446049250313e-16,
+        "expected_inflation2": 2.220446049250313e-16,
+        "expected_inflation3": 2.220446049250313e-16,
+        "risk_shock_AR1": 2.710505431213761e-18
+      },
+      "identidades": {
+        "consumo_agregado": 1.1102230246251565e-16,
+        "base_iva_ventas_y_usos_sobre_pib": 8.708815702538171e-16,
+        "iva_hogares_sobre_pib": 2.2646882281577607e-17,
+        "iva_presupuesto_y_compras_sobre_pib": 8.326672684688674e-17,
+        "presupuesto_publico_sobre_pib": 1.3034785976022185e-15,
+        "balanza_de_pagos_sobre_pib": 1.1770508641400256e-15,
+        "inversion_segun_regla_sobre_pib": 2.0816681711721685e-16,
+        "tarifa_segun_regla": 4.163336342344337e-17,
+        "exceso_deficit_sobre_meta": 1.5872719805187785e-16,
+        "balance_realizado_menos_meta": 1.960237527853792e-16,
+        "complementariedad_sube_iva_inversion": 1.3877787807814457e-17
+      },
+      "minimos": {
+        "consumo_con_acceso": 0.8007292533442603,
+        "consumo_sin_acceso": 0.4201387688959135,
+        "compuesto_utilidad_con_acceso": 0.5757897533460717,
+        "compuesto_utilidad_sin_acceso": 0.18725958230048345,
+        "base_iva": 0.9549079180690887,
+        "pib": 0.9020125059922393,
+        "Q": 0.6177656092843073,
+        "inversion_privada": 0.15130571262612857,
+        "capital_publico": 0.3808215225020271,
+        "producto_importado": 0.36089976277302926
+      },
+      "orden_instrumentos": {
+        "errores_en_fracciones": {
+          "saldo_reconstruido_menos_meta": 1.960237527853792e-16,
+          "recorte_sobre_pib_menos_estrictamente_necesario": 1.3877787807814457e-16,
+          "exceso_aumento_iva_sobre_faltante": 6.765421556309548e-17,
+          "inversion_si_sube_iva": 0.0,
+          "rebaja_de_iva": 1.3877787807814457e-17,
+          "ampliacion_menos_margen": 1.97758476261356e-16
+        },
+        "trimestres_con_recorte": 20,
+        "primer_trimestre_inversion_cero": "2028-T4",
+        "primer_aumento_iva": "2028-T4",
+        "trimestres_con_inversion_cero": 2,
+        "trimestres_con_aumento_iva": 2,
+        "minimo_iva_pct": 5.71,
+        "maxima_inversion_sobre_programa_pp_pib": 3.9577275421606313
+      },
+      "primera_transicion": {
+        "ecuaciones_en_2027t1": 41,
+        "residuo_maximo_escalado": 2.6367796834847468e-14,
+        "rezagos_omitidos_sin_efecto": [
+          "co",
+          "yd",
+          "rk",
+          "mc",
+          "q",
+          "ig",
+          "Pi",
+          "pg",
+          "oil4",
+          "y4",
+          "F1",
+          "F2",
+          "F3"
+        ]
+      }
+    }
+  },
+  "mas_cercana_por_horizonte": {
+    "marzo_banco": "transicion_26",
+    "junio_banco": "transicion_27",
+    "septiembre_banco": "transicion_27",
+    "noviembre_eof": "transicion_26",
+    "diciembre_banco": "transicion_26",
+    "promedio_fmi": "transicion_26"
+  },
+  "referencia_segun_encuesta_a_doce_meses": "transicion_26",
+  "menor_amplitud_inflacion_trimestral": "transicion_17",
+  "sha256": {
+    "apertura_2027t1.json": "d73849f7eb2100774d7074c0176b9915b450fe003f4ab30633fbff53102def8a",
+    "conciliacion_t1.json": "9f54fc3d611b584ace1cfdc4c4c7640c5ebf6aea934beaaf9274e83aa5e529b9",
+    "contraste.csv": "c395c05f631181e3a29056f350d4e8995e19c357afeca84beebaa1b2a3f2832d",
+    "referencia.npz": "0faa650384393fe572c81f74dfad2b56bed47e2b08098597660c5b55f29474f0",
+    "trayectoria.csv": "6ef17e9a21788ec71c619ed26ed1649002056633f30a538eeba2704bb5a46e54"
+  }
+}

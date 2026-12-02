@@ -200,5 +200,5 @@ if __name__ == "__main__":
         informe = ejecutar(args.salida or CARPETA/"salario_por_hora")
     else:
         from resolver_meta_exacta import ejecutar as resolver_igualdad
-        informe = resolver_igualdad(args.salida or CARPETA/"meta_exacta")
+        informe = resolver_igualdad(args.salida or CARPETA/"inversion_residual")
     print("Equilibrios verificados:", len(informe["equilibrios"]), "Referencia:", informe["referencia_segun_encuesta_a_doce_meses"])

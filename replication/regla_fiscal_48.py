@@ -200,13 +200,21 @@ def aplicar_ajuste_colombia(presupuesto, *, anio, trimestre, tarifa_iva_heredada
     return resultado
 
 
-def aplicar_meta_exacta(presupuesto, tarifa_heredada):
+def aplicar_meta_exacta(presupuesto, tarifa_heredada, *, permitir_rebaja_iva=False):
     """Close the primary balance exactly, holding other prices and tax bases at candidate values."""
     if not isfinite(tarifa_heredada) or tarifa_heredada < 0 or presupuesto.base_iva <= 0:
         raise ValueError("La regla de igualdad requiere IVA heredado no negativo y base gravable positiva")
     brecha = (presupuesto.deficit_programado_sin_recaudo_iva - tarifa_heredada*presupuesto.base_iva
               - presupuesto.meta_deficit)
     disponible = presupuesto.inversion_programada - presupuesto.inversion_no_aplazable
+    if not permitir_rebaja_iva:
+        # A negative gap increases investment above the reference program, peso for peso.
+        recorte_neto = min(brecha, disponible)
+        tarifa = tarifa_heredada + (brecha-recorte_neto)/presupuesto.base_iva
+        resultado = presupuesto._balance_con_recorte(tarifa, recorte_neto)
+        resultado.update(recorte_inversion_sobre_pib=max(0., recorte_neto),
+                         ampliacion_inversion_sobre_pib=max(0., -recorte_neto), brecha_antes_de_ajustar=brecha)
+        return resultado
     recorte = min(max(brecha, 0.), disponible)
     cambio_iva = (brecha-recorte)/presupuesto.base_iva
     tarifa = max(0., tarifa_heredada+cambio_iva)

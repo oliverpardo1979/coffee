@@ -22,10 +22,23 @@ class ReglaFiscalTest(unittest.TestCase):
             with self.subTest(brecha=brecha):
                 p = PresupuestoPrimarioTrimestral.para_colombia(meta_deficit=.02, inversion_programada=.03,
                         base_iva=.5, deficit_programado_sin_recaudo_iva=.02+.05*.5+brecha)
-                r = aplicar_meta_exacta(p, .05)
+                r = aplicar_meta_exacta(p, .05, permitir_rebaja_iva=True)
                 self.assertAlmostEqual(r["deficit_primario_efectivo"], p.meta_deficit)
                 self.assertAlmostEqual(r["inversion_ejecutada_sobre_pib"], inversion)
                 self.assertAlmostEqual(r["tarifa_iva_vigente"], iva)
+
+    def test_programa_como_referencia_con_iva_heredado(self):
+        # The underlying deficit excludes the plan here; changing a benchmark cannot change policy.
+        for plan in (.01, .03, .07):
+            for gasto_neto, inversion, tarifa in ((-.015, .06, .05), (.025, .02, .05),
+                                                   (.045, 0., .05), (.055, 0., .07)):
+                with self.subTest(plan=plan, gasto_neto=gasto_neto):
+                    p = PresupuestoPrimarioTrimestral.para_colombia(meta_deficit=.02, inversion_programada=plan,
+                               base_iva=.5, deficit_programado_sin_recaudo_iva=gasto_neto+plan)
+                    r = aplicar_meta_exacta(p, .05)
+                    self.assertAlmostEqual(r["inversion_ejecutada_sobre_pib"], inversion)
+                    self.assertAlmostEqual(r["tarifa_iva_vigente"], tarifa)
+                    self.assertAlmostEqual(r["deficit_primario_efectivo"], .02)
 
     def test_efecto_de_cada_coeficiente(self):
         # Numbers here are test fixtures, independent of Colombia's calibration.

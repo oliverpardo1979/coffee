@@ -1,4 +1,5 @@
 """Graph the fiscal target and the two instruments using the verified reference allocation."""
+import argparse
 import csv
 from pathlib import Path
 
@@ -6,7 +7,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 
 
-def graficar(carpeta):
+def graficar_historica(carpeta):
     with (carpeta/"trayectoria.csv").open(encoding="utf-8", newline="") as f:
         cierre, *filas = list(csv.DictReader(f))[:5]
     def valores(nombre):
@@ -40,5 +41,52 @@ def graficar(carpeta):
     plt.close(fig)
 
 
+def graficar(carpeta):
+    with (carpeta/"trayectoria.csv").open(encoding="utf-8", newline="") as f:
+        filas = [fila for fila in csv.DictReader(f) if fila["periodo"] != "Largo plazo"]
+    tarifa = np.array([float(fila["tarifa_iva_efectiva_pct"]) for fila in filas])
+    aumentos = np.flatnonzero(np.diff(tarifa) > 1e-7) + 1
+    fin = min(len(filas), max(13, int(aumentos[0])+3 if aumentos.size else 13))
+    filas = filas[:fin]
+    t = np.arange(fin)
+    def serie(nombre):
+        return np.array([float(fila[nombre]) if fila[nombre] else np.nan for fila in filas])
+
+    fig, ejes = plt.subplots(3, 1, figsize=(9.4, 6.4), sharex=True, layout="constrained")
+    a, b, c = ejes
+    a.plot(t, serie("balance_primario_pct_pib"), color="#196555", marker="o", markersize=4, label="Balance realizado")
+    a.scatter(t[1:], serie("meta_balance_primario_pct_pib")[1:], s=65, edgecolors="#294258", facecolors="none",
+              label="Meta de la regla fiscal", zorder=3)
+    a.axhline(0, lw=.7, color="#777")
+    a.set_title("Balance primario del GNC", loc="left", weight="bold")
+    a.set_ylabel("% del PIB trimestral")
+    a.legend(frameon=False, fontsize=9, loc="best", ncol=2)
+    b.plot(t, serie("inversion_publica_ejecutada_pct_pib"), color="#355884", marker="o", markersize=4, label="Ejecutada")
+    b.plot(t, serie("inversion_publica_programada_pct_pib"), color="#686663", ls="--", label="Programada")
+    b.set_title("Inversión pública", loc="left", weight="bold")
+    b.set_ylabel("% del PIB trimestral")
+    b.legend(frameon=False, fontsize=9, loc="best", ncol=2)
+    c.plot(t, tarifa[:fin], color="#954620", marker="o", markersize=4)
+    c.set_title("Tarifa efectiva de IVA", loc="left", weight="bold")
+    c.set_ylabel("% de las ventas gravadas")
+    c.set_xticks(t, [fila["periodo"].replace("-", "\n") for fila in filas], fontsize=8)
+    if aumentos.size:
+        for ax in (b, c):
+            ax.axvline(aumentos[0], color="#75604b", ls=":", lw=.9)
+    for ax in ejes:
+        ax.spines[["top","right"]].set_visible(False)
+        ax.grid(axis="y", alpha=.18)
+        ax.margins(x=.02)
+    fig.savefig(carpeta/"balance_e_inversion.png", dpi=155)
+    plt.close(fig)
+
+
 if __name__ == "__main__":
-    graficar(Path(__file__).resolve().parents[1]/"outputs/coffee_original_2026t4/meta_exacta")
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--rebaja-iva-historica", action="store_true")
+    args = parser.parse_args()
+    raiz = Path(__file__).resolve().parents[1]/"outputs/coffee_original_2026t4"
+    if args.rebaja_iva_historica:
+        graficar_historica(raiz/"meta_exacta")
+    else:
+        graficar(raiz/"inversion_residual")

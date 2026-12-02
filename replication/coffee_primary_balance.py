@@ -71,7 +71,7 @@ class PrimaryBalanceModel(BatchCore):
 
     def __init__(self, *, rho_PIB, rho_B, rho_oil, solution=None,
                  velocidad_retorno_iva=VELOCIDAD_RETORNO_IVA_COLOMBIA, rebaja_iva_con_deuda_baja=False,
-                 igualdad_balance=True):
+                 igualdad_balance=True, permitir_rebaja_iva=False):
         super().__init__(solution=solution)
         self.coeficientes = dict(rho_PIB=rho_PIB, rho_B=rho_B, rho_oil=rho_oil)
         if not np.all(np.isfinite(list(self.coeficientes.values()))):
@@ -85,6 +85,9 @@ class PrimaryBalanceModel(BatchCore):
         if not isinstance(igualdad_balance, (bool, np.bool_)):
             raise ValueError("La opción de igualdad fiscal debe ser booleana")
         self.igualdad_balance = igualdad_balance
+        if not isinstance(permitir_rebaja_iva, (bool, np.bool_)):
+            raise ValueError("La opción de rebaja de IVA bajo igualdad fiscal debe ser booleana")
+        self.permitir_rebaja_iva = permitir_rebaja_iva
         nuevos = dict(tau_vat=self.s["tau_vat"], deficit_primario=self.s["dp"]/self.s["GDP"],
                       ipc_relativo=1.)
         self.ss.update(nuevos)
@@ -141,14 +144,20 @@ class PrimaryBalanceModel(BatchCore):
         programada = program.inversion_programada
         heredada = lag["tau_vat"]
         if self.igualdad_balance:
-            # Investment that would deliver the target with VAT at zero or at its inherited rate.
-            inversion_sin_iva = objetivo - (deficit - inversion + d["tau_vat"]*base_iva)
-            con_heredada = inversion_sin_iva + heredada*base_iva
-            positiva = np.where(con_heredada.real > 0., con_heredada, 0.)
-            ordinaria = np.where(positiva.real < programada, positiva, programada)
-            sobrante = inversion_sin_iva - programada
-            inversion_regla = ordinaria + np.where(sobrante.real > 0., sobrante, 0.)
-            add("primary_rule_investment", inversion-inversion_regla, .03, "48_CO")
+            if self.permitir_rebaja_iva:
+                # Historical experiment with a VAT cut once all planned investment is financed.
+                inversion_sin_iva = objetivo - (deficit - inversion + d["tau_vat"]*base_iva)
+                con_heredada = inversion_sin_iva + heredada*base_iva
+                positiva = np.where(con_heredada.real > 0., con_heredada, 0.)
+                ordinaria = np.where(positiva.real < programada, positiva, programada)
+                sobrante = inversion_sin_iva - programada
+                inversion_regla = ordinaria + np.where(sobrante.real > 0., sobrante, 0.)
+                residual_instrumentos = inversion - inversion_regla
+            else:
+                # min(Ig/Y, delta_VAT * base/Y) = 0. Positive investment preserves inherited VAT.
+                cambio_recaudo = (d["tau_vat"] - heredada) * base_iva
+                residual_instrumentos = np.where(inversion.real < cambio_recaudo.real, inversion, cambio_recaudo)
+            add("primary_rule_investment", residual_instrumentos, .03, "48_CO")
             add("primary_balance_equality", deficit-objetivo, .03, "48_CO")
         else:
             self.condiciones_techo_historico(add, lag, d, program, objetivo, inversion, base_iva, deficit)
@@ -319,7 +328,7 @@ class PrimaryBalanceModel(BatchCore):
                 inversion_programada=programa.inversion_programada[t], base_iva=base_usos[t]/pib[t])
             heredada = max(0., lag["tau_vat"][t])
             if self.igualdad_balance:
-                instr = aplicar_meta_exacta(presupuesto, heredada)
+                instr = aplicar_meta_exacta(presupuesto, heredada, permitir_rebaja_iva=self.permitir_rebaja_iva)
             else:
                 instr = aplicar_ajuste_colombia(presupuesto, anio=2027+t//4, trimestre=1+t%4,
                                                 tarifa_iva_heredada=heredada, tarifa_iva_referencia=pisos_rebaja[t],
@@ -356,6 +365,8 @@ class PrimaryBalanceModel(BatchCore):
         if max(*maximos.values(), *por_ecuacion.values()) > tolerancia:
             raise ValueError(f"La trayectoria incumple una ecuación o una identidad: {maximos}")
         piso_tarifa = 0. if self.igualdad_balance else np.minimum(lag["tau_vat"], pisos_rebaja)
+        if self.igualdad_balance and not self.permitir_rebaja_iva:
+            piso_tarifa = lag["tau_vat"]
         if min(minimos.values()) <= 0 or min(inversion.min(), iva.min(), (iva-piso_tarifa).min()) < -tolerancia:
             raise ValueError("La trayectoria incumple el dominio de los agentes o el piso de los instrumentos")
         # On this branch the perspective of the investment technology is locally concave.

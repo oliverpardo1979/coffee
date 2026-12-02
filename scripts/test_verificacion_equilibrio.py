@@ -14,9 +14,30 @@ from regla_fiscal_48 import COEFICIENTES_ADOPTADOS_COLOMBIA
 from medir_salario_por_hora_2026t4 import ipc_cierre, medir
 from resolver_balance_primario import ejecutar as resolver_con_cierre
 from resolver_equilibrio_largo_plazo import CARPETA, insumos
+from resolver_meta_exacta import prueba_fiscal
 
 
 class VerificacionEquilibrio(unittest.TestCase):
+    def test_senda_con_inversion_residual_y_ventas_de_equilibrio(self):
+        m, cierre, programa, _, _ = insumos()
+        m.igualdad_balance = True
+        e = preparar_apertura(m, cierre, programa, medir(m.s, ipc_cierre()))["estado_inicial"]
+        with np.load(CARPETA/"inversion_residual/referencia.npz") as archivo:
+            self.assertEqual(list(archivo["nombres"]), m.names)
+            x = (archivo["niveles"] - m.base) / m.scales
+            fijo = (archivo["estacionario"] - m.base) / m.scales
+        series, controles = m.verificar(e, programa.hasta(len(x)), x, adelanto_terminal=fijo)
+        self.assertLess(max(controles["identidades"].values()), 1e-9)
+        np.testing.assert_allclose(series["balance_primario_sobre_pib"], series["meta_balance_primario_sobre_pib"],
+                                   rtol=0, atol=1e-9)
+        np.testing.assert_allclose(series["recaudo_iva_sobre_pib"], series["tarifa_iva"]*series["base_iva_compras_sobre_pib"],
+                                   rtol=0, atol=1e-9)
+        _, orden = prueba_fiscal(m, e, programa, x)
+        self.assertAlmostEqual(series["tarifa_iva"][0], e["tau_vat"])
+        self.assertGreater(series["inversion_publica_sobre_pib"][0], programa.inversion_programada[0])
+        self.assertIsNotNone(orden["primer_aumento_iva"])
+        self.assertEqual(orden["primer_aumento_iva"], orden["primer_trimestre_inversion_cero"])
+
     def test_apertura_y_primera_transicion(self):
         m, cierre, programa, _, _ = insumos()
         medicion = medir(m.s, ipc_cierre())
@@ -32,6 +53,7 @@ class VerificacionEquilibrio(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "inicia en 2027-T1"):
             resolver_con_cierre({"estado_inicial": {}}, cierre=apertura | {"periodo_inicial": "2027-T2"})
         m.igualdad_balance = True
+        m.permitir_rebaja_iva = True  # Archivo del régimen histórico que permitía rebajas.
         with np.load(CARPETA/"meta_exacta/referencia.npz") as archivo:
             x = (archivo["niveles"][:2] - m.base) / m.scales
         prueba = verificar_apertura(m, e, programa, x)

@@ -73,8 +73,11 @@ def preparar_apertura(modelo, cierre, programa, medicion):
                 directorio_de_las_fuentes="outputs/coffee_original_2026t4",
                 calibracion_estructural="outputs/steady_state_g26_r31/solution.json",
                 politica_fiscal=dict(balance="primario, igualdad en cada trimestre",
-                    instrumentos="Inversión hasta cero y después aumento de IVA. En sentido inverso se ejecuta "
-                                 "el programa, se reduce el IVA hasta cero y, si procede, se amplía la inversión.",
+                    instrumentos=("Inversión hasta cero y después aumento de IVA. En sentido inverso se ejecuta "
+                                  "el programa, se reduce el IVA hasta cero y, si procede, se amplía la inversión."
+                                  if modelo.permitir_rebaja_iva else
+                                  "La inversión puede superar el programa. Con inversión positiva se mantiene el IVA "
+                                  "heredado. Solo se sube la tarifa para cubrir un faltante con inversión cero."),
                     regla_ecuacion_48=COEFICIENTES_ADOPTADOS_COLOMBIA | modelo.coeficientes,
                     inversion_y_referencias=cambios,
                     continuacion="La última fila del programa se mantiene en adelante.",
@@ -109,5 +112,6 @@ def verificar_apertura(modelo, estado, programa, senda):
 
 if __name__ == "__main__":
     modelo, cierre, programa, _, _ = insumos()
+    modelo.igualdad_balance = True
     apertura = preparar_apertura(modelo, cierre, programa, medir(modelo.s, ipc_cierre()))
     print(json.dumps(apertura, indent=2, ensure_ascii=False, allow_nan=False))

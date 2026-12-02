@@ -82,9 +82,11 @@ def conciliar(modelo, estado, programa, x_t1, balance_revalorado):
     cotejar(iva_heredado - iva_t1 - (programada - inversion), diferencia, "IVA e inversión")
     return dict(cierre_gnc_2026t4=cierre, equilibrio_2027t1_pct_pib=t1,
                 valoracion_mecanica_2027t1_pct_pib=revalorado,
-                convencion="Se sustituye la partida de IVA y se contabiliza la inversión programada. "
-                           "Las demás partidas, los precios, las cantidades y el PIB son los de la solución de T1. "
-                           "Un equilibrio con tarifa fija requeriría resolver de nuevo las ecuaciones.",
+                convencion=("Se sustituye la partida de IVA y se contabiliza la inversión programada. "
+                            "Las demás partidas, los precios, las cantidades y el PIB son los de la solución de T1. "
+                            + ("Un equilibrio con tarifa fija requeriría resolver de nuevo las ecuaciones."
+                               if modelo.permitir_rebaja_iva else
+                               "La diferencia con la meta mide el ajuste fiscal a los precios y ventas de equilibrio.")),
                 partidas_t1_pct_pib=dict(base_iva=base, iva_a_tarifa_heredada=iva_heredado,
                     iva_de_equilibrio=iva_t1, ingresos_distintos_de_iva=otros,
                     gravamen_fijo_a_hogares_optimizadores=escala*modelo.s["to"],
